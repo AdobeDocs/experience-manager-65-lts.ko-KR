@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 1b62d0d980c9916d03ed6a14d7e42a4923967243
+source-git-commit: c86e7e4775aa1172534730228f065db573e40e10
 workflow-type: tm+mt
-source-wordcount: '10979'
+source-wordcount: '11577'
 ht-degree: 2%
 ---
 # 문서 서비스 설치 및 구성 {#installing-and-configuring-document-services}
@@ -225,6 +225,8 @@ Acrobat을 설치한 후 Microsoft® Word를 엽니다. **Acrobat** 탭에서 **
 
 ### Adobe Acrobat Pro DC 설치
 
+이 섹션의 절차에서는 **Adobe Acrobat Pro DC**&#x200B;에 대한 FRL(기능 제한 라이선스)에 대해 설명합니다. FLL에 대한 자세한 내용은 [FLL 오프라인 배포 안내서](https://helpx.adobe.com/kr/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)를 참조하십시오.
+
 #### 사전 요구 사항
 
 Acrobat을 설치하기 전에 이러한 필수 요구 사항을 검토하십시오. 다음을 수행해야 합니다.
@@ -284,6 +286,10 @@ Microsoft Office용 Adobe Acrobat Pro DC 설치 프로세스는 라이선스 유
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -434,6 +440,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -591,6 +601,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
 
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
+
 ###### 1단계: Adobe Admin Console에 로그인
 
 1. 웹 브라우저를 열고 [Adobe Admin Console](https://adminconsole.adobe.com/)&#x200B;(으)로 이동
@@ -747,6 +761,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -1518,6 +1536,54 @@ SRT 도구에서 보고한 모든 문제를 해결한 후에도 문제가 발생
 +++ AEM Forms Server는 오프라인 또는 보안 환경에 있으며, 인터넷을 사용하여 Acrobat을 활성화할 수 없습니다.
 
 * Adobe 제품이 처음 출시된 후 7일 이내에 온라인으로 전환하여 온라인 활성화 및 등록을 완료하거나 인터넷 지원 장치와 제품 일련 번호를 사용하여 이 프로세스를 완료할 수 있습니다. 자세한 지침은 [오프라인 활성화](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=en)를 참조하십시오.
+
++++
+
++++ Adobe Acrobat 라이선스가 AEM Forms Server에서 만료되거나 비활성화됨
+
+AEM Forms 서버에서 Adobe Acrobat의 FLL(Feature Restricted License)이 만료되거나 비활성화되면 PDF Generator은 Acrobat PDFMaker를 사용하여 Microsoft® Office 문서를 변환할 수 없습니다. 이 변환은 OpenOffice로 대체되며 OpenOffice가 구성되지 않은 경우 다음 오류가 발생하여 실패합니다.
+
+*기본 변환기의 오류 메시지:
+문서를 인쇄하는 동안 ALC-PDG-010-012-PDFMaker에서 오류가 보고되었습니다.*
+
+*대체 변환기의 오류 메시지:
+ALC-PDG-011-030-Submitted OpenOffice 문서를 PDF으로 변환할 수 없습니다. 이 시스템에 OpenOffice가 설치되어 있지 않거나 환경 변수 OpenOffice_PATH가 올바른 경로로 설정되지 않았습니다.*
+
+이 문제를 해결하려면 라이선스 상태를 확인하고 라이선스를 다시 활성화합니다.
+
+1. 관리자로 AEM Forms 서버에 로그인하고 관리자로 명령 프롬프트를 엽니다.
+1. FRL 패키지를 추출한 디렉토리로 이동합니다. 예를 들어, `C:\AcrobatFRL`과 같이 입력합니다.
+1. 다음 명령을 실행하여 라이선스 상태를 확인합니다.
+
+   ```cmd
+   adobe-licensing-toolkit.exe -l
+   ```
+
+1. 라이센스가 만료된 경우 FRL 패키지를 교체합니다. FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다.
+   1. [Adobe Admin Console](https://adminconsole.adobe.com/)에서 새 FRL 패키지를 만들어 다운로드합니다. 자세한 내용은 [Adobe Acrobat Pro DC 설치](#install-adobe-acrobat-pro-dc)의 2단계부터 7단계까지를 참조하십시오.
+   1. 다음 명령을 실행하여 만료된 라이선스를 제거합니다.
+
+      ```cmd
+      adobe-licensing-toolkit.exe --precondition --uninstall --all
+      ```
+
+      >[!NOTE]
+      >
+      >대신 서버에서 모든 라이선스 데이터를 지우려면 `adobe-licensing-toolkit.exe --deactivate --all`을(를) 실행하십시오.
+
+   1. 서버의 디렉터리에 새 FRL 패키지를 추출하고 해당 디렉터리로 이동합니다.
+
+1. 다음 명령을 실행하여 라이선스를 활성화합니다. `ngl-preconditioning-data.json`을(를) FRL 패키지에 있는 JSON 파일의 대/소문자를 구분하는 정확한 이름으로 바꾸십시오.
+
+   ```cmd
+   adobe-licensing-toolkit.exe -p -i -f ngl-preconditioning-data.json
+   ```
+
+1. Adobe Acrobat을 열고 사용 가능한 업데이트를 설치합니다.
+1. 실행 중인 Acrobat PDFMaker 프로세스를 중지하려면 AEM Forms 서버를 다시 시작합니다.
+1. ® Office 문서를 PDF으로 변환하여 PDF Generator에서 변환에 Acrobat을 사용하는지 확인합니다.
+
+FRL 패키지 및 Adobe Licensing Toolkit에 대한 자세한 내용은 [FRL 오프라인 배포 안내서](https://helpx.adobe.com/kr/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)를 참조하십시오.
 
 +++
 
