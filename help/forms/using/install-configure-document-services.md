@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 1b62d0d980c9916d03ed6a14d7e42a4923967243
+source-git-commit: c86e7e4775aa1172534730228f065db573e40e10
 workflow-type: tm+mt
-source-wordcount: '10979'
+source-wordcount: '11577'
 ht-degree: 2%
 ---
 # 문서 서비스 설치 및 구성 {#installing-and-configuring-document-services}
@@ -219,11 +219,13 @@ PDF Generator 서비스를 사용하여 Microsoft® Word, Microsoft® Excel, Mic
 >* Adobe Acrobat, Microsoft® Word, Excel 및 Powerpoint는 Microsoft® Windows에서만 사용할 수 있습니다. UNIX 기반 운영 체제를 사용하는 경우 OpenOffice를 설치하여 리치 텍스트 파일과 지원되는 ® Office 파일을 PDF 문서로 변환합니다.
 >* PDF Generator 서비스를 사용하도록 구성된 모든 사용자에 대해 Adobe Acrobat 및 타사 소프트웨어를 설치한 후 표시되는 모든 대화 상자를 닫습니다.
 >* 설치된 모든 소프트웨어를 한 번 이상 시작합니다. PDF Generator 서비스를 사용하도록 구성된 모든 사용자의 대화 상자를 모두 닫습니다.
->* [Adobe Acrobat 일련 번호의 만료 날짜를 확인](https://helpx.adobe.com/kr/enterprise/kb/volume-license-expiration-check.html)하고 라이선스 업데이트 또는 만료 날짜를 기준으로 [일련 번호 마이그레이션](https://www.adobe.com/kr/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)하는 날짜를 설정하십시오.
+>* [Adobe Acrobat 일련 번호의 만료 날짜를 확인](https://helpx.adobe.com/enterprise/kb/volume-license-expiration-check.html)하고 라이선스 업데이트 또는 만료 날짜를 기준으로 [일련 번호 마이그레이션](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)하는 날짜를 설정하십시오.
 
 Acrobat을 설치한 후 Microsoft® Word를 엽니다. **Acrobat** 탭에서 **PDF 만들기**&#x200B;를 클릭하고 컴퓨터에서 사용할 수 있는 .doc 또는 .docx 파일을 PDF 문서로 변환합니다. 전환이 성공하면 AEM Forms은 PDF Generator 서비스와 함께 Acrobat을 사용할 준비가 되었습니다.
 
 ### Adobe Acrobat Pro DC 설치
+
+이 섹션의 절차에서는 **Adobe Acrobat Pro DC**&#x200B;에 대한 FRL(기능 제한 라이선스)에 대해 설명합니다. FLL에 대한 자세한 내용은 [FLL 오프라인 배포 안내서](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)를 참조하십시오.
 
 #### 사전 요구 사항
 
@@ -284,6 +286,10 @@ Microsoft Office용 Adobe Acrobat Pro DC 설치 프로세스는 라이선스 유
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -434,6 +440,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -591,6 +601,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
 
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
+
 ###### 1단계: Adobe Admin Console에 로그인
 
 1. 웹 브라우저를 열고 [Adobe Admin Console](https://adminconsole.adobe.com/)&#x200B;(으)로 이동
@@ -747,6 +761,10 @@ FRL 패키지 관리를 위한 전용 서비스 계정을 만드는 것이 좋�
 ##### FRL 패키지 준비(Adobe Admin Console)
 
 이 단계는 Adobe Admin Console에 대한 *시스템 관리자* 액세스 권한으로 수행해야 합니다.
+
+>[!NOTE]
+>
+>FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다. 라이선스가 갱신될 예정인 경우 새 FRL 패키지를 생성하고 AEM Forms 서버에서 만료된 라이선스를 제거한 다음 새 패키지를 배포하고 활성화합니다. 자세한 단계는 [Adobe Acrobat 라이선스가 AEM Forms 서버에서 만료되었거나 비활성화됨](#troubleshooting)을(를) 참조하십시오.
 
 ###### 1단계: Adobe Admin Console에 로그인
 
@@ -1078,7 +1096,7 @@ AEM Forms 추가 기능 패키지는 AEM에 배포된 애플리케이션입니�
 1. [패키지 관리자](/help/sites-administering/package-manager.md)를 열고 **[!UICONTROL 패키지 업로드]**&#x200B;를 클릭하여 패키지를 업로드합니다.
 1. 패키지를 선택하고 **[!UICONTROL 설치]**&#x200B;를 클릭합니다.
 
-   [AEM Forms 릴리스](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases.html?lang=ko) 문서에 나열된 직접 링크를 통해 패키지를 다운로드할 수도 있습니다.
+   [AEM Forms 릴리스](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases.html) 문서에 나열된 직접 링크를 통해 패키지를 다운로드할 수도 있습니다.
 
 1. 패키지를 설치한 후 AEM 인스턴스를 다시 시작하라는 메시지가 표시됩니다. **서버를 즉시 중지하지 마십시오.** AEM Forms 서버를 중지하기 전에 ServiceEvent REGISTERED 및 ServiceEvent UNREGISTERED 메시지가 `[AEM-Installation-Directory]/crx-quickstart/logs/error`.log 파일에 나타나지 않고 로그가 안정될 때까지 기다리십시오.
 
@@ -1494,9 +1512,9 @@ SRT 도구에서 보고한 모든 문제를 해결한 후에도 문제가 발생
 
 +++AEM Forms Server에 설치된 Adobe Acrobat 라이선스가 만료됨
 
-* Adobe Acrobat의 기존 라이선스가 만료된 경우 [최신 버전의 Adobe Application Manager을 다운로드](https://helpx.adobe.com/in/creative-suite/kb/aam-troubleshoot-download-install.html)하고 일련 번호를 마이그레이션하십시오. [일련 번호 마이그레이션](https://www.adobe.com/kr/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) 전.
+* Adobe Acrobat의 기존 라이선스가 만료된 경우 [최신 버전의 Adobe Application Manager을 다운로드](https://helpx.adobe.com/in/creative-suite/kb/aam-troubleshoot-download-install.html)하고 일련 번호를 마이그레이션하십시오. [일련 번호 마이그레이션](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) 전.
 
-  * [일련 번호 마이그레이션](https://www.adobe.com/kr/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) 번호 문서에 제공된 명령 대신 prov.xml 파일을 사용하여 prov.xml을 생성하고 기존 설치를 예약하려면 다음 명령을 사용하십시오.
+  * [일련 번호 마이그레이션](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) 번호 문서에 제공된 명령 대신 prov.xml 파일을 사용하여 prov.xml을 생성하고 기존 설치를 예약하려면 다음 명령을 사용하십시오.
 
         &quot;
         
@@ -1511,13 +1529,61 @@ SRT 도구에서 보고한 모든 문제를 해결한 후에도 문제가 발생
         
         &quot;
     
-* 대규모 설치의 경우 [Acrobat Customization Wizard](https://www.adobe.com/kr/devnet-docs/acrobatetk/tools/Wizard/index.html)를 사용하여 이전 버전의 Reader 및 Acrobat을 제거하십시오. 설치 관리자를 사용자 지정하고 조직의 모든 컴퓨터에 배포합니다.
+* 대규모 설치의 경우 [Acrobat Customization Wizard](https://www.adobe.com/devnet-docs/acrobatetk/tools/Wizard/index.html)를 사용하여 이전 버전의 Reader 및 Acrobat을 제거하십시오. 설치 관리자를 사용자 지정하고 조직의 모든 컴퓨터에 배포합니다.
 
 +++
 
 +++ AEM Forms Server는 오프라인 또는 보안 환경에 있으며, 인터넷을 사용하여 Acrobat을 활성화할 수 없습니다.
 
 * Adobe 제품이 처음 출시된 후 7일 이내에 온라인으로 전환하여 온라인 활성화 및 등록을 완료하거나 인터넷 지원 장치와 제품 일련 번호를 사용하여 이 프로세스를 완료할 수 있습니다. 자세한 지침은 [오프라인 활성화](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=en)를 참조하십시오.
+
++++
+
++++ Adobe Acrobat 라이선스가 AEM Forms Server에서 만료되거나 비활성화됨
+
+AEM Forms 서버에서 Adobe Acrobat의 FLL(Feature Restricted License)이 만료되거나 비활성화되면 PDF Generator은 Acrobat PDFMaker를 사용하여 Microsoft® Office 문서를 변환할 수 없습니다. 이 변환은 OpenOffice로 대체되며 OpenOffice가 구성되지 않은 경우 다음 오류가 발생하여 실패합니다.
+
+*기본 변환기의 오류 메시지:
+문서를 인쇄하는 동안 ALC-PDG-010-012-PDFMaker에서 오류가 보고되었습니다.*
+
+*대체 변환기의 오류 메시지:
+ALC-PDG-011-030-Submitted OpenOffice 문서를 PDF으로 변환할 수 없습니다. 이 시스템에 OpenOffice가 설치되어 있지 않거나 환경 변수 OpenOffice_PATH가 올바른 경로로 설정되지 않았습니다.*
+
+이 문제를 해결하려면 라이선스 상태를 확인하고 라이선스를 다시 활성화합니다.
+
+1. 관리자로 AEM Forms 서버에 로그인하고 관리자로 명령 프롬프트를 엽니다.
+1. FRL 패키지를 추출한 디렉토리로 이동합니다. 예를 들어, `C:\AcrobatFRL`과 같이 입력합니다.
+1. 다음 명령을 실행하여 라이선스 상태를 확인합니다.
+
+   ```cmd
+   adobe-licensing-toolkit.exe -l
+   ```
+
+1. 라이센스가 만료된 경우 FRL 패키지를 교체합니다. FRL 패키지는 일반적으로 연간(1년) 구독 갱신 주기에 실행됩니다.
+   1. [Adobe Admin Console](https://adminconsole.adobe.com/)에서 새 FRL 패키지를 만들어 다운로드합니다. 자세한 내용은 [Adobe Acrobat Pro DC 설치](#install-adobe-acrobat-pro-dc)의 2단계부터 7단계까지를 참조하십시오.
+   1. 다음 명령을 실행하여 만료된 라이선스를 제거합니다.
+
+      ```cmd
+      adobe-licensing-toolkit.exe --precondition --uninstall --all
+      ```
+
+      >[!NOTE]
+      >
+      >대신 서버에서 모든 라이선스 데이터를 지우려면 `adobe-licensing-toolkit.exe --deactivate --all`을(를) 실행하십시오.
+
+   1. 서버의 디렉터리에 새 FRL 패키지를 추출하고 해당 디렉터리로 이동합니다.
+
+1. 다음 명령을 실행하여 라이선스를 활성화합니다. `ngl-preconditioning-data.json`을(를) FRL 패키지에 있는 JSON 파일의 대/소문자를 구분하는 정확한 이름으로 바꾸십시오.
+
+   ```cmd
+   adobe-licensing-toolkit.exe -p -i -f ngl-preconditioning-data.json
+   ```
+
+1. Adobe Acrobat을 열고 사용 가능한 업데이트를 설치합니다.
+1. 실행 중인 Acrobat PDFMaker 프로세스를 중지하려면 AEM Forms 서버를 다시 시작합니다.
+1. ® Office 문서를 PDF으로 변환하여 PDF Generator에서 변환에 Acrobat을 사용하는지 확인합니다.
+
+FRL 패키지 및 Adobe Licensing Toolkit에 대한 자세한 내용은 [FRL 오프라인 배포 안내서](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)를 참조하십시오.
 
 +++
 
