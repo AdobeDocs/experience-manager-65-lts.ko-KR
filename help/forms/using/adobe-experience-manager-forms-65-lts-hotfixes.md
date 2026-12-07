@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 436319b5001c99eb6f12b8f575c0045877bd7eb3
+source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
 workflow-type: tm+mt
-source-wordcount: '1137'
+source-wordcount: '1520'
 ht-degree: 2%
 ---
 # Adobe Experience Manager Forms 6.5 LTS 핫픽스{#aem-form-hotfix}
@@ -35,6 +35,8 @@ ht-degree: 2%
 
 >[!NOTE]
 >
+> 다음 누적 핫픽스 지침은 AEM Forms 6.5 LTS 서비스 팩 2 JEE 핫픽스에 적용됩니다.
+>
 > 핫픽스는 이전의 모든 수정 사항을 포함하여 누적되도록 설계되었습니다. 릴리스에 최신 핫픽스를 적용하면 최신 문제를 해결할 수 있을 뿐만 아니라 이전의 모든 버그 수정 및 개선 사항이 통합되어 있습니다.
 
 ## AEM Forms 6.5 LTS에 대한 핫픽스 {#hotfix-for-aem-forms}
@@ -45,6 +47,30 @@ ht-degree: 2%
     <td><strong>날짜</strong></td>
     <td><strong>핫픽스 다운로드 링크(AEM 소프트웨어 배포 링크)</strong></td>
     <td><strong>해결된 문제</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026년 11월 26일</strong><br>
+      <em>적용 대상:</em> AEM Forms 6.5 LTS 서비스 팩 3 JEE 배포<br>
+    </td>
+    <td>
+      <p><strong>JEE의 AEM Forms</strong></p>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-WEBSPHERE.TAR.GZ">WebSphere JEE 서버용 Linux의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-WEBSPHERE.ZIP">WebSphere JEE 서버용 Windows에서 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-JBOSS.TAR.GZ">JBoss JEE 서버용 Linux의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-JBOSS.ZIP">JBoss JEE 서버용 Windows의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060:</strong> 이 핫픽스는 기본 변환 프로세스에서 충돌로 인해 PostScript(.ps), .eps 및 .prn 파일을 PDF으로 변환할 때 발생하는 PDF Generator 오류를 해결합니다.</li>
+        <li><strong>FORMS-25674:</strong> 이 핫픽스는 에이전트 UI에서 대화형 통신을 열면 편지 내용 대신 빈 페이지가 표시되는 문제를 해결합니다.</li>
+        <li><strong>FORMS-25563:</strong> 이 핫픽스는 인쇄 미리 보기를 저장하거나 연 후 누락된 공백 및 원치 않는 "x" 문자를 로드하거나 표시하는 동안 대화형 통신 초안 문자가 남아 있는 문제를 해결합니다.</li>
+      </ul>
+      <p>이 핫픽스는 여러 보안 취약점을 수정합니다. 수정 사항에 대한 자세한 내용은 Adobe 보안 게시판 을 참조하십시오.</p>
+      <p>사용 가능한 경우 해당 Adobe 보안 게시판에 대한 링크가 추가됩니다.</p>
+    </td>
   </tr>
   <tr>
     <td>
@@ -122,6 +148,8 @@ ht-degree: 2%
 </table>
 
 ## OSGi 핫픽스 다운로드 및 설치 {#download-install-hotfix}
+
+이 절차는 OSGi 핫픽스에 적용됩니다. 위에 나열된 SP3 JEE 핫픽스에 대한 설치 절차가 아닙니다.
 
 다음 단계를 수행하여 핫픽스를 다운로드하고 설치합니다.
 
