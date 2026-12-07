@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 3c24f3a201b510aadb216accab6307a3fcefeb2b
+source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
 workflow-type: tm+mt
-source-wordcount: '1531'
+source-wordcount: '1520'
 ht-degree: 2%
 ---
 # Adobe Experience Manager Forms 6.5 LTS 핫픽스{#aem-form-hotfix}
@@ -31,7 +31,7 @@ ht-degree: 2%
 이 문서에서는 알려진 문제를 해결하고, 시스템 안정성을 개선하며, AEM Forms 6.5 LTS의 전반적인 성능을 개선하기 위해 구현된 주요 수정 사항을 나열합니다.
 
 
-이 문서는 AEM Forms 6.5 LTS에 적용됩니다. LTS가 아닌 AEM 6.5 배포의 경우 [Adobe Experience Manager Forms 핫픽스](https://experienceleague.adobe.com/ko/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)를 참조하십시오.
+이 문서는 AEM Forms 6.5 LTS에 적용됩니다. LTS가 아닌 AEM 6.5 배포의 경우 [Adobe Experience Manager Forms 핫픽스](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)를 참조하십시오.
 
 >[!NOTE]
 >
@@ -54,13 +54,13 @@ ht-degree: 2%
       <em>적용 대상:</em> AEM Forms 6.5 LTS 서비스 팩 3 JEE 배포<br>
     </td>
     <td>
+      <p><strong>JEE의 AEM Forms</strong></p>
       <ul>
         <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-WEBSPHERE.TAR.GZ">WebSphere JEE 서버용 Linux의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
         <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-WEBSPHERE.ZIP">WebSphere JEE 서버용 Windows에서 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
         <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-JBOSS.TAR.GZ">JBoss JEE 서버용 Linux의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
         <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-JBOSS.ZIP">JBoss JEE 서버용 Windows의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
       </ul>
-      <p>SP3 JEE 핫픽스에 대한 사전 요구 사항 및 설치 지침은 엔지니어링 확인 후 추가됩니다.</p>
     </td>
     <td>
       <ul>
