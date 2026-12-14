@@ -21,31 +21,31 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 82ce00b2fc8e8cb0acef68aa1485e91e2936f018
 workflow-type: tm+mt
-source-wordcount: '546'
-ht-degree: 91%
+source-wordcount: '547'
+ht-degree: 60%
 ---
 # AEM 6.5 LTS 자주 묻는 질문(FAQ) {#faq}
 
 이 페이지에서는 AEM 6.5 LTS에 대해 자주 묻는 몇 가지 질문에 답변합니다.
 
-## Adobe가 AEM용 6.5 LTS를 릴리스한 이유는 무엇입니까?
+## AEM 6.5 LTS 릴리스의 목적은 무엇입니까?
 
-Adobe는 제공하는 애플리케이션의 보안 및 안정성을 위해 최선을 다하고 있습니다. AEM 6.5 장기 지원은 AEM 6.5에 대한 향후 업데이트를 위한 기반을 마련합니다. 특히, AEM 6.5 LTS에는 Oracle Java 17 및 Java 21에 대한 지원이 포함되어 있으며, 새로운 AEM 기능 및 혁신을 제공하는 AEM 분기가 될 것입니다.
+Adobe은 제공하는 애플리케이션의 보안 및 안정성에 최선을 다하고 있습니다. AEM 6.5 LTS(장기 지원)는 AEM 6.5에 대한 향후 업데이트의 기반을 제공합니다. 특히 AEM 6.5 LTS는 Oracle Java 17 및 Java 21에 대한 지원을 포함하며 새로운 AEM 기능과 혁신을 받는 AEM 분기입니다.
 
-## 온프레미스 고객입니다. AEM 6.5 LTS로 업그레이드하지 않으면 어떻게 됩니까?
+## 온-프레미스 고객입니다. AEM 6.5 LTS로 업그레이드하지 않으면 어떻게 됩니까?
 
-AEM 6.5 LTS에는 Oracle Java 17 및 Java 21에 대한 지원을 포함한 중요한 보안 및 안정성 업데이트가 포함됩니다. 조직은 6.5 LTS로 업그레이드할 계획을 세우는 것이 좋습니다. Adobe은 2027년 2월 28일까지 AEM 6.5를 계속 지원합니다. 자세한 내용은 [로드맵](https://experienceleague.adobe.com/ko/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)을 확인하세요.
+AEM 6.5 LTS에는 Oracle Java 17 및 Java 21에 대한 지원을 포함하여 중요한 보안 및 안정성 업데이트가 포함되어 있습니다. 조직은 6.5 LTS로 업그레이드할 계획을 세우는 것이 좋습니다. Adobe은 2027년 2월 28일까지 AEM 6.5를 계속 지원합니다. 자세한 내용은 [로드맵](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)을 참조하세요.
 
-## AEM 6.5 LTS로 업그레이드하면 기존의 사용자 정의 및 통합이 영향을 받습니까?
+## AEM 6.5 LTS로 업그레이드하는 경우 기존 사용자 지정 및 통합이 영향을 받습니까?
 
 AEM 6.5 LTS는 이전 버전과의 호환성을 유지하는 것을 목표로 하지만, 일부 레거시 기능 및 아티팩트는 제거되었습니다.
 현재 사용자 정의 및 통합에 미치는 영향을 평가하려면 [릴리스 정보](/help/release-notes/release-notes.md#deprecated-and-removed-features)와 [AEM 분석기 도구](/help/sites-deploying/aem-analyzer.md)를 검토해야 합니다.
 
-## AEM 6.5 LTS로 원활하게 전환하려면 어떻게 해야 합니까?
+## AEM 6.5 LTS로 성공적으로 전환하려면 어떻게 해야 합니까?
 
-원활한 전환을 위해 다음을 권장합니다.
+성공적인 전환을 위해 다음을 수행하는 것이 좋습니다.
 
 * [릴리스 정보](/help/release-notes/release-notes.md) 및 설명서를 철저히 검토합니다.
 * [AEM 분석기 도구](/help/sites-deploying/aem-analyzer.md)를 사용하여 업그레이드의 복잡성을 평가합니다.
@@ -64,6 +64,6 @@ AEM 6.5 LTS 서비스 팩은 최초 릴리스 이후 AEM 6.5 LTS에 적용된 �
 
 아니요. AEM 6.5 LTS에서 AEM 6.5 LTS 서비스 팩으로 업그레이드하기 위해 코드를 변경할 필요는 없습니다. 하지만 프로덕션 인스턴스에 서비스 팩을 적용하기 전에 항상 [릴리스 정보](/help/release-notes/release-notes.md)를 검토하고 스테이징 환경에서 사용자 정의 및 통합을 테스트하는 것이 좋습니다.
 
-## 새로운 AEM 6.5 LTS 설치로 처음부터 시작하고 싶습니다. AEM 6.5 LTS 서비스 팩으로 바로 시작할 수 있습니까?
+## 새 AEM 6.5 LTS 설정을 만들려고 하는데 AEM 6.5 LTS 서비스 팩으로 바로 시작할 수 있습니까?
 
-예. AEM 6.5 LTS GA 빌드를 설정하지 않고도 새로운 AEM 6.5 LTS 서비스 팩을 직접 설정할 수 있습니다. 자세한 내용은 [릴리스 정보](/help/release-notes/release-notes.md) 및 [사용자 정의 독립형 설치](/help/sites-deploying/custom-standalone-install.md) 섹션을 검토하는 것이 좋습니다.
+예. AEM 6.5 LTS GA 빌드를 설정하지 않고도 새 AEM 6.5 LTS 서비스 팩을 직접 설정할 수 있습니다. 자세한 내용은 [릴리스 정보](/help/release-notes/release-notes.md) 및 [사용자 정의 독립형 설치](/help/sites-deploying/custom-standalone-install.md) 섹션을 검토하는 것이 좋습니다.
