@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 15c96637807ac180453fa042168f375f4077a143
 workflow-type: tm+mt
 source-wordcount: '392'
-ht-degree: 78%
+ht-degree: 69%
 ---
 # AEM 6.5 LTS 기술 FAQ {#technical-faq}
 
@@ -42,7 +42,7 @@ Felix Health Check 프레임워크에 대한 자세한 내용은 [felix 설명�
 
 ### AEM Groovy Console 지원
 
-AEM 6.5에서 사용되던 AEM Groovy Console 버전은 Guava 종속성이 없기 때문에 AEM 6.5 LTS에서는 작동하지 않을 수 있습니다. AEM Groovy Console의 새로 지원되는 버전은 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)입니다.
+AEM 6.5에서 사용 중이던 AEM Groovy Console 버전은 Guava 종속성 누락으로 인해 AEM 6.5 LTS에서 작동하지 않습니다. AEM Groovy Console의 새로 지원되는 버전은 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)입니다.
 
 #### AEM Groovy Console에 필요한 추가 구성
 
@@ -64,7 +64,7 @@ AEM Groovy Console을 사용하는 경우 `com.adobe.granite.apicontroller.Filte
 
 아니요. AEM 6.5 LTS는 `jakarta.*` 패키지 네임스페이스로 마이그레이션된 Sling 아티팩트를 지원하지 않습니다. 코드 및 종속성에 `javax.*`을(를) 사용합니다(예: Sling 모델의 `jakarta.annotation.PostConstruct`이(가) 아닌 `javax.annotation.PostConstruct`). AEM 6.5 LTS의 슬링 모델 구현은 `javax.*`개의 주석만 인식하므로 초기화 중에 `jakarta.*`개의 주석이 자동으로 무시됩니다.
 
-자세한 내용은 기술 자료 문서 [AEM 6.5 LTS에서 `jakarta.annotation.PostConstruct`이(가) 있는 Sling 모델 실패](https://experienceleague.adobe.com/ko/docs/experience-cloud-kcs/kbarticles/ka-30339)를 참조하십시오.
+자세한 내용은 기술 자료 문서 [AEM 6.5 LTS에서 `jakarta.annotation.PostConstruct`이(가) 있는 Sling 모델 실패](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-30339)를 참조하십시오.
 
 ## 추가 도움말 보기
 
