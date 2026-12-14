@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f38dabfdc3c644afe8d445d9179addb557d3595
 workflow-type: tm+mt
-source-wordcount: '666'
+source-wordcount: '663'
 ht-degree: 0%
 ---
 # [!DNL Dynamic Media]의 접근성 {#working-with-three-d-assets-dm}
@@ -64,7 +64,7 @@ ht-degree: 0%
 
 ## [!DNL Dynamic Media] 뷰어에서 키보드 접근성 지원 {#keyboard-accessibility-for-dm-viewers}
 
-모든 기본 [!DNL Dynamic Media] 뷰어 구성 요소는 고객을 위해 키보드 접근성을 지원합니다.
+모든 표준 [!DNL Dynamic Media] 뷰어 구성 요소는 고객의 키보드 접근성을 지원합니다.
 
 Dynamic Media 뷰어 참조 안내서에서 [키보드 접근성 및 탐색](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/library/c-keyboard-accessibility.html?lang=ko)을 참조하십시오.
 

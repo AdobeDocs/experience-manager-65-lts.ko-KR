@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 15c96637807ac180453fa042168f375f4077a143
 workflow-type: tm+mt
 source-wordcount: '392'
-ht-degree: 78%
+ht-degree: 69%
 ---
 # AEM 6.5 LTS 기술 FAQ {#technical-faq}
 
@@ -42,7 +42,7 @@ Felix Health Check 프레임워크에 대한 자세한 내용은 [felix 설명�
 
 ### AEM Groovy Console 지원
 
-AEM 6.5에서 사용되던 AEM Groovy Console 버전은 Guava 종속성이 없기 때문에 AEM 6.5 LTS에서는 작동하지 않을 수 있습니다. AEM Groovy Console의 새로 지원되는 버전은 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)입니다.
+AEM 6.5에서 사용 중이던 AEM Groovy Console 버전은 Guava 종속성 누락으로 인해 AEM 6.5 LTS에서 작동하지 않습니다. AEM Groovy Console의 새로 지원되는 버전은 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)입니다.
 
 #### AEM Groovy Console에 필요한 추가 구성
 

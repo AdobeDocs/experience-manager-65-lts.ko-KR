@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: cb91d24c8751611a089f6624379a50c555914f61
 workflow-type: tm+mt
-source-wordcount: '2419'
+source-wordcount: '2410'
 ht-degree: 2%
 ---
 # Dynamic Media에서 3D 자산 작업 {#working-with-three-d-assets-dm}
@@ -62,15 +62,15 @@ Dynamic Media는 다음과 같은 3D 형식을 지원합니다.
 
 ## 빠른 시작: Dynamic Media의 3D 자산 {#quick-start-three-d}
 
-다음 단계별 워크플로 설명은 Dynamic Media - Scene7 모드에서 3D 자산을 빠르게 시작하고 실행하는 데 도움이 되도록 설계되었습니다.
+다음 단계별 워크플로 설명은 Dynamic Media - Scene7 모드에서 3D 자산 작업을 시작하는 데 도움이 되도록 설계되었습니다.
 
 >[!IMPORTANT]
 >
->3D 자산은 Dynamic Media - 하이브리드 모드에서 지원되지 않습니다.
+>3D 자산은 Dynamic Media—하이브리드 모드에서 지원되지 않습니다.
 
-Dynamic Media에서 3D 자산으로 작업하기 전에 Experience Manager 관리자가 Dynamic Media - Scene7 모드에서 Dynamic Media 클라우드 서비스를 이미 활성화하고 구성했는지 확인하십시오.
+Dynamic Media에서 3D 자산으로 작업하기 전에 Experience Manager 관리자가 Dynamic Media—Scene7 모드에서 Dynamic Media Cloud Services를 이미 활성화하고 구성했는지 확인하십시오.
 
-Dynamic Media - Scene7 모드 구성 및 [Dynamic Media - Scene7 모드 문제 해결](/help/assets/troubleshoot-dms7.md)에서 [Dynamic Media 클라우드 서비스 구성](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)을(를) 참조하십시오.
+Dynamic Media 구성—Scene7 모드 및 [Dynamic Media 문제 해결—Scene7 모드](/help/assets/troubleshoot-dms7.md)에서 [Dynamic Media Cloud Services 구성](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)을(를) 참조하십시오.
 
 1. **3D 자산 업로드**
 
@@ -87,7 +87,7 @@ Dynamic Media - Scene7 모드 구성 및 [Dynamic Media - Scene7 모드 문제 �
 
    * 3D 자산 보기
 
-     * [3D 자산 보기 및 상호 작용](#viewing-three-d-assets).
+     * [3D 자산을 보고 상호 작용합니다](#viewing-three-d-assets).
      * [차원 뷰어 사전 설정을 관리합니다](/help/assets/managing-viewer-presets.md).
 
    * 3D 자산 메타데이터 작업
@@ -104,19 +104,19 @@ Dynamic Media - Scene7 모드 구성 및 [Dynamic Media - Scene7 모드 문제 �
 
 이 섹션에서는 자산 세부 사항 페이지 내에서 및 Experience Manager Sites의 3D 미디어 구성 요소 내에서 두 가지 방법으로 3D 자산을 보고 상호 작용하는 방법에 대해 설명합니다.
 
-대화형 3D 뷰어에는 특히 3D 자산을 궤도 회전, 확대/축소 및 이동할 수 있는 대화형 카메라 컨트롤 컬렉션이 포함되어 있습니다.
+대화형 3D 뷰어에는 3D 자산을 궤도 회전, 확대/축소 및 이동할 수 있는 대화형 카메라 컨트롤 컬렉션이 포함되어 있습니다.
 
-에셋 세부 사항 페이지 보기에서 3D 에셋을 여는 데 걸리는 시간은 여러 요인에 따라 다릅니다. 이러한 요인에는 다음과 같은 것들이 포함됩니다.
+에셋 세부 사항 페이지 보기에서 3D 에셋을 여는 데 걸리는 시간은 여러 요인에 따라 다릅니다. 이러한 요인에는 다음이 포함됩니다.
 
 * 서버에 대한 대역폭.
-* 서버 대기 시간
+* 서버 대기 시간.
 * 이미지의 복잡성입니다.
 
-또한 대화식으로 카메라를 조작할 때는 워크스테이션, 노트북 또는 모바일 터치 장치와 같은 클라이언트 컴퓨터의 기능도 고려해야 합니다. 우수한 그래픽 기능을 갖춘 합리적으로 강력한 시스템은 대화형 3D 시청 환경을 더 유연하고 더 유리하게 만들 수 있습니다.
+또한, 대화식으로 카메라를 조작할 때는 워크스테이션, 노트북 또는 모바일 터치 장치와 같은 클라이언트 컴퓨터의 기능도 고려해야 합니다. 우수한 그래픽 기능을 갖춘 합리적으로 강력한 시스템은 대화형 3D 시청 환경을 더욱 효율적이고 효과적으로 만들 수 있습니다.
 
 >[!TIP]
 >
->뷰어 사전 설정 편집기에서 차원 뷰어 사전 설정을 열어 먼저 3D 파일을 업로드하지 않고도 3D 에셋을 탐색하는 방법을 연습할 수 있습니다. 차원 뷰어 사전 설정에는 상호 작용할 수 있는 내장 3D 자산이 있습니다.
+>먼저 3D 파일을 업로드하지 않고도 3D 에셋을 탐색하는 방법을 연습하려면 뷰어 사전 설정 편집기에서 차원 뷰어 사전 설정을 열 수 있습니다. 차원 뷰어 사전 설정에는 상호 작용할 수 있는 내장 3D 자산이 있습니다.
 >
 >[뷰어 사전 설정 관리](/help/assets/managing-viewer-presets.md)를 참조하십시오.
 
@@ -207,7 +207,7 @@ Dynamic Media에는 Adobe Experience Manager Sites에서 사용하여 웹 페이
 
 Experience Manager을 웹 컨텐츠 관리 시스템으로 사용하는 경우 3D 미디어 구성 요소를 통해 웹 페이지에 3D 자산을 추가할 수 있습니다.
 
-[페이지에 Dynamic Media 자산 추가](/help/assets/adding-dynamic-media-assets-to-pages.md)도 참조하세요.
+[페이지에 Dynamic Media Assets 추가](/help/assets/adding-dynamic-media-assets-to-pages.md)도 참조하세요.
 
 **웹 페이지에 3D 미디어 구성 요소를 추가하려면:**
 
@@ -216,7 +216,7 @@ Experience Manager을 웹 컨텐츠 관리 시스템으로 사용하는 경우 3
 
    ![3d-media-component-add](/help/assets/assets-dm/3d-media-component-edit.png)
 
-1. 도구 모음에서 사이드 패널 아이콘을 선택하여 패널 표시를 전환하거나 &quot;켜기&quot;합니다.
+1. 도구 모음에서 사이드 패널 아이콘을 선택하여 패널 표시를 전환하거나 활성화합니다.
 
 1. 사이드 패널에서 더하기 기호 아이콘을 선택하여 **[!UICONTROL 구성 요소]** 목록을 엽니다.
 
@@ -262,7 +262,7 @@ Experience Manager을 웹 컨텐츠 관리 시스템으로 사용하는 경우 3
 
 ## 정적 Dynamic Media 3D 자산 게시 {#publishing-three-d-assets}
 
-Dynamic Media에서는 Dynamic Media에서 *정적 콘텐츠*(으)로 지원되는 다양한 3D 파일 형식을 허용합니다. 정적 콘텐츠는 3D 자산을 업로드하고 게시할 수 있음을 의미하지만 3D 자산과 연결된 *변수 이미징* 또는 이미지 리팩팅을 지원하지 않습니다. Dynamic Media Imaging Server에서 3D 형식을 인식하지 못하기 때문입니다. 따라서 Dynamic Media에서 3D 자산을 게시한 후에는 복사할 수 있는 인스턴트 URL이 있습니다. 3D 에셋의 URL은 일반적인 Dynamic Media URL 구조를 따릅니다. 그러나 Dynamic Media의 기존 이미지 에셋과 달리 에셋의 URL에서는 매개 변수를 편집할 수 없습니다.
+Dynamic Media에서는 Dynamic Media에서 *정적 콘텐츠*(으)로 지원되는 다양한 3D 파일 형식을 허용합니다. 정적 콘텐츠는 3D 자산을 업로드하고 게시할 수 있음을 의미하지만 3D 자산과 연결된 *변수 이미징* 또는 이미지 리팩팅을 지원하지 않습니다. 그 이유는 Dynamic Media 이미징 서버가 3D 형식을 인식하지 못하기 때문입니다. 따라서 Dynamic Media에서 3D 자산을 게시한 후에는 복사할 수 있는 인스턴트 URL이 있습니다. 3D 에셋의 URL은 일반적인 Dynamic Media URL 구조를 따릅니다. 그러나 Dynamic Media의 기존 이미지 에셋과 달리 에셋의 URL에서는 매개 변수를 편집할 수 없습니다.
 
 [정적 자산의 URL 가져오기](/help/assets/linking-urls-to-yourwebapplication.md#obtaining-a-url-for-a-static-asset)도 참조하십시오.
 
@@ -270,7 +270,7 @@ Dynamic Media에서는 Dynamic Media에서 *정적 콘텐츠*(으)로 지원되�
 
 Experience Manager을 WCM으로 사용하는 경우 이 게시 방법을 사용하여 Dynamic Media 3D 자산을 웹 페이지에 바로 추가하십시오.
 
-[Dynamic Media 자산 게시](publishing-dynamicmedia-assets.md)도 참조하세요.
+[Dynamic Media Assets 게시](publishing-dynamicmedia-assets.md)도 참조하세요.
 
 [페이지 게시](/help/sites-authoring/publishing-pages.md)도 참조하세요.
 
