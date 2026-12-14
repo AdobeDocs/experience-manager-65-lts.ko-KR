@@ -54,7 +54,7 @@ Dynamic Media - Scene7 모드에는 360 비디오 자산의 배송에 대한 기
 
 Adobe Premiere Pro을 사용하여 360/VR 푸티지를 보고 편집할 수 있습니다. 예를 들어 로고, 텍스트, 효과 또는 전환을 추가할 수 있습니다.
 
-[360/VR 비디오 편집](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)을 참조하세요.
+[360/VR 비디오 편집](https://helpx.adobe.com/kr/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)을 참조하세요.
 
 ## 360 비디오 뷰어에 사용할 자산 업로드 {#uploading-assets-for-use-with-the-video-viewer}
 
