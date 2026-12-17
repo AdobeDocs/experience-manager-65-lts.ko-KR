@@ -23,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
+source-wordcount: '3727'
 ht-degree: 0%
 ---
 # 이미지 서버에 대한 Dynamic Media 게시 설정 구성
 
-Dynamic Media 게시 설정 옵션 구성은 다음과 같은 경우에만 사용할 수 있습니다.
+Dynamic Media 게시 설정 옵션은 다음과 같은 경우에만 사용할 수 있습니다.
 
 * Scene7 모드에서 Dynamic Media를 실행하고 있습니다. [Scene7 모드에서 Dynamic Media 사용](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)을 참조하십시오.
-* Adobe Experience Manager에 *기존* **[!UICONTROL Dynamic Media 구성]**(**[!UICONTROL Cloud Services]**&#x200B;에서)이 있습니다. [클라우드 서비스에서 Dynamic Media 구성 만들기](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)를 참조하십시오.
+* Adobe Experience Manager용 **[!UICONTROL 클라우드 서비스]**&#x200B;에 *기존* **[!UICONTROL 다이내믹 미디어 구성]**&#x200B;이(가) 있습니다. [클라우드 서비스에서 Dynamic Media 구성 만들기](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)를 참조하십시오.
 * 관리자 권한이 있는 Experience Manager 시스템 관리자입니다.
 
-숙련된 웹 사이트 개발자 및 프로그래머는 Dynamic Media 게시 설정을 사용하기 위한 것입니다. Adobe Dynamic Media는 게시 설정을 변경하는 사용자에게 Adobe Dynamic Media, HTTP 프로토콜 표준 및 규칙, 기본 이미징 기술에 익숙할 것을 권장합니다.
+웹 사이트 개발자 및 프로그래밍 전문가는 Dynamic Media 게시 설정을 사용하도록 설계되었습니다. Adobe Dynamic Media는 게시 설정을 변경하는 사용자에게 Adobe Dynamic Media, HTTP 프로토콜 표준 및 규칙, 기본 이미징 기술에 익숙할 것을 권장합니다.
 
 Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 사이트 또는 애플리케이션으로 에셋을 전달하는 방법을 결정하는 기본 설정을 지정합니다. 설정을 지정하지 않으면 Adobe Dynamic Media 서버는 Dynamic Media 게시 설정 페이지에서 구성한 기본 설정에 따라 자산을 전달합니다.
 
-추가 선택적 구성 작업은 [선택 사항 - Dynamic Media 설정 및 구성 - Scene7 모드 설정](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)을 참조하십시오.
+추가 구성 작업은 [선택 사항 - Dynamic Media 설정 및 구성 - Scene7 모드 설정](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)을 참조하십시오.
 
 >[!NOTE]
 >
->Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 따라서 Experience Manager 사용자 인터페이스를 통해 **[!UICONTROL 기본 업로드 옵션]**&#x200B;의 5개 탭에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
+>Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 5개의 Experience Manager 탭의 **[!UICONTROL 기본 업로드 옵션]**&#x200B;에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
 
 **Dynamic Media 게시 설치 이미지 서버를 구성하는 방법:**
 
@@ -66,7 +66,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
    * [색상 관리 특성](#color-management-attributes-tab) 탭
 
    ![Dynamic Media 게시 설정 페이지](/help/assets/assets-dm/dm-publish-setup.png)
-   *Dynamic Media 게시 설정 페이지(**[!UICONTROL 요청 특성]**&#x200B;탭이 선택됨).*<br><br>
+   *Dynamic Media 게시 설정 페이지(**[!UICONTROL 요청 특성]**탭이 선택됨).*<br><br>
 
 1. 완료되면 페이지의 오른쪽 상단 근처에 있는 **[!UICONTROL 저장]**&#x200B;을 클릭합니다.
 
@@ -86,7 +86,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
 **[!UICONTROL 규칙 집합 정의 파일 경로]** - 이미지 카탈로그의 규칙 집합 정의를 포함하는 파일을 지정합니다.
 
-Dynamic Media 뷰어 참조 안내서에서 [RuleSetFile](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-rulesetfile) 매개 변수도 참조하십시오.
+Dynamic Media 뷰어 참조 안내서에서 [RuleSetFile](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-rulesetfile) 매개 변수도 참조하십시오.
 
 >[!NOTE]
 >
@@ -98,21 +98,21 @@ Dynamic Media 뷰어 참조 안내서에서 [RuleSetFile](https://experienceleag
 
 | 설정 | 설명 |
 | --- | --- |
-| **[!UICONTROL 응답 이미지 크기 제한]** | 필수 사항입니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 기본 크기 제한이 너비: `3000` 및 높이: `3000`(으)로 자동 설정됩니다.<br>클라이언트에 반환되는 최대 응답 이미지 너비 및 높이를 지정합니다. 요청으로 인해 너비, 높이 또는 둘 다 이 설정보다 큰 응답 이미지가 표시되면 서버에서 오류를 반환합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [MaxPix](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 난독화 모드 요청]** | base64 인코딩을 유효한 요청에 적용하려는 경우 활성화합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [RequestObfuscation](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestobfuscation) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 잠금 모드 요청]** | 요청에 단순 해시 잠금을 포함하려면 활성화합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [RequestLock](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestlock) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 응답 이미지 크기 제한]** | 필수 사항입니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 기본 크기 제한이 너비: `3000` 및 높이: `3000`(으)로 자동 설정됩니다.<br>클라이언트에 반환되는 최대 응답 이미지 너비 및 높이를 지정합니다. 요청으로 인해 너비, 높이 또는 둘 다 이 설정보다 큰 응답 이미지가 표시되면 서버에서 오류를 반환합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [MaxPix](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 난독화 모드 요청]** | base64 인코딩을 유효한 요청에 적용하려는 경우 활성화합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [RequestObfuscation](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestobfuscation) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 잠금 모드 요청]** | 요청에 단순 해시 잠금을 포함하려면 활성화합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [RequestLock](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestlock) 매개 변수도 참조하십시오. |
 | **[!UICONTROL 기본 요청 특성]** | |
-| **[!UICONTROL 기본 이미지 파일 접미사]** | 필수 사항입니다.<br>경로에 파일 접미사가 없는 경우 카탈로그 경로 및 MaskPath 필드 값에 추가되는 기본 데이터 파일 확장명입니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultExt](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultext) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 글꼴 이름]** | 텍스트 레이어 요청에서 제공된 글꼴이 없는 경우 사용할 글꼴을 지정합니다. 이 값을 지정하면 이 이미지 카탈로그의 글꼴 맵 또는 기본 카탈로그의 글꼴 맵에서 유효한 글꼴 이름 값이어야 합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultFont](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultfont) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 이미지]** | 요청된 이미지를 찾을 수 없는 요청에 대한 응답으로 기본 이미지가 반환됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultImage](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-defaultimage) 매개 변수도 참조하세요.<br>**참고**: Dynamic Media Classic 계정에 **[!UICONTROL 설정]** > **[!UICONTROL 응용 프로그램]** > **[!UICONTROL 설치 프로그램 게시]**&#x200B;에서 선택한 **[!UICONTROL 기본 이미지]**&#x200B;가 있는 경우 **[!UICONTROL 기본 요청 특성]** 그룹에서 Experience Manager이 파일을 가져옵니다. 그런 다음 파일이 저장되고 **[!UICONTROL Dynamic Media 게시 설정]** 페이지를 처음 열 때 이 필드에서 사용할 수 있게 됩니다. |
-| **[!UICONTROL 기본 이미지 모드]** | 슬라이더 상자를 사용하면(오른쪽의 슬라이더) **[!UICONTROL 기본 이미지]**&#x200B;는 소스 이미지에서 누락된 각 레이어를 기본 이미지로 바꾸고 합성 이미지를 평소대로 반환합니다. 슬라이더 상자를 비활성화하면(왼쪽의 슬라이더) 누락된 이미지가 여러 레이어 중 하나이더라도 기본 이미지가 전체 합성 이미지를 대체합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultImageMode](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultimagemode) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 보기 크기]** | 필수 사항입니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 기본 보기 크기가 자동으로 너비: `1280` 및 높이: `1280`(으)로 설정됩니다.<br>요청에서 `wid=`, `hei=` 또는 `scl=`을(를) 사용하여 보기 크기를 명시적으로 지정하지 않는 경우 서버에서 응답 이미지를 이 너비 및 높이보다 크지 않도록 제한합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultPix](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 썸네일 크기]** | 필수.<br>썸네일 요청(`req=tmb`)에 대해 **[!UICONTROL 기본 보기 크기]** 특성 대신 사용됩니다. 썸네일 요청(`req=tmb`)이 `wid=`, `hei=` 또는 `scl=`을 사용하여 크기를 명시적으로 지정하지 않을 경우 서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultThumbPix](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 배경색]** | 실제 이미지 데이터를 포함하지 않는 응답 이미지의 영역을 채우는 데 사용되는 RGB 값을 지정합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [BkgColor](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 이미지 파일 접미사]** | 필수 사항입니다.<br>경로에 파일 접미사가 없는 경우 카탈로그 경로 및 MaskPath 필드 값에 추가되는 기본 데이터 파일 확장명입니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultExt](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultext) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 글꼴 이름]** | 텍스트 레이어 요청에서 제공된 글꼴이 없는 경우 사용할 글꼴을 지정합니다. 이 값을 지정하면 이 이미지 카탈로그의 글꼴 맵 또는 기본 카탈로그의 글꼴 맵에서 유효한 글꼴 이름 값이어야 합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultFont](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultfont) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 이미지]** | 요청된 이미지를 찾을 수 없는 요청에 대한 응답으로 기본 이미지가 반환됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultImage](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-defaultimage) 매개 변수도 참조하세요.<br>**참고**: Dynamic Media Classic 계정에 **[!UICONTROL 설정]** > **[!UICONTROL 응용 프로그램]** > **[!UICONTROL 설치 프로그램 게시]**&#x200B;에서 선택한 **[!UICONTROL 기본 이미지]**&#x200B;가 있는 경우 **[!UICONTROL 기본 요청 특성]** 그룹에서 Experience Manager이 파일을 가져옵니다. 그런 다음 파일이 저장되고 **[!UICONTROL Dynamic Media 게시 설정]** 페이지를 처음 열 때 이 필드에서 사용할 수 있게 됩니다. |
+| **[!UICONTROL 기본 이미지 모드]** | 슬라이더 상자를 사용하면(오른쪽의 슬라이더) **[!UICONTROL 기본 이미지]**&#x200B;는 소스 이미지에서 누락된 각 레이어를 기본 이미지로 바꾸고 합성 이미지를 평소대로 반환합니다. 슬라이더 상자를 비활성화하면(왼쪽의 슬라이더) 누락된 이미지가 여러 레이어 중 하나이더라도 기본 이미지가 전체 합성 이미지를 대체합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultImageMode](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultimagemode) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 보기 크기]** | 필수 사항입니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 기본 보기 크기가 자동으로 너비: `1280` 및 높이: `1280`(으)로 설정됩니다.<br>요청에서 `wid=`, `hei=` 또는 `scl=`을(를) 사용하여 보기 크기를 명시적으로 지정하지 않는 경우 서버에서 응답 이미지를 이 너비 및 높이보다 크지 않도록 제한합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultPix](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 썸네일 크기]** | 필수.<br>썸네일 요청(`req=tmb`)에 대해 **[!UICONTROL 기본 보기 크기]** 특성 대신 사용됩니다. 썸네일 요청(`req=tmb`)이 `wid=`, `hei=` 또는 `scl=`을 사용하여 크기를 명시적으로 지정하지 않을 경우 서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [DefaultThumbPix](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 배경색]** | 실제 이미지 데이터를 포함하지 않는 응답 이미지의 영역을 채우는 데 사용되는 RGB 값을 지정합니다.<br>Dynamic Media 뷰어 참조 안내서에서 [BkgColor](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor) 매개 변수도 참조하십시오. |
 | **[!UICONTROL JPEG 인코딩 특성]** |  |
-| **[!UICONTROL 품질]** | <br>JPEG 응답 이미지의 기본 특성을 지정합니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 **[!UICONTROL Quality]** 기본값이 `80`(으)로 자동 설정됩니다.<br>이 필드는 1 - 100 범위에서 정의됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [JpegQuality](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 품질]** | <br>JPEG 응답 이미지의 기본 특성을 지정합니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 테스트 이미지 제공]**&#x200B;에 대해 **[!UICONTROL Quality]** 기본값이 `80`(으)로 자동 설정됩니다.<br>이 필드는 1 - 100 범위에서 정의됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [JpegQuality](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality) 매개 변수도 참조하십시오. |
 | **[!UICONTROL 자동 다운샘플링]** | JPEG 인코더에서 사용하는 채도 다운샘플링을 활성화하거나 비활성화합니다. |
-| **[!UICONTROL 기본 재샘플링 모드]** | 이미지 데이터 크기를 조정하는 데 사용할 기본 재샘플링 및 보간 특성을 지정합니다. 요청에 `resMode`이(가) 지정되지 않은 경우 사용합니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 이미지 제공 테스트]**&#x200B;에 대해 기본 재샘플링 모드가 자동으로 `Sharp2`(으)로 설정됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [ResMode](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 재샘플링 모드]** | 이미지 데이터 크기를 조정하는 데 사용할 기본 재샘플링 및 보간 특성을 지정합니다. 요청에 `resMode`이(가) 지정되지 않은 경우 사용합니다.<br>새 Dynamic Media 계정의 경우 **[!UICONTROL 이미지 제공]** 및 **[!UICONTROL 이미지 제공 테스트]**&#x200B;에 대해 기본 재샘플링 모드가 자동으로 `Sharp2`(으)로 설정됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [ResMode](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode) 매개 변수도 참조하십시오. |
 
 ## 일반 썸네일 속성 탭 {#common-thumbnail-attributes-tab}
 
@@ -120,12 +120,12 @@ Dynamic Media 뷰어 참조 안내서에서 [RuleSetFile](https://experienceleag
 
 | 설정 | 설명 |
 | --- | --- |
-| **[!UICONTROL 썸네일용 기본 배경색]** | 실제 이미지 데이터를 포함하지 않는 출력 썸네일 이미지의 영역을 채우는 데 사용되는 RGB 값을 지정합니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]** 또는 **[!UICONTROL 텍스처]**(으)로 설정된 경우.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbBkgColor](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbbkgcolor) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 수평 정렬]** | `wid=` 및 `hei=` 값으로 지정된 응답 이미지 사각형에서 썸네일 이미지의 수평 정렬을 지정합니다.<br>썸네일 요청(`req=tmb`)에만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]**(으)로 설정된 경우<br>선택할 수 있는 세 가지 수평 정렬이 있습니다. **[!UICONTROL 가운데 정렬]**, **[!UICONTROL 왼쪽 정렬]**, **[!UICONTROL 오른쪽 정렬]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbHorizAlign](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbhorizalign) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 수직 정렬]** | `wid=` 및 `hei=` 값으로 지정된 응답 이미지 사각형에서 썸네일 이미지의 수직 정렬을 지정합니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]**(으)로 설정된 경우<br>선택할 수 있는 세 가지 수직 정렬이 있습니다. **[!UICONTROL 위쪽 정렬]**, **[!UICONTROL 가운데 정렬]**, **[!UICONTROL 아래쪽 정렬]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbVertAlign](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbvertalign) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 캐시 TTL]** | 특정 카탈로그 레코드에 유효한 카탈로그 만료 값이 없는 경우 기본 만료 간격을 시간 단위로 지정합니다. 만료되지 않는 것으로 표시하려면 `-1`(으)로 설정하십시오. <br>Dynamic Media 뷰어 참조 안내서에서 [만료](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 썸네일 유형]** | 특정 카탈로그 레코드에 유효한 카탈로그 ThumbType 값이 없는 경우 썸네일 유형의 기본값이 제공됩니다. 썸네일 요청(`req=tmb`)에만 사용됩니다.<br>선택할 수 있는 썸네일 유형은 다음과 같습니다. **[!UICONTROL 자르기]**, **[!UICONTROL 맞춤]**, **[!UICONTROL 텍스처]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbType](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbtype) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 기본 썸네일 해상도]** | 특정 카탈로그 레코드에 유효한 카탈로그 ThumbRes 값이 없는 경우 썸네일 개체 해상도의 기본값이 제공됩니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 텍스처]**(으)로 설정된 경우.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbRes](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbres) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 썸네일용 기본 배경색]** | 실제 이미지 데이터를 포함하지 않는 출력 썸네일 이미지의 영역을 채우는 데 사용되는 RGB 값을 지정합니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]** 또는 **[!UICONTROL 텍스처]**(으)로 설정된 경우.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbBkgColor](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbbkgcolor) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 수평 정렬]** | `wid=` 및 `hei=` 값으로 지정된 응답 이미지 사각형에서 썸네일 이미지의 수평 정렬을 지정합니다.<br>썸네일 요청(`req=tmb`)에만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]**(으)로 설정된 경우<br>선택할 수 있는 세 가지 수평 정렬이 있습니다. **[!UICONTROL 가운데 정렬]**, **[!UICONTROL 왼쪽 정렬]**, **[!UICONTROL 오른쪽 정렬]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbHorizAlign](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbhorizalign) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 수직 정렬]** | `wid=` 및 `hei=` 값으로 지정된 응답 이미지 사각형에서 썸네일 이미지의 수직 정렬을 지정합니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 맞춤]**(으)로 설정된 경우<br>선택할 수 있는 세 가지 수직 정렬이 있습니다. **[!UICONTROL 위쪽 정렬]**, **[!UICONTROL 가운데 정렬]**, **[!UICONTROL 아래쪽 정렬]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbVertAlign](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbvertalign) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 캐시 TTL]** | 특정 카탈로그 레코드에 유효한 카탈로그 만료 값이 없는 경우 기본 만료 간격을 시간 단위로 지정합니다. 만료되지 않는 것으로 표시하려면 `-1`(으)로 설정하십시오. <br>Dynamic Media 뷰어 참조 안내서에서 [만료](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 썸네일 유형]** | 특정 카탈로그 레코드에 유효한 카탈로그 ThumbType 값이 없는 경우 썸네일 유형의 기본값이 제공됩니다. 썸네일 요청(`req=tmb`)에만 사용됩니다.<br>선택할 수 있는 썸네일 유형은 다음과 같습니다. **[!UICONTROL 자르기]**, **[!UICONTROL 맞춤]**, **[!UICONTROL 텍스처]**.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbType](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbtype) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 기본 썸네일 해상도]** | 특정 카탈로그 레코드에 유효한 카탈로그 ThumbRes 값이 없는 경우 썸네일 개체 해상도의 기본값이 제공됩니다. 썸네일 요청(`req=tmb`)에 대해서만 사용되며 **[!UICONTROL 기본 썸네일 유형]** 설정이 **[!UICONTROL 텍스처]**(으)로 설정된 경우.<br>Dynamic Media 뷰어 참조 안내서에서 [ThumbRes](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-thumbres) 매개 변수도 참조하십시오. |
 
 ## 색상 관리 속성 탭 {#color-management-attributes-tab}
 
@@ -140,7 +140,7 @@ Dynamic Media 뷰어 참조 안내서에서 [RuleSetFile](https://experienceleag
 
 서로 다른 렌더링 의도는 서로 다른 규칙을 사용하여 소스 색상이 조정되는 방식을 결정합니다.
 
-Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent) 매개 변수도 참조하십시오.
+Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent) 매개 변수도 참조하십시오.
 
 >[!NOTE]
 >
@@ -148,9 +148,9 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 | 설정 | 특성 |
 | --- | --- |
-| **[!UICONTROL CMYK 기본 색상 공간]** | CMYK 데이터의 작업 프로파일로 사용할 ICC 색상 프로파일의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 CMYK 원본 이미지를 포함할 때 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다. 모든 CMYK 작업 공간은 장치에 따라 다르므로 실제 잉크와 용지 조합을 기반으로 합니다. Adobe에서 제공하는 CMYK 작업 공간은 표준 상업용 인쇄 조건을 기반으로 합니다.<br> Dynamic Media 뷰어 참조 안내서에서 [IccProfileCMYK](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk) 매개 변수도 참조하십시오. |
-| **[!UICONTROL 회색 음영 기본 색상 공간]** | 회색 음영 데이터의 작업 프로파일로 사용할 ICC 색상 프로파일의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 회색 음영 원본 이미지를 포함할 때 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [IccProfileGray](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray) 매개 변수도 참조하십시오. |
-| **[!UICONTROL RGB 기본 색상 공간]** | RGB 데이터의 작업 프로필로 사용할 ICC 색상 프로필의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 RGB 소스 이미지가 포함된 경우 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다. 일반적으로 특정 장치(예: 모니터 프로필)의 프로필이 아닌 **[!UICONTROL Adobe RGB]** 또는 **[!UICONTROL sRGB]**&#x200B;을(를) 선택하는 것이 좋습니다. **[!UICONTROL sRGB]**&#x200B;은(는) 웹에서 이미지를 보는 데 사용되는 표준 모니터의 색상 공간을 정의하므로 웹이나 모바일 장치용 이미지를 준비할 때 권장됩니다. **[!UICONTROL sRGB]**&#x200B;은(는) 소비자 수준 디지털 카메라의 이미지로 작업할 때도 좋은 선택입니다. 이러한 카메라 대부분은 sRGB를 기본 색상 공간으로 사용하기 때문입니다.<br>Dynamic Media 뷰어 참조 안내서에서 [IccProfileRBG](https://experienceleague.adobe.com/ko/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb) 매개 변수도 참조하십시오. |
+| **[!UICONTROL CMYK 기본 색상 공간]** | CMYK 데이터의 작업 프로파일로 사용할 ICC 색상 프로파일의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 CMYK 원본 이미지를 포함할 때 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다. 모든 CMYK 작업 공간은 장치에 따라 다르므로 실제 잉크와 용지 조합을 기반으로 합니다. Adobe에서 제공하는 CMYK 작업 공간은 표준 상업용 인쇄 조건을 기반으로 합니다.<br> Dynamic Media 뷰어 참조 안내서에서 [IccProfileCMYK](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk) 매개 변수도 참조하십시오. |
+| **[!UICONTROL 회색 음영 기본 색상 공간]** | 회색 음영 데이터의 작업 프로파일로 사용할 ICC 색상 프로파일의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 회색 음영 원본 이미지를 포함할 때 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다.<br>Dynamic Media 뷰어 참조 안내서에서 [IccProfileGray](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray) 매개 변수도 참조하십시오. |
+| **[!UICONTROL RGB 기본 색상 공간]** | RGB 데이터의 작업 프로필로 사용할 ICC 색상 프로필의 이름을 지정합니다. **[!UICONTROL 지정되지 않음]**&#x200B;을 선택하면 RGB 소스 이미지가 포함된 경우 이 이미지 카탈로그에 대해 색상 관리가 비활성화됩니다. 일반적으로 특정 장치(예: 모니터 프로필)의 프로필이 아닌 **[!UICONTROL Adobe RGB]** 또는 **[!UICONTROL sRGB]**&#x200B;을(를) 선택하는 것이 좋습니다. **[!UICONTROL sRGB]**&#x200B;은(는) 웹에서 이미지를 보는 데 사용되는 표준 모니터의 색상 공간을 정의하므로 웹이나 모바일 장치용 이미지를 준비할 때 권장됩니다. **[!UICONTROL sRGB]**&#x200B;은(는) 소비자 수준 디지털 카메라의 이미지로 작업할 때도 좋은 선택입니다. 이러한 카메라 대부분은 sRGB를 기본 색상 공간으로 사용하기 때문입니다.<br>Dynamic Media 뷰어 참조 안내서에서 [IccProfileRBG](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb) 매개 변수도 참조하십시오. |
 | **[!UICONTROL 색상 변환 렌더링 의도]** | **[!UICONTROL 가시 범위]** - 색상 값 자체가 변경될 수 있지만 사람의 눈에 자연스럽게 보이도록 색상 간의 시각적 관계를 유지하는 것을 목표로 합니다. 이 의도는 색상 영역 외의 색상이 많은 사진 이미지에 적합합니다. 이 설정은 일본 인쇄 업계의 표준 렌더링 목적입니다. |
 |  | **[!UICONTROL 상대 색도계]** - 원본 색상 공간의 가장 밝은 영역을 대상 색상 공간의 가장 밝은 영역과 비교하고 모든 색상을 그에 따라 이동합니다. 색상 영역 외의 색상은 대상 색상 공간에서 가장 가까운 재현 가능한 색상으로 이동됩니다. [상대 색도계]는 [가시 범위]보다 이미지의 원래 색상을 더 많이 유지합니다. 이 설정은 북미 및 유럽에서의 인쇄를 위한 표준 렌더링 목적입니다. |
 |  | **[!UICONTROL 채도]** - 색상 정확도를 희생하여 이미지에 선명한 색상을 만들려고 합니다. 이 렌더링 의도는 그래프 또는 차트와 같은 비즈니스 그래픽에 적합하며, 밝은 채도 색상이 색상 간의 정확한 관계보다 더 중요합니다. |
@@ -158,7 +158,7 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 ## 공개하기 전에 자산 테스트 {#test-assets-before-making-public}
 
-보안 테스트는 구성 가능한 IP 주소 및 범위 세트를 기반으로 하여 보안 테스트 환경을 정의하고 강력한 B2B 솔루션을 구축할 수 있도록 해줍니다. 이 기능을 사용하면 Adobe Dynamic Media 배포와 콘텐츠 관리 및 비즈니스 시스템의 아키텍처를 일치시킬 수 있습니다.
+보안 테스트를 통해 보안 테스트 환경을 정의하고 구성 가능한 IP 주소 및 범위 세트를 기반으로 안정적인 B2B 솔루션을 구축할 수 있습니다. 이 기능을 사용하면 Adobe Dynamic Media 배포와 콘텐츠 관리 및 비즈니스 시스템의 아키텍처를 일치시킬 수 있습니다.
 
 보안 테스트를 사용하면 게시되지 않은 콘텐츠로 웹 사이트의 스테이징 버전을 미리 볼 수 있습니다.
 
@@ -166,7 +166,7 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 * 공개 시작 전에 웹 사이트 미리 보기(스테이징 웹 사이트).
 * B2B 웹 애플리케이션에서 가격을 표시하는 eCatalogs와 같이 제한된 액세스가 필요한 자산을 제공합니다.
-* 제품 정보 관리 시스템, 고객 서비스 애플리케이션, 교육 사이트 등의 일부로 방화벽 뒤에 있는 자산을 사용합니다.
+* 방화벽 뒤에 있는 자산을 제품 정보 관리 시스템, 고객 서비스 애플리케이션, 교육 사이트 또는 유사한 시스템의 일부로 사용합니다.
 
 >[!NOTE]
 >
@@ -174,9 +174,9 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 ### 보안 테스트 작동 방식 {#how-test-assets-works}
 
-대부분의 기업은 방화벽을 뚫고 인터넷을 운영한다. 특정 경로를 통해, 그리고 일반적으로 제한된 범위의 공개 IP 주소를 통해 인터넷에 액세스할 수 있습니다.
+대부분의 기업은 방화벽으로 인터넷 네트워크를 보호합니다. 특정 경로를 통해, 그리고 일반적으로 제한된 범위의 공개 IP 주소를 통해 인터넷에 액세스할 수 있습니다.
 
-회사 네트워크에서 [https://www.whatismyip.com](https://www.whatismyip.com/)과(와) 같은 웹 사이트를 사용하여 공용 IP 주소를 확인하거나 회사 IT 조직에 이 정보를 요청할 수 있습니다.
+회사 네트워크에서 [https://www.whatismyip.com](https://www.whatismyip.com/)과(와) 같은 웹 사이트를 사용하여 공개 IP 주소를 확인하거나 회사 IT 조직에 이 정보를 요청할 수 있습니다.
 
 Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내부 애플리케이션을 위한 전용 이미지 서버를 구축합니다. 이 서버에 대한 모든 요청은 원본 IP 주소를 확인합니다. 수신 요청이 승인된 IP 주소 목록 내에 없는 경우 실패 응답이 반환됩니다. Adobe Dynamic Media 회사 관리자는 회사의 보안 테스트 환경에 대해 승인된 IP 주소 목록을 구성합니다.
 
@@ -193,7 +193,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
 * 이미지.
 * 비네팅(렌더링 서버 요청)
 * 고객은 사용할 수 있는 렌더링 서버 지원을 명시적으로 요청해야 합니다.
-* 이미지 세트, eCatalog, 렌더 세트 및 미디어 세트를 포함한 집합입니다.
+* 이미지, eCatalog, 렌더링 및 미디어 세트를 포함하는 집합입니다.
 * 표준 Adobe Dynamic Media 리치 미디어 뷰어.
 * Adobe Dynamic Media OnDemand JSP 페이지
 * PDF 파일 및 점진적으로 제공되는 비디오와 같은 정적 콘텐츠
@@ -209,7 +209,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
 
   >[!IMPORTANT]
   >
-  >2023년 5월 1일부터 Dynamic Media의 UGC 에셋은 업로드일로부터 최대 60일까지 사용할 수 있습니다. 60일 후 자산이 제거됩니다.
+  >2023년 5월 1일부터 Dynamic Media의 UGC Assets은 업로드일로부터 60일 동안 사용할 수 있습니다. 60일 후 자산이 제거됩니다.
 
   >[!NOTE]
   >
@@ -238,7 +238,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
    * IP 주소를 더 추가하려면 앞의 세 단계를 반복합니다.
    * 다음 단계로 진행합니다.
 
-1. 이미지 서버 페이지의 오른쪽 위 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택합니다.
+1. 이미지 서버 페이지의 오른쪽 상단 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택합니다.
 1. 원하는 이미지를 Adobe Dynamic Media 계정에 업로드합니다.
 
 <!--    See [Upload files](uploading-files.md#uploading_files). -->
