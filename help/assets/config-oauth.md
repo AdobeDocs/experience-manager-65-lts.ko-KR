@@ -21,19 +21,19 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 043ddf3fcf54e756bc8985543861619c0ef1a885
 workflow-type: tm+mt
 source-wordcount: '1079'
-ht-degree: 9%
+ht-degree: 7%
 ---
 # OAuth 자격 증명에 대한 스마트 태그 문제 해결 {#oauth-config}
 
-스마트 컨텐츠 서비스와 보안 방식으로 상호 작용하려면 [!DNL Adobe Experience Manager] 응용 프로그램에 대한 동의를 채택하려면 공개 권한 부여 구성이 필요합니다.
+[!DNL Adobe Experience Manager] 응용 프로그램이 보안 방식으로 스마트 콘텐츠 서비스와 상호 작용하는 데 동의하려면 개방형 권한 부여 구성이 필요합니다.
 
 >[!NOTE]
 >
 > 2024년 6월 이후부터는 새 JWT 자격 증명을 만들 수 없습니다. 앞으로 OAuth 서버 간 자격 증명만 생성됩니다.
-> JWT 통합은 기존 AMS 및 온프레미스 사용자에 대해서만 2025년 1월까지 계속 작동합니다.
+> JWT 통합은 기존 AMS(Adobe Managed Services) 및 온프레미스 사용자에 대해서만 2025년 1월까지 작동합니다.
 
 ## 새 AMS 사용자에 대한 OAuth 구성 {#oauth-config-existing-ams-users}
 
@@ -45,22 +45,22 @@ ht-degree: 9%
 
 ## 기존 AMS 사용자에 대한 OAuth 구성 {#oauth-config-new-ams-users}
 
-이 방법론의 단계를 수행하기 전에 다음을 구현해야 합니다.
+이 절차의 단계를 수행하기 전에 다음을 구현해야 합니다.
 
 ### 사전 요구 사항 {#prereqs-config-oauth-onprem}
 
 OAuth 구성을 사용하려면 다음 사전 요구 사항이 필요합니다.
 
 * [Developer Console](https://developer.adobe.com/console/user/servicesandapis)에서 새 OAuth 통합을 만듭니다. 아래 단계에서 `ClientID`, `ClientSecret`, `OrgID` 및 기타 속성을 사용하십시오.
-* 이 경로 `/apps/system/config in crx/de`에서 다음 파일을 찾을 수 있습니다.
+* `crx/de`의 이 경로 `/apps/system/config`에서 다음 파일을 찾을 수 있습니다.
   * `com.**adobe**.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`
   * `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`
 
-### 기존 AMS 및 On prem 사용자에 대한 OAuth 구성 {#steps-config-oauth-onprem}
+### 기존 AMS 및 온프레미스 사용자에 대한 OAuth 구성 {#steps-config-oauth-onprem}
 
-시스템 관리자가 아래 단계를 수행할 수 있습니다. AMS 고객은 Adobe 담당자에게 연락하거나 [지원 프로세스](https://experienceleague.adobe.com/ko?lang=en&support-tab=home#support)에 따라 지원 티켓을 제출할 수 있습니다.
+시스템 관리자는 다음 단계를 수행할 수 있습니다. AMS 고객은 Adobe 담당자에게 연락하거나 [지원 프로세스](https://experienceleague.adobe.com/ko?lang=en&support-tab=home#support)에 따라 지원 티켓을 제출합니다.
 
-1. `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`에서 아래 속성을 추가하거나 업데이트하십시오.
+1. `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`에서 다음 속성을 추가하거나 업데이트하십시오.
 
    * `auth.token.provider.authorization.grants="client_credentials"`
    * `auth.token.provider.orgId="<OrgID>"`
@@ -71,7 +71,7 @@ OAuth 구성을 사용하려면 다음 사전 요구 사항이 필요합니다.
    * `auth.access.token.request`을(를) `"https://ims-na1.adobelogin.com/ims/token/v3"`(으)로 업데이트
 1. 파일 이름을 `com.adobe.granite.auth.oauth.accesstoken.provider-<randomnumber>.config`(으)로 바꾸십시오.
 1. `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`에서 아래 단계를 수행합니다.
-   * 새 OAuth 통합에서 클라이언트 암호로 auth.ims.client.secret 속성을 업데이트합니다.
+   * 새 OAuth 통합에서 클라이언트 암호로 `auth.ims.client.secret` 속성을 업데이트합니다.
    * 파일 이름을 `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl-<randomnumber>.config`(으)로 바꾸기
 1. CRXDE와 같은 콘텐츠 저장소 개발 콘솔의 모든 변경 사항을 저장합니다.
 <!--
@@ -142,7 +142,7 @@ OAuth 구성을 사용하려면 다음 사전 요구 사항이 필요합니다.
    >
    >[!UICONTROL 서비스 URL]&#x200B;(으)로 제공된 URL은 브라우저를 통해 액세스할 수 없으며 404 오류가 발생합니다. [!UICONTROL 서비스 URL] 매개 변수의 동일한 값으로 구성이 정상적으로 작동합니다. 전체 서비스 상태 및 유지 관리 일정은 [https://status.adobe.com/ko-kr](https://status.adobe.com/ko-kr)을(를) 참조하십시오.
 
-1. **[!UICONTROL OAuth 통합을 위한 공개 인증서 다운로드]**&#x200B;를 클릭하고 공개 인증서 파일 `AEM-SmartTags.crt`을(를) 다운로드합니다. 또한 Adobe 개발자 콘솔에서 이 인증서를 더 이상 업로드할 필요가 없습니다.
+1. **[!UICONTROL OAuth 통합을 위한 공개 인증서 다운로드]**&#x200B;를 클릭하고 공개 인증서 파일 `AEM-SmartTags.crt`을(를) 다운로드합니다. 또한 Adobe Developer Console에서 이 인증서를 더 이상 업로드할 필요가 없습니다.
 
    ![스마트 태그 지정 서비스에 대해 만들어진 설정의 표현](assets/smart-tags-download-public-cert1.png)
 
@@ -181,7 +181,7 @@ OAuth 구성을 사용하려면 다음 사전 요구 사항이 필요합니다.
 
 통합을 구성하려면 Adobe Developer Console 통합에서 [!UICONTROL 기술 계정 ID], [!UICONTROL 조직 ID], [!UICONTROL 클라이언트 암호] 및 [!UICONTROL 클라이언트 ID] 필드 값을 사용합니다. 스마트 태그 클라우드 구성을 만들면 [!DNL Experience Manager] 배포의 API 요청을 인증할 수 있습니다.
 
-1. [!DNL Experience Manager]에서 **[!UICONTROL 도구]** > **[!UICONTROL Cloud Service]** > **[!UICONTROL 레거시 클라우드 서비스]**(으)로 이동하여 [!UICONTROL 클라우드 서비스] 콘솔을 엽니다.
+1. [!DNL Experience Manager]에서 **[!UICONTROL 도구]** > **[!UICONTROL 클라우드 서비스]** > **[!UICONTROL 레거시 클라우드 서비스]**(으)로 이동하여 [!UICONTROL 클라우드 서비스] 콘솔을 엽니다.
 
 1. **[!UICONTROL Assets 스마트 태그]**&#x200B;에서 위에서 만든 구성을 엽니다. 서비스 설정 페이지에서 **[!UICONTROL 편집]**&#x200B;을 클릭합니다.
 
@@ -200,4 +200,4 @@ OAuth 구성을 사용하려면 다음 사전 요구 사항이 필요합니다.
 >
 >* [개요 및 스마트 태그 교육 방법](enhanced-smart-tags.md)
 >* [스마트 태그 지정 구성](config-smart-tagging.md)
->* 스마트 태그에 대한 [비디오 튜토리얼](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html?lang=ko)
+>* 스마트 태그에 대한 [비디오 튜토리얼](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html)

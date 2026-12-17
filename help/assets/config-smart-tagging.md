@@ -21,10 +21,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: a3bdd3b19b52aa53927e40d5211de434f3cb970b
 workflow-type: tm+mt
-source-wordcount: '1992'
-ht-degree: 20%
+source-wordcount: '1978'
+ht-degree: 19%
 ---
 # 스마트 태그 지정을 위해 [!DNL Assets] 준비 {#configure-asset-tagging-using-the-smart-content-service}
 
@@ -37,7 +37,7 @@ ht-degree: 20%
 
 >[!IMPORTANT]
 >
->AEM 6.5의 스마트 태그 구성에 대해서는 [스마트 태그 지정을 위한 Assets 준비](https://experienceleague.adobe.com/ko/docs/experience-manager-65/content/assets/administer/config-smart-tagging)를 참조하십시오.
+>AEM 6.5에서 스마트 태그를 구성하려면 [스마트 태그 지정을 위한 Assets 준비](https://experienceleague.adobe.com/ko/docs/experience-manager-65/content/assets/administer/config-smart-tagging)를 참조하십시오.
 
 **새 사용자**
 
@@ -45,7 +45,7 @@ ht-degree: 20%
 
 **기존 사용자**
 
-이미 이 기능이 활성화되어 있는 기존 온-프레미스 사용자는 스마트 컨텐츠 서비스를 계속 사용할 수 있습니다.
+이 기능이 이미 활성화되어 있는 기존 On-Premise 사용자는 스마트 컨텐츠 서비스를 계속 사용할 수 있습니다.
 
 ## Adobe Developer Console과 통합 {#integrate-adobe-io}
 
@@ -86,7 +86,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 1. **[!UICONTROL 제품 프로필 선택]** 페이지에서 **[!UICONTROL 스마트 컨텐츠 서비스]**&#x200B;를 선택합니다. **[!UICONTROL 구성된 API 저장]**&#x200B;을 클릭합니다.
 
-   페이지에 구성에 대한 자세한 정보가 표시됩니다. 스마트 태그를 구성하려면 [!DNL Experience Manager]에 있는 클라우드 구성의 [!UICONTROL Assets 스마트 태그 지정 서비스 설정]에서 이 값을 복사하고 추가하려면 이 페이지를 열어 두십시오.
+   페이지에 구성에 대한 자세한 정보가 표시됩니다. 이 페이지를 열어 두고 [!DNL Experience Manager]의 [!UICONTROL Assets 스마트 태그 지정 서비스 설정] 클라우드 구성에 이러한 값을 복사하여 추가하여 스마트 태그를 구성하십시오.
 
    ![Developer Console의 OAuth 자격 증명](assets/ims-configuration-developer-console.png)
 
@@ -114,7 +114,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 1. 만든 구성을 선택하고 **[!UICONTROL 상태 확인]**&#x200B;을 클릭합니다.
 
-1. 구성 상태가 정상 상태인 경우 상태 확인 대화 상자를 확인하고 닫기 를 클릭합니다.
+1. 구성이 정상 상태인 경우 상태 확인 대화 상자를 확인하고 닫기 를 클릭합니다.
 
 ### 새 구성 만들기 {#configure-smart-content-service}
 
@@ -124,7 +124,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 1. 새 구성을 만들려면 **[!UICONTROL 만들기]**&#x200B;를 클릭하십시오. 그렇지 않으면 **[!UICONTROL 속성]**&#x200B;을 클릭하여 기존 구성을 업데이트합니다.
 
-1. 다음 필드를 채웁니다.
+1. 다음 필드를 작성합니다.
 
    ![스마트 태그 구성](assets/smart-tags-config.png)
 
@@ -189,7 +189,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 ## 스마트 컨텐츠 서비스 교육 {#training-the-smart-content-service}
 
-스마트 컨텐츠 서비스가 비즈니스 분류법을 인식하도록 하려면 비즈니스와 관련된 태그가 이미 포함된 자산 세트에서 실행합니다. 브랜드 이미지에 효과적으로 태그를 지정하려면 스마트 컨텐츠 서비스는 교육 이미지가 특정 지침을 준수해야 합니다. 교육 후 서비스는 유사한 에셋 세트에 동일한 분류법을 적용할 수 있습니다.
+스마트 컨텐츠 서비스가 비즈니스 분류법을 인식하도록 하려면 비즈니스와 관련된 태그가 이미 포함된 자산 세트에서 실행합니다. 브랜드 이미지에 효과적으로 태그를 지정하려면 스마트 컨텐츠 서비스에서는 교육 이미지가 특정 지침을 준수해야 합니다. 교육 후 서비스는 유사한 에셋 세트에 동일한 분류법을 적용할 수 있습니다.
 
 관련 태그를 적용하는 기능을 개선하기 위해 서비스를 여러 번 교육할 수 있습니다. 각 교육 주기 후에 태그 지정 워크플로우를 실행하고 자산에 적절하게 태그가 지정되었는지 확인합니다.
 
@@ -201,17 +201,17 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 ### 교육 지침 {#guidelines-for-training}
 
-최상의 결과를 얻기 위해 교육 세트의 이미지는 다음 지침을 따릅니다.
+최상의 결과를 얻으려면 교육 세트의 이미지가 다음 지침을 준수해야 합니다.
 
 **수량 및 크기:** 태그당 최소 30개의 이미지가 필요합니다. 긴 쪽은 최소 500픽셀이어야 합니다.
 
 **일관성**: 특정 태그에 사용되는 이미지가 시각적으로 유사합니다.
 
-예를 들어 이러한 모든 이미지는 시각적으로 유사하지 않으므로 `my-party`(교육용)으로 태그를 지정하는 것은 좋지 않습니다.
+예를 들어 이러한 모든 이미지는 시각적으로 일관되지 않으므로 `my-gathering`(교육용)으로 태그를 지정하는 것은 권장되지 않습니다.
 
 ![교육에 대한 지침을 설명하는 그림 이미지](/help/assets/assets/do-not-localize/coherence.png)
 
-**적용 범위**: 교육에 있는 이미지에 충분한 다양성을 사용하십시오. 아이디어는 Experience Manager이 올바른 것에 집중하는 법을 배울 수 있도록 몇 가지 그러나 합리적으로 다양한 사례를 제공하는 것입니다. 시각적으로 다른 이미지에 동일한 태그를 적용하는 경우에는 각 종류의 예제를 5개 이상 포함하십시오.
+**적용 범위**: 교육 이미지에 충분한 다양성을 사용하십시오. 목표는 Experience Manager이 관련 기능을 식별하는 방법을 학습할 수 있도록 몇 가지 그러나 합리적으로 다양한 예를 제공하는 것입니다. 시각적으로 다른 이미지에 동일한 태그를 적용하는 경우에는 각 종류의 예제를 5개 이상 포함하십시오.
 
 예를 들어 태그 *모델-아래-포즈*&#x200B;의 경우 태그 지정 중에 유사한 이미지를 더 정확하게 식별하기 위해 서비스에 대해 아래 강조 표시된 이미지와 유사한 교육 이미지를 더 포함하십시오.
 
@@ -223,13 +223,13 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 ![교육에 대한 지침을 설명하는 그림 이미지](/help/assets/assets/do-not-localize/distraction.png)
 
-**완전성:** 이미지가 여러 태그 기준에 해당된다면, 학습에 포함하기 전에 모든 관련 태그를 추가하세요. 예를 들어 `raincoat` 및 `model-side-view`과(와) 같은 태그의 경우 교육을 위해 태그를 포함하기 전에 적격 에셋에 태그를 모두 추가하십시오.
+**완전성:** 이미지가 여러 태그 기준에 해당된다면, 학습에 포함하기 전에 모든 관련 태그를 추가하세요. 예를 들어 `raincoat` 및 `model-side-view`과(와) 같은 태그의 경우 교육을 위해 태그를 포함하기 전에 적격 에셋에 두 태그를 모두 추가하십시오.
 
 ![교육에 대한 지침을 설명하는 그림 이미지](/help/assets/assets/do-not-localize/completeness.png)
 
 >[!NOTE]
 >
->태그에 대해 교육하고 다른 이미지에 적용하는 스마트 컨텐츠 서비스의 기능은 교육에 사용하는 이미지의 품질에 따라 다릅니다. 최상의 결과를 얻으려면 시각적으로 유사한 이미지를 사용하여 각 태그에 대한 서비스를 교육하는 것이 좋습니다.
+>태그를 교육하고 다른 이미지에 적용하는 스마트 컨텐츠 서비스의 기능은 교육 이미지의 품질에 따라 다릅니다. 최상의 결과를 얻으려면 시각적으로 유사한 이미지를 사용하여 각 태그에 대한 서비스를 교육하는 것이 좋습니다.
 
 ### 정기 교육 {#periodic-training}
 
@@ -237,7 +237,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 ![enable_smart_tags](assets/enable_smart_tags.png)
 
-폴더에 대해 이 옵션을 선택하면 [!DNL Experience Manager]에서 자동으로 교육 워크플로를 실행하여 폴더 자산 및 해당 태그에 대한 스마트 컨텐츠 서비스를 교육합니다. 기본적으로 교육 워크플로우는 매주 토요일 오전 12시 30분에 실행됩니다.
+폴더 자산 및 해당 태그에 대해 스마트 컨텐츠 서비스를 교육하려면 폴더에 대해 이 옵션을 선택하면 [!DNL Experience Manager]에서 자동으로 교육 워크플로를 실행합니다. 기본적으로 교육 워크플로우는 매주 토요일 오전 12시 30분에 실행됩니다.
 
 ### 온디맨드 교육 {#on-demand-training}
 
@@ -258,6 +258,8 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
 스마트 컨텐츠 서비스가 교육 에셋 세트의 태그에 대해 교육되었는지 확인하려면 보고서 콘솔에서 교육 워크플로우 보고서를 검토하십시오.
 
+**교육 보고서를 보려면:**
+
 1. [!DNL Experience Manager] 인터페이스에서 **[!UICONTROL 도구]** > **[!UICONTROL Assets]** > **[!UICONTROL 보고서]**(으)로 이동합니다.
 1. **[!UICONTROL 자산 보고서]** 페이지에서 **[!UICONTROL 만들기]**&#x200B;를 클릭합니다.
 1. **[!UICONTROL 스마트 태그 교육]** 보고서를 선택한 다음 도구 모음에서 **[!UICONTROL 다음]**&#x200B;을 클릭합니다.
@@ -265,7 +267,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 1. In the **[!UICONTROL Asset Reports]** page, select the report you generated. 보고서를 보려면 도구 모음에서 **[!UICONTROL 보기]**&#x200B;를 클릭하십시오.
 1. 보고서의 세부 사항을 검토합니다.
 
-   보고서에는 교육한 태그의 교육 상태가 표시됩니다. The green color in the **[!UICONTROL Training Status]** column indicates that the Smart Content Service is trained for the tag. 노란색은 서비스가 특정 태그에 대해 완전히 학습되지 않았음을 나타냅니다. 이 경우, 해당 태그가 지정된 이미지를 더 추가하고 학습 워크플로를 실행하여 서비스가 태그를 완전히 학습하도록 하세요.
+   보고서에는 교육한 태그의 교육 상태가 표시됩니다. The green color in the **[!UICONTROL Training Status]** column indicates that the Smart Content Service is trained for the tag. 노란색은 서비스가 특정 태그에 대해 교육되지 않았음을 나타냅니다. 태그를 사용하여 이미지를 더 추가하고 교육 워크플로우를 실행하여 태그에서 서비스를 교육합니다.
 
    이 보고서에 태그가 표시되지 않으면 이러한 태그에 대한 교육 워크플로우를 다시 실행하십시오.
 
@@ -277,7 +279,7 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 
   * 이미지의 미묘한 차이를 인식할 수 없음. 예를 들어, 슬림과 일반 맞춤 셔츠.
   * 이미지의 작은 패턴/부분을 기반으로 태그를 식별할 수 없음. 예를 들어 T 셔츠의 로고.
-  * [!DNL Experience Manager]이(가) 지원되는 로케일에서 태깅이 지원됩니다.
+  * [!DNL Experience Manager]이(가) 지원하는 로케일에서 태깅이 지원됩니다.
 
 * 스마트 태그(일반 또는 고급)로 자산을 검색하려면 [!DNL Assets] Omnisearch(전체 텍스트 검색)를 사용하십시오. 스마트 태그에 대한 별도의 검색 조건자는 없습니다.
 
@@ -285,4 +287,4 @@ Adobe Developer Console과 통합하면 요청을 스마트 컨텐츠 서비스�
 >
 >* [개요 및 스마트 태그 교육 방법](enhanced-smart-tags.md)
 >* [OAuth 자격 증명에 대한 스마트 태그 문제 해결](config-oauth.md)
->* 스마트 태그에 대한 [비디오 튜토리얼](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html?lang=ko)
+>* 스마트 태그에 대한 [비디오 튜토리얼](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html)
