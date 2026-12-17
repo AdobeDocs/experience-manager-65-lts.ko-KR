@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 4083c0007e6f07f55a94b61e8605d4fb0af7e166
+source-git-commit: 6da6c9b36f762ca49c9b4da83755baf546562751
 workflow-type: tm+mt
-source-wordcount: '8126'
+source-wordcount: '8018'
 ht-degree: 2%
 ---
 # Dynamic Media - 하이브리드 모드 구성 {#configuring-dynamic-media-hybrid-mode}
@@ -67,7 +67,7 @@ Dynamic Media-Hybrid를 사용하도록 활성화하고 구성해야 합니다. 
 
 >[!NOTE]
 >
->Scene7 실행 모드에서 Dynamic Media를 구성하고 실행하려면 [Dynamic Media 구성 - Scene7 모드](/help/assets/config-dms7.md)를 참조하십시오.
+>Scene7 실행 모드에서 Dynamic Media를 구성하고 실행하려면 [Dynamic Media 구성—Scene7 모드](/help/assets/config-dms7.md)를 참조하십시오.
 >
 >하이브리드 실행 모드에서 Dynamic Media를 구성하고 실행하려면 이 페이지의 지침을 따르십시오.
 
@@ -75,7 +75,7 @@ Dynamic Media에서 [비디오](/help/assets/video.md) 작업에 대해 자세�
 
 >[!NOTE]
 >
->개발, 스테이징 및 라이브 프로덕션 환경용과 같이 서로 다른 환경에 대해 설정된 Adobe Experience Manager을 사용하는 경우 각 환경에 대해 Dynamic Media Cloud Services를 구성합니다.
+>다른 환경에 Adobe Experience Manager을 사용하는 경우 각각에 대해 Dynamic Media Cloud Services를 구성합니다.
 
 >[!NOTE]
 >
@@ -86,7 +86,7 @@ Dynamic Media에서 [비디오](/help/assets/video.md) 작업에 대해 자세�
 >
 >[Experience Manager 인스턴스 모니터링 및 유지 관리](/help/sites-deploying/monitoring-and-maintaining.md)에 문서화되어 있습니다.
 
-하이브리드 게시 및 게재는 Adobe Experience Manager에 추가되는 Dynamic Media의 핵심 기능입니다. 하이브리드 게시를 사용하면 Experience Manager 게시 노드가 아닌 클라우드에서 이미지, 세트 및 비디오와 같은 Dynamic Media 자산을 제공할 수 있습니다.
+하이브리드 게시 및 게재는 Adobe Experience Manager에 추가되는 Dynamic Media의 핵심 기능입니다. 하이브리드 게시를 사용하면 Experience Manager 게시 노드가 아닌 클라우드에서 Dynamic Media 자산을 제공할 수 있습니다.
 
 Dynamic Media 뷰어, 사이트 페이지 및 정적 콘텐츠와 같은 기타 콘텐츠는 Experience Manager 게시 노드에서 계속 제공됩니다.
 
@@ -181,18 +181,18 @@ Dynamic Media의 고객인 경우 모든 Dynamic Media 콘텐츠에 대한 게�
 
 ## Dynamic Media 활성화 {#enabling-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/kr/products/experience-manager/assets/dynamic-media.html)은(는) 기본적으로 비활성화되어 있습니다. Dynamic Media 기능을 이용하려면 `dynamicmedia` 실행 모드(예: `publish` 실행 모드)를 사용하여 Dynamic Media를 활성화해야 합니다. 활성화하기 전에 [기술 요구 사항](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)을 검토하십시오.
+Adobe은 기본적으로 [Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)을(를) 비활성화합니다. Dynamic Media 기능을 이용하려면 `dynamicmedia` 실행 모드(예: `publish` 실행 모드)를 사용하여 Dynamic Media를 활성화하십시오. 활성화하기 전에 [기술 요구 사항](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)을 검토하십시오.
 
 >[!NOTE]
 >
 >실행 모드를 통해 Dynamic Media를 활성화하면 `dynamicMediaEnabled` 플래그를 **[!UICONTROL true]**(으)로 설정하여 Dynamic Media를 활성화한 Experience Manager 6.1 및 Experience Manager 6.0의 기능이 바뀝니다. 이 플래그는 Experience Manager 6.2 이상에서는 사용할 수 없습니다. 또한 Dynamic Media를 활성화하기 위해 빠른 시작을 다시 시작할 필요가 없습니다.
 
-Dynamic Media를 활성화하면 UI에서 Dynamic Media 기능을 사용할 수 있으며, 업로드된 모든 이미지 자산은 동적 이미지 렌디션의 빠른 전송에 사용되는 *cqdam.pyramid.tiff* 렌디션을 받습니다. 이러한 PTIFF는 다음과 같은 중요한 이점이 있습니다.
+Dynamic Media를 활성화하면 UI에서 Dynamic Media 기능을 사용할 수 있으며, 업로드된 모든 이미지 자산은 동적 이미지 표현물의 효율적인 전달에 사용되는 *cqdam.pyramid.tiff* 표현물을 받게 됩니다. 이러한 PTIFF는 다음과 같은 중요한 이점이 있습니다.
 
-* 하나의 기본 소스 이미지만 관리하고 추가 스토리지 없이 무한한 렌디션을 즉시 생성할 수 있습니다.
+* 하나의 기본 소스 이미지만 관리하고 추가 스토리지 없이 많은 렌디션을 자동으로 생성하는 기능.
 * 확대/축소, 팬 및 회전 등 대화형 시각화를 사용할 수 있습니다.
 
-Experience Manager에서 Dynamic Media Classic을 사용하려면 [특정 시나리오](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)를 사용하지 않는 한 Dynamic Media를 사용하지 마십시오. 실행 모드를 통해 Dynamic Media를 활성화하지 않으면 Dynamic Media가 비활성화됩니다.
+Experience Manager에서 Dynamic Media Classic을 사용하려면 [특정 시나리오](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)를 사용하는 경우에만 Dynamic Media를 활성화하십시오. 실행 모드를 통해 Dynamic Media를 활성화하지 않으면 Dynamic Media가 비활성화됩니다.
 
 Dynamic Media를 활성화하려면 명령줄 또는 빠른 시작 파일 이름에서 Dynamic Media 실행 모드를 활성화해야 합니다.
 
@@ -245,11 +245,11 @@ Experience Manager QuickStart WAR 배포에서는 포트 번호와 컨텍스트 
 
 >[!NOTE]
 >
->[Experience Manager 빠른 시작 독립 실행형 배포](/help/sites-deploying/deploy.md)에서는 포트 번호 및 컨텍스트 경로를 자동으로 구성할 수 있으므로 **자체 도메인**&#x200B;을 구성할 필요가 없습니다. 그러나 모든 네트워크 인터페이스가 꺼져 있으면 **자체 도메인**&#x200B;을 구성해야 합니다.
+>[Experience Manager 빠른 시작 독립형 배포](/help/sites-deploying/deploy.md)에서는 포트 번호 및 컨텍스트 경로가 자동으로 구성되므로 **자체 도메인**&#x200B;을(를) 구성할 필요가 없습니다. 그러나 모든 네트워크 인터페이스가 꺼져 있으면 **자체 도메인**&#x200B;을 구성해야 합니다.
 
 ## Dynamic Media 비활성화  {#disabling-dynamic-media}
 
-Dynamic Media는 기본적으로 활성화되어 있지 않습니다. 그러나 이전에 Dynamic Media를 활성화한 경우 나중에 비활성화할 수 있습니다.
+Adobe은 기본적으로 Dynamic Media를 활성화하지 않습니다. 그러나 이전에 Dynamic Media를 활성화한 경우 나중에 비활성화할 수 있습니다.
 
 Dynamic Media를 사용하도록 설정한 후 사용하지 않도록 설정하려면 `-r dynamicmedia` 실행 모드 플래그를 제거합니다.
 
@@ -273,14 +273,14 @@ Dynamic Media를 사용하도록 설정한 후 사용하지 않도록 설정하�
 
 ## 이미지 복제 구성 {#configuring-image-replication}
 
-Dynamic Media 이미지 게재는 Experience Manager 작성자의 비디오 썸네일 등 이미지 에셋을 게시하고 Adobe의 주문형 복제 서비스(복제 서비스 URL)에 복제하여 작동합니다. 그런 다음 Assets은 온디맨드 이미지 제공 서비스(이미지 서비스 URL)를 통해 제공됩니다.
+Dynamic Media 이미지 게재는 Experience Manager 작성자의 비디오 썸네일 등 이미지 에셋을 게시하고 Adobe의 주문형 복제 서비스(복제 서비스 URL)에 복제하여 작동합니다. 온디맨드 이미지 제공 서비스(이미지 서비스 URL)는 에셋을 전달합니다.
 
 다음 작업을 수행합니다.
 
 1. [인증 설정](#setting-up-authentication).
 1. [복제 에이전트를 구성합니다](#configuring-the-replication-agent).
 
-복제 에이전트는 이미지, 비디오 메타데이터 및 집합과 같은 Dynamic Media 에셋을 Adobe에서 호스팅하는 이미지 서비스에 게시합니다. 복제 에이전트는 기본적으로 활성화되어 있지 않습니다.
+복제 에이전트는 이미지, 비디오 메타데이터 및 집합과 같은 Dynamic Media 에셋을 Adobe에서 호스팅하는 이미지 서비스에 게시합니다. Adobe은 기본적으로 복제 에이전트를 활성화하지 않습니다.
 
 복제 에이전트를 구성한 후에는 [성공적으로 설정되었는지 확인](#validating-the-replication-agent-for-dynamic-media)해야 합니다. 이 섹션에서는 이러한 절차에 대해 설명합니다.
 
@@ -288,7 +288,7 @@ Dynamic Media 이미지 게재는 Experience Manager 작성자의 비디오 썸�
 >
 >PTIFF 작성에 대한 기본 메모리 제한은 모든 워크플로우에서 3GB입니다. 예를 들어, 다른 워크플로우가 일시 중지된 동안 3GB의 메모리가 필요한 이미지 하나를 처리하거나, 각각 300MB의 메모리가 필요한 10개의 이미지를 동시에 처리할 수 있습니다.
 >
->메모리 제한은 구성이 가능하며 시스템 리소스 가용성과 처리 중인 이미지 콘텐츠 유형에 맞춥니다. 큰 에셋이 많고 시스템에 메모리가 충분한 경우 이미지가 병렬로 처리되도록 이 제한을 늘릴 수 있습니다.
+>메모리 제한은 구성이 가능하며 시스템 리소스 가용성과 처리 중인 이미지 콘텐츠 유형에 맞춥니다. 큰 에셋이 많고 시스템 메모리가 충분할 때 이미지가 병렬로 처리되도록 하려면 이 제한을 늘리십시오.
 >
 >최대 메모리 제한보다 많은 메모리가 필요한 이미지가 거부되었습니다.
 >
@@ -322,7 +322,7 @@ Dynamic Media 이미지 게재 서비스에 이미지를 복제할 수 있도록
 
 1. **[!UICONTROL Dynamic-media-replication에 대한 사용자 설정 편집]** 페이지에서 **KeyStore 파일에서 개인 키 추가** 영역을 확장하고 다음을 추가하십시오(다음 이미지 참조).
 
-   * **[!UICONTROL 새 별칭]** 필드에 나중에 복제 구성에서 사용할 별칭의 이름을 입력합니다. 예를 들어 `replication`을(를) 별칭으로 사용할 수 있습니다.
+   * **[!UICONTROL 새 별칭]** 필드에 나중에 복제 구성에서 사용할 별칭의 이름을 입력합니다. 예를 들어 `replication`을(를) 별칭으로 사용합니다.
    * **[!UICONTROL KeyStore 파일]**&#x200B;을(를) 선택하십시오. Adobe에서 제공한 KeyStore 파일로 이동하여 선택한 다음 **[!UICONTROL 열기]**&#x200B;를 선택합니다.
    * **[!UICONTROL KeyStore 파일 암호]** 필드에 KeyStore 파일 암호를 입력합니다. 이 암호는 5단계에서 만든 KeyStore 암호가 **아니요**&#x200B;이지만 Adobe에서 제공하는 KeyStore 파일 암호입니다. 프로비저닝 중에 받은 환영 전자 메일의 암호입니다. KeyStore 파일 암호를 받지 못한 경우 Adobe 고객 지원 센터에 문의하십시오.
    * **[!UICONTROL 개인 키 암호]** 필드에 개인 키 암호를 입력합니다(이전 단계에서 입력한 것과 동일한 개인 키 암호일 수 있음). Adobe은 프로비저닝 중에 전송된 시작 이메일에 개인 키 암호를 제공합니다. 개인 키 암호를 받지 않은 경우 Adobe 고객 지원 센터에 문의하십시오.
@@ -343,9 +343,9 @@ Dynamic Media 이미지 게재 서비스에 이미지를 복제할 수 있도록
 
    * **[!UICONTROL 사용]** - 복제 에이전트를 사용하려면 이 확인란을 선택하십시오.
    * **[!UICONTROL 지역]** - 북미, 유럽 또는 아시아 지역으로 설정합니다.
-   * **[!UICONTROL 테넌트 ID]** - 이 값은 복제 서비스에 게시하는 회사/테넌트의 이름입니다. 이 값은 프로비저닝 중에 Adobe이 보낸 환영 이메일에서 제공하는 테넌트 ID입니다. 이 정보를 받지 못한 경우 Adobe 고객 지원 센터에 문의하십시오.
+   * **[!UICONTROL 테넌트 ID]** - 이 값은 복제 서비스에 게시하는 조직/테넌트의 이름입니다. 이 값은 프로비저닝 중에 Adobe이 보낸 환영 이메일에서 제공하는 테넌트 ID입니다. 이 정보를 받지 못한 경우 Adobe 고객 지원 센터에 문의하십시오.
    * **[!UICONTROL 키 저장소 별칭]** - 이 값은 [인증 설정](#setting-up-authentication)에서 키를 생성할 때 설정된 **새 별칭** 값과 동일합니다(예: `replication`). ([인증 설정](#setting-up-authentication)의 7단계를 참조하세요.)
-   * **[!UICONTROL 키 저장소 암호]** - **[!UICONTROL 키 저장소 만들기]**&#x200B;를 탭했을 때 만들어진 KeyStore 암호입니다. Adobe은 이 암호를 제공하지 않습니다. [인증 설정](#setting-up-authentication)의 5단계를 참조하세요.
+   * **[!UICONTROL 키 저장소 암호]** - **[!UICONTROL 키 저장소 만들기]**&#x200B;를 선택할 때 만들어진 KeyStore 암호입니다. Adobe은 이 암호를 제공하지 않습니다. [인증 설정](#setting-up-authentication)의 5단계를 참조하세요.
 
    다음 이미지는 샘플 데이터가 있는 복제 에이전트를 보여 줍니다.
 
@@ -377,17 +377,17 @@ Replication test succeeded
 >
 >다음 중 하나를 수행하여 확인할 수도 있습니다.
 >
->* 복제 로그에서 자산이 복제되었는지 확인합니다.
+>* 자산이 복제되었는지 확인하려면 복제 로그를 확인하십시오.
 >* 이미지를 게시합니다. 이미지를 선택하고 드롭다운 메뉴에서 **[!UICONTROL 뷰어]**&#x200B;를 선택한 다음 뷰어 사전 설정을 선택합니다. **[!UICONTROL URL]**&#x200B;을(를) 선택하십시오. 이미지가 표시되는지 확인하려면 브라우저에서 URL 경로를 복사하여 붙여넣습니다.
 >
 
 ### 인증 문제 해결 {#troubleshooting-authentication}
 
-인증을 설정할 때 해당 솔루션에서 발생할 수 있는 몇 가지 문제가 있습니다. 이러한 문제를 확인하기 전에 복제를 설정했는지 확인하십시오.
+인증을 설정할 때 발생할 수 있는 몇 가지 문제와 해결 방법은 다음과 같습니다. 이러한 문제를 확인하기 전에 복제를 설정했는지 확인하십시오.
 
 #### 문제: HTTP 상태 코드 401(메시지 포함) - 권한 부여 필요 {#problem-http-status-code-with-message-authorization-required}
 
-이 문제는 `dynamic-media-replication` 사용자에 대해 KeyStore를 설정하지 못했기 때문에 발생할 수 있습니다.
+`dynamic-media-replication` 사용자에 대해 KeyStore를 설정하지 않으면 이 문제가 발생합니다.
 
 ```shell
 Replication test to s7delivery:https://s7bern.macromedia.com:8580/is-publish/
@@ -451,7 +451,7 @@ Experience Manager 작성자의 Java™ 프로세스에 유효한 Truststore로 
 
 #### 문제: KeyStore가 설정되지 않았거나 초기화되지 않았습니다. {#problem-keystore-is-either-not-set-up-or-it-is-not-initialized}
 
-이 문제는 핫픽스 또는 dynamic-media-user 또는 keystore 노드를 덮어쓰는 기능 팩으로 인해 발생할 수 있습니다.
+Dynamic-media-user 또는 keystore 노드를 덮어쓰는 핫픽스 또는 기능 팩으로 인해 이 문제가 발생합니다.
 
 복제 로그 예:
 
@@ -480,9 +480,9 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 
 #### 문제: 게시 에이전트가 OAuth 대신 SSL을 사용하고 있습니다. {#problem-publish-agent-is-using-ssl-instead-of-oauth}
 
-이 문제는 핫픽스 또는 기능 팩이 올바르게 설치되지 않았거나 설정을 덮어쓴 경우에 발생할 수 있습니다.
+핫픽스 또는 기능 팩이 올바르게 설치되지 않았거나 설정이 덮어쓰기된 경우 이 문제가 발생합니다.
 
-로그 복제 예:
+복제 로그 예:
 
 ```shell
 01.08.2016 18:42:59 - Transferring content for ReplicationAction{type=TEST, path[0]='/content/dam', time=1470073379634, userId='admin', revision='null'}
@@ -521,7 +521,7 @@ Adobe에서는 구성의 전체적인 테스트를 수행할 것을 권장합니
 **구성을 테스트하려면:**
 
 1. 이미지 자산을 업로드합니다. (Assets에서 **[!UICONTROL 만들기]** > **[!UICONTROL 파일]**(으)로 이동하여 파일을 선택합니다.)
-1. 워크플로우가 완료될 때까지 기다립니다.
+1. 워크플로우를 완료하려면 잠시 기다리십시오.
 1. 이미지 자산을 게시합니다. (자산을 선택하고 **[!UICONTROL 빠른 게시]**&#x200B;를 선택합니다.)
 1. 이미지를 열고 **[!UICONTROL 렌디션]**&#x200B;을 눌러 해당 이미지의 렌디션으로 이동합니다.
 
@@ -541,7 +541,7 @@ Dynamic Media Cloud Service은 특히 이미지 및 비디오, 비디오 분석 
 
 >[!NOTE]
 >
->Dynamic Media Cloud Services를 설정하기 전에 게시 인스턴스를 설정해야 합니다. 또한 Dynamic Media Cloud Services를 구성하기 전에 복제를 설정해야 합니다.
+>Dynamic Media Cloud Services를 설정하기 전에 게시 인스턴스를 설정해야 합니다. Dynamic Media 클라우드 서비스를 구성하기 전에 복제를 설정하십시오.
 
 **Dynamic Media 클라우드 서비스를 구성하려면:**
 
@@ -576,7 +576,7 @@ Dynamic Media Hybrid를 사용하여 Experience Manager의 여러 설치 간에 
 1. 아직 구성하지 않은 경우 Dynamic Media 구성(6.3 이전)을 구성합니다.
 1. (선택 사항) 보고서 세트 ID를 보고 복사합니다(JCR에 대한 액세스 권한이 있어야 함). 보고서 세트 ID가 필요하지 않으면 더 쉽게 확인할 수 있습니다.
 1. 패키지 관리자를 사용하여 패키지를 만듭니다.
-1. 필터를 포함하도록 패키지를 편집합니다.
+1. 필터를 포함하려면 패키지를 편집합니다.
 
    Experience Manager에서: `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
@@ -600,7 +600,7 @@ Dynamic Media 구성(6.3 이전)을 구성하려면 이 작업을 ***전에***&#
    * **JCR을 통해 Video Analytics 사전 설정 확인**
      JCR을 통해 Video Analytics 사전 설정을 확인하려면 CRXDE Lite에 대한 액세스 권한이 있어야 합니다.
 
-     Experience Manager - CRXDE Lite에서 `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`(으)로 이동
+     Experience Manager — CRXDE Lite에서 `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`(으)로 이동합니다.
 
      `https://localhost:4502/crx/de/index.jsp#/conf/global/settings/dam/dm/presets/analytics/jcr%3Acontent/userdata`에서와 같이
 
@@ -643,13 +643,13 @@ Dynamic Media 구성(6.3 이전)을 구성하려면 이 작업을 ***전에***&#
 
 ### 비디오 보고 구성 문제 해결 {#troubleshooting-the-video-reporting-configuration}
 
-* 설치하는 동안 경우에 따라 Analytics API 서버에 대한 연결 시간이 초과됩니다. 설치가 연결을 20번 다시 시도하지만 여전히 실패합니다. 이러한 상황이 발생하면 로그 파일에 여러 오류가 기록됩니다. `SiteCatalystReportService`을 검색합니다.
+* 설치하는 동안 경우에 따라 Analytics API 서버 연결 시간이 초과됩니다. 설치가 연결을 20번 다시 시도하지만 여전히 실패합니다. 이러한 상황이 발생하면 로그 파일에 여러 오류가 기록됩니다. `SiteCatalystReportService`을 검색합니다.
 * Analytics 사전 설정 패키지를 먼저 설치하지 않으면 새 보고서 세트가 생성될 수 있습니다.
 * Experience Manager 6.3에서 Experience Manager 6.4 또는 Experience Manager 6.4.1로 업그레이드한 후 Dynamic Media 구성(6.3 이전)을 구성해도 보고서 세트가 생성됩니다. 이 문제는 알려져 있으며 Experience Manager 6.4.2에서 수정될 예정입니다.
 
 ### Video Analytics 사전 설정 정보 {#about-the-video-analytics-preset}
 
-Video Analytics 사전 설정(간단히 Analytics 사전 설정이라고도 함)은 Dynamic Media의 뷰어 사전 설정 옆에 저장됩니다. 기본적으로 뷰어 사전 설정과 동일하지만 AppMeasurement 및 비디오 하트비트 보고를 구성하는 데 사용되는 정보가 있습니다.
+Video Analytics 사전 설정(Analytics 사전 설정)은 Dynamic Media의 뷰어 사전 설정 옆에 저장됩니다. 뷰어 사전 설정과 동일하지만 Adobe AppMeasurement 및 비디오 하트비트 보고를 구성하는 데 사용되는 정보가 있습니다.
 
 사전 설정의 속성은 다음과 같습니다.
 
@@ -677,7 +677,7 @@ JCR을 통해 설정 프로세스의 일부로 자체 기본 카탈로그 설정
 
 ## 뷰어 사전 설정 복제 {#replicating-viewer-presets}
 
-뷰어 사전 설정이 있는 *자산을 전달하려면 뷰어 사전 설정을 복제/게시*&#x200B;해야 합니다. (에셋의 URL 또는 포함 코드를 가져오려면 모든 뷰어 사전 설정을 *및* 복제하여 활성화해야 합니다.)
+뷰어 사전 설정으로 에셋을 게재하려면 뷰어 사전 설정을 복제/게시해야 합니다. 에셋의 URL 또는 포함 코드를 가져오려면 모든 뷰어 사전 설정을 활성화하고 복제해야 합니다.
 자세한 내용은 [뷰어 사전 설정 게시](/help/assets/managing-viewer-presets.md#publishing-viewer-presets)를 참조하십시오.
 
 >[!NOTE]
@@ -688,7 +688,7 @@ JCR을 통해 설정 프로세스의 일부로 자체 기본 카탈로그 설정
 
 비 Dynamic Media 배포에서는 Experience Manager 작성 환경에서 Experience Manager 게시 노드로 *모든* 자산(이미지와 비디오 모두)을 복제합니다. Experience Manager 게시 서버에서도 자산을 전달하므로 이 워크플로우가 필요합니다.
 
-그러나 Dynamic Media 배포에서는 자산이 클라우드를 통해 전달되므로 동일한 자산을 Experience Manager 게시 노드에 복제할 필요가 없습니다. 이러한 &quot;하이브리드 게시&quot; 워크플로는 자산을 복제하기 위해 추가 스토리지 비용과 더 긴 처리 시간을 피합니다. Dynamic Media 뷰어, 사이트 페이지 및 정적 콘텐츠와 같은 기타 콘텐츠는 Experience Manager 게시 노드에서 계속 제공됩니다.
+그러나 Dynamic Media 배포에서는 클라우드가 자산을 제공하므로 동일한 자산을 Experience Manager 게시 노드에 복제할 필요가 없습니다. 이러한 &quot;하이브리드 게시&quot; 워크플로는 자산을 복제하기 위해 추가 스토리지 비용과 더 긴 처리 시간을 피합니다. Dynamic Media 뷰어, 사이트 페이지 및 정적 콘텐츠와 같은 기타 콘텐츠는 Experience Manager 게시 노드에서 계속 제공됩니다.
 
 에셋을 복제하는 것 외에도 다음과 같은 비에셋도 복제됩니다.
 
@@ -762,11 +762,11 @@ JCR을 통해 설정 프로세스의 일부로 자체 기본 카탈로그 설정
 1. 왼쪽 폴더 트리에서 `/etc/replication/agents.author/publish`(으)로 이동
 1. `jcr:content`을(를) 찾아 마우스 오른쪽 단추로 클릭한 다음 **[!UICONTROL 붙여넣기]**&#x200B;를 선택합니다.
 
-이러한 단계는 비디오 자체가 Dynamic Media Cloud Service에 의해 제공되는 동안 Experience Manager 게시 인스턴스를 설정하여 비디오 포스터 이미지와 재생에 필요한 비디오 메타데이터를 전달합니다. 또한 원본 비디오 및 정적 썸네일 렌디션은 게시 인스턴스에 필요하지 않으므로 복제에서 제외됩니다.
+이러한 단계에서는 Experience Manager 게시 인스턴스가 비디오 포스터 이미지와 재생에 필요한 비디오 메타데이터를 전달하는 반면, Dynamic Media Cloud Service에서는 비디오 자체를 전달하도록 설정합니다. 또한 원본 비디오 및 정적 썸네일 렌디션은 게시 인스턴스에 필요하지 않으므로 복제에서 제외됩니다.
 
 ### 비프로덕션 배포에서 이미징을 위한 자산 필터 설정 {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
 
-비프로덕션 배포에서 이미징에 Dynamic Media를 사용하는 경우 다음 단계에 따라 복제용 자산 필터를 설정하십시오.
+이미징용 Dynamic Media를 사용하여 비프로덕션 배포에서 복제용 자산 필터를 설정하려면 다음 단계를 따르십시오.
 
 1. Experience Manager에서 Experience Manager 로고를 선택하여 전역 탐색 콘솔에 액세스한 다음 **[!UICONTROL 도구]** > **[!UICONTROL 배포]** > **[!UICONTROL 복제]** > **[!UICONTROL 작성자의 에이전트]**&#x200B;로 이동합니다.
 1. 작성자의 에이전트 페이지에서 **[!UICONTROL 기본 에이전트(게시)]**&#x200B;를 선택합니다.
@@ -789,7 +789,7 @@ JCR을 통해 설정 프로세스의 일부로 자체 기본 카탈로그 설정
 >
 >작성자에 여러 필터가 있는 경우 각 에이전트에는 서로 다른 사용자가 할당되어야 합니다. granite 코드는 사용자당 하나의 필터 모델을 적용합니다. 필터 설정마다 항상 다른 사용자가 있어야 합니다.
 >
->서버에서 필터를 두 개 이상 사용하고 있습니까? 예를 들어 게시할 복제에 대한 한 개의 필터와 s7delivery에 대한 두 번째 필터입니다. 그렇다면 이 두 필터에 `jcr:content` 노드에서 다른 **userId**&#x200B;이(가) 할당되어 있는지 확인해야 합니다. 다음 이미지를 참조하십시오.
+>서버에서 필터를 두 개 이상 사용하고 있습니까? 예를 들어 게시할 복제에 대한 한 개의 필터와 s7delivery에 대한 두 번째 필터입니다. 그렇다면 이 두 필터에 `jcr:content` 노드에서 서로 다른 **userId**&#x200B;이(가) 할당되어 있는지 확인해야 합니다. 다음 이미지를 참조하십시오.
 
 ![image-2018-01-16-10-26-28-465](assets/image-2018-01-16-10-26-28-465.png)
 
@@ -830,9 +830,9 @@ JCR을 통해 설정 프로세스의 일부로 자체 기본 카탈로그 설정
 
    ![chlimage_1-513](assets/chlimage_1-4.png)
 
-   위의 예를 사용하여 PTIFF(피라미드 TIFF)만 복제하려는 경우 `cqdam`로 시작하는 모든 표현물이 포함된 `+cqdam,*`을(를) 입력합니다. 이 예제에서 해당 렌디션은 `cqdam.pyramid.tiff`입니다.
+   위의 예를 사용하여 PTIFF(피라미드 TIFF)를 복제하려면 `cqdam`(으)로 시작하는 모든 표현물을 포함하는 `+cqdam,*`을(를) 입력합니다. 이 예제에서 해당 렌디션은 `cqdam.pyramid.tiff`입니다.
 
-   원본만 복제하려면 `+original`을(를) 입력해야 합니다.
+   원본을 복제하려면 `+original`을(를) 입력하십시오.
 
 ## Dynamic Media 이미지 서버 설정 구성 {#configuring-dynamic-media-image-server-settings}
 
@@ -840,9 +840,9 @@ Dynamic Media 이미지 서버 구성에는 Adobe CQ Scene7 ImageServer 번들 �
 
 >[!NOTE]
 >
->Dynamic Media는 [사용하도록 설정된 후](#enabling-dynamic-media)즉시 작동합니다. 그러나 Dynamic Media 이미지 서버를 특정 사양 또는 요구 사항에 맞게 구성하여 설치를 세부 조정하도록 선택할 수도 있습니다.
+>Dynamic Media는 [사용하도록 설정된 후](#enabling-dynamic-media)에 즉시 작동합니다. 그러나 Dynamic Media 이미지 서버를 특정 사양 또는 요구 사항에 맞게 구성하여 설치를 세부 조정하도록 선택할 수도 있습니다.
 
-**필수 구성 요소** - *Dynamic Media 이미지 서버를 구성하기 전에* Windows®의 VM에 Microsoft® Visual C++ 라이브러리가 설치되어 있는지 확인하십시오. 라이브러리는 Dynamic Media 이미지 서버를 실행하는 데 필요합니다. 여기에서 [® Visual C++ 2010 재배포 가능 패키지(x64)를 다운로드할 수 있습니다](https://www.microsoft.com/en-us/download/details.aspx?id=26999).
+**필수 구성 요소** — Windows® VM에 Dynamic Media 이미지 서버를 실행하는 데 필요한 Microsoft® Visual C++ 라이브러리가 포함되어 있는지 확인합니다. [여기에서 ® Visual C++ 2010 재배포 가능 패키지(x64)를 다운로드하십시오](https://www.microsoft.com/en-us/download/details.aspx?id=26999).
 
 Dynamic Media 이미지 서버 설정을 구성하려면 다음 작업을 수행하십시오.
 
@@ -895,11 +895,11 @@ Dynamic Media 이미지 서버 설정을 구성하려면 다음 작업을 수행
 
 ![CRXDE Lite에서 이미지 서버 구성](assets/configimageservercrxdelite.png)
 
-아래 표에 설명된 대로 새 값을 입력하여 등록 정보 값을 변경할 수 있습니다.
+새 값을 입력하여 아래 표에 설명된 등록 정보 값을 변경합니다.
 
 기본 매니페스트를 변경했으면 페이지의 왼쪽 상단 모서리에서 **[!UICONTROL 모두 저장]**&#x200B;을 선택합니다.
 
-속성 탭 오른쪽에 있는 **[!UICONTROL 액세스 제어]** 탭을 선택한 다음 모든 사용자 및 dynamic-media-replication 사용자에 대해 액세스 제어 권한을 `jcr:read`(으)로 설정하십시오.
+속성 탭 오른쪽에 있는 **[!UICONTROL 액세스 제어]** 탭을 선택한 다음 모든 사용자 및 dynamic-media-replication 사용자에 대해 액세스 제어 권한을 `jcr:read`(으)로 설정해야 합니다.
 
 ![CRXDE Lite에서 이미지 서버 구성 및 액세스 제어 탭 설정](assets/configimageservercrxdeliteaccesscontroltab.png)
 
@@ -907,14 +907,14 @@ Dynamic Media 이미지 서버 설정을 구성하려면 다음 작업을 수행
 
 | 속성 | 기본 값 | 설명 |
 | --- | --- | --- |
-| `bkgcolor` | `FFFFFF` | 기본 배경색입니다. 실제 이미지 데이터를 포함하지 않는 응답 이미지의 영역을 채우는 데 사용되는 RGB 값입니다. 이미지 제공 API에서 [BkgColor](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor.html?lang=ko#image-serving-api)도 참조하세요. |
-| `defaultpix` | `300,300` | 기본 보기 크기입니다. 요청에서 wid=, hei= 또는 scl=.<br>쉼표로 구분된 2개 정수(0 이상)로 지정한 경우 서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다. 폭 및 높이(픽셀 단위). 두 값 중 하나 또는 모두를 0으로 설정하여 구속을 해제할 수 있습니다. 중첩/포함된 요청에는 적용되지 않습니다.<br>이미지 제공 API에서 [DefaultPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix.html?lang=ko#image-serving-api)도 참조하십시오.<br>하지만 일반적으로 자산을 제공하기 위해 뷰어 사전 설정 또는 이미지 사전 설정을 사용합니다. Defaultpix는 뷰어 사전 설정 또는 이미지 사전 설정을 사용하지 않는 자산에만 적용됩니다. |
-| `defaultthumbpix` | `100,100` | 기본 썸네일 크기입니다. 썸네일 요청(`req=tmb`)에 대해 특성::DefaultPix 대신 사용됩니다.<br>서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다. 썸네일 요청(`req=tmb`)이 크기를 명시적으로 지정하지 않고 `wid=`, `hei=` 또는 `scl=`을 사용하여 보기 크기를 명시적으로 지정하지 않는 경우 이 작업은 true입니다.<br>쉼표로 구분된 2개의 정수(0 이상)로 지정됩니다. 폭 및 높이(픽셀 단위). 두 값 중 하나 또는 모두를 0으로 설정하여 구속을 해제할 수 있습니다.<br>중첩/포함된 요청에는 적용되지 않습니다.<br>이미지 제공 API에서 [DefaultThumbPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix.html?lang=ko#image-serving-api)도 참조하십시오. |
-| `expiration` | `36000000` | 기본 클라이언트 캐시 TTL(Time to Live). 특정 카탈로그 레코드에 유효한 카탈로그::Expiration 값이 없는 경우 기본 만료 간격을 제공합니다.<br>실수, 0 이상. 응답 데이터가 생성된 이후 만료까지 남은 시간(밀리초). 응답 이미지를 항상 즉시 만료하여 클라이언트 캐싱을 효과적으로 비활성화하려면 0으로 설정합니다. 기본적으로 이 값은 10시간으로 설정되어 있습니다. 즉, 새 이미지가 게시되는 경우 이전 이미지가 사용자의 캐시를 벗어나는 데 10시간이 걸립니다. 캐시를 더 빨리 정리해야 하는 경우 고객 지원 센터에 문의하십시오.<br>이미지 제공 API의 [만료](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration.html?lang=ko)도 참조하세요. |
-| `jpegquality` | `80` | 기본 JPEG 인코딩 속성입니다. JPEG 응답 이미지의 기본 특성을 지정합니다.<br>쉼표로 구분된 정수와 플래그입니다. 첫 번째 값은 1..100 범위에 있으며 품질을 정의합니다. 두 번째 값은 정상적인 동작에 대해 0일 수 있고, JPEG 인코더에 의해 채용된 RGB 색도 다운샘플링을 비활성화하기 위해 1일 수 있다.<br>이미지 제공 API에서 [JpegQuality](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality.html?lang=ko#image-serving-api)도 참조하세요. |
-| `maxpix` | `2000,2000` | 응답 이미지 크기 제한. 클라이언트로 반환되는 응답 이미지의 최대 너비 및 높이입니다.<br>너비 또는 높이가 특성::MaxPix보다 큰 응답 이미지를 요청하면 서버에서 오류가 반환됩니다.<br>이미지 제공 API에서 [MaxPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix.html?lang=ko#image-serving-api)을(를) 참조하십시오. |
-| `resmode` | `SHARP2` | 기본 재샘플링 모드. 이미지 데이터 크기를 조정하는 데 사용할 기본 재샘플링 및 보간 특성을 지정합니다.<br>요청에 `resMode=`이(가) 지정되지 않은 경우 사용됩니다.<br>허용되는 값에는 `BILIN`, `BICUB` 또는 `SHARP2`.<br>열거형이 포함됩니다. `bilin`의 경우 2, `bicub`의 경우 3, `sharp2` 보간 모드의 경우 4로 설정합니다. 최상의 결과를 얻으려면 `sharp2` 사용<br>이미지 제공 API에서 [ResMode](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode.html?lang=ko#image-serving-api)도 참조하세요. |
-| `resolution` | `72` | 기본 오브젝트 확인. 특정 카탈로그 레코드에 유효한 catalog::Resolution 값이 없는 경우 기본 개체 해상도를 제공합니다.<br>실수입니다. 0보다 큽니다. 일반적으로 인치당 픽셀로 표시되지만, 미터당 픽셀과 같은 다른 단위로도 표시할 수 있습니다.<br>이미지 제공 API의 [해상도](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-resolution.html?lang=ko#image-serving-api)도 참조하세요. |
+| `bkgcolor` | `FFFFFF` | 기본 배경색입니다. 실제 이미지 데이터를 포함하지 않는 응답 이미지의 영역을 채우는 데 사용되는 RGB 값입니다. 이미지 제공 API에서 [BkgColor](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor.html#image-serving-api)도 참조하세요. |
+| `defaultpix` | `300,300` | 기본 보기 크기입니다. 요청에서 wid=, hei= 또는 scl=.<br>쉼표로 구분된 2개 정수(0 이상)로 지정한 경우 서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다. 폭 및 높이(픽셀 단위). 두 값 중 하나 또는 모두를 0으로 설정하여 구속을 해제할 수 있습니다. 중첩/포함된 요청에는 적용되지 않습니다.<br>이미지 제공 API에서 [DefaultPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix.html#image-serving-api)도 참조하십시오.<br>하지만 일반적으로 자산을 제공하기 위해 뷰어 사전 설정 또는 이미지 사전 설정을 사용합니다. Defaultpix는 뷰어 사전 설정 또는 이미지 사전 설정을 사용하지 않는 자산에만 적용됩니다. |
+| `defaultthumbpix` | `100,100` | 기본 썸네일 크기입니다. 썸네일 요청(`req=tmb`)에 대해 특성::DefaultPix 대신 사용됩니다.<br>서버에서 응답 이미지가 이 너비 및 높이보다 크지 않도록 제한합니다. 썸네일 요청(`req=tmb`)이 크기를 명시적으로 지정하지 않고 `wid=`, `hei=` 또는 `scl=`을 사용하여 보기 크기를 명시적으로 지정하지 않는 경우 이 작업은 true입니다.<br>쉼표로 구분된 2개의 정수(0 이상)로 지정됩니다. 폭 및 높이(픽셀 단위). 두 값 중 하나 또는 모두를 0으로 설정하여 구속을 해제할 수 있습니다.<br>중첩/포함된 요청에는 적용되지 않습니다.<br>이미지 제공 API에서 [DefaultThumbPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix.html#image-serving-api)도 참조하십시오. |
+| `expiration` | `36000000` | 기본 클라이언트 캐시 TTL(Time to Live). 특정 카탈로그 레코드에 유효한 카탈로그::Expiration 값이 없는 경우 기본 만료 간격을 제공합니다.<br>실수, 0 이상. 응답 데이터가 생성된 이후 만료까지 남은 시간(밀리초). 응답 이미지를 항상 즉시 만료하여 클라이언트 캐싱을 효과적으로 비활성화하려면 0으로 설정합니다. 기본적으로 이 값은 10시간으로 설정되어 있습니다. 즉, 새 이미지가 게시되는 경우 이전 이미지가 사용자의 캐시를 벗어나는 데 10시간이 걸립니다. 캐시를 더 빨리 정리해야 하는 경우 고객 지원 센터에 문의하십시오.<br>이미지 제공 API의 [만료](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration.html)도 참조하세요. |
+| `jpegquality` | `80` | 기본 JPEG 인코딩 속성입니다. JPEG 응답 이미지의 기본 특성을 지정합니다.<br>쉼표로 구분된 정수와 플래그입니다. 첫 번째 값은 1..100 범위에 있으며 품질을 정의합니다. 두 번째 값은 정상적인 동작에 대해 0일 수 있고, JPEG 인코더에 의해 채용된 RGB 색도 다운샘플링을 비활성화하기 위해 1일 수 있다.<br>이미지 제공 API에서 [JpegQuality](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality.html#image-serving-api)도 참조하세요. |
+| `maxpix` | `2000,2000` | 응답 이미지 크기 제한. 클라이언트로 반환되는 응답 이미지의 최대 너비 및 높이입니다.<br>너비 또는 높이가 특성::MaxPix보다 큰 응답 이미지를 요청하면 서버에서 오류가 반환됩니다.<br>이미지 제공 API에서 [MaxPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix.html#image-serving-api)을(를) 참조하십시오. |
+| `resmode` | `SHARP2` | 기본 재샘플링 모드. 이미지 데이터 크기를 조정하는 데 사용할 기본 재샘플링 및 보간 특성을 지정합니다.<br>요청에 `resMode=`이(가) 지정되지 않은 경우 사용됩니다.<br>허용되는 값에는 `BILIN`, `BICUB` 또는 `SHARP2`.<br>열거형이 포함됩니다. `bilin`의 경우 2, `bicub`의 경우 3, `sharp2` 보간 모드의 경우 4로 설정합니다. 최상의 결과를 얻으려면 `sharp2` 사용<br>이미지 제공 API에서 [ResMode](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode.html#image-serving-api)도 참조하세요. |
+| `resolution` | `72` | 기본 오브젝트 확인. 특정 카탈로그 레코드에 유효한 catalog::Resolution 값이 없는 경우 기본 개체 해상도를 제공합니다.<br>실수입니다. 0보다 큽니다. 일반적으로 인치당 픽셀로 표시되지만, 미터당 픽셀과 같은 다른 단위로도 표시할 수 있습니다.<br>이미지 제공 API의 [해상도](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-resolution.html#image-serving-api)도 참조하세요. |
 | `thumbnailtime` | `1%,11%,21%,31%,41%,51%,61%,71%,81%,91%` | 이 값은 비디오 재생 시간의 스냅숏을 나타내며 [encoding.com](https://www.encoding.com/)에 전달됩니다. 자세한 내용은 [비디오 축소판 정보](/help/assets/video.md#about-video-thumbnails-in-dynamic-media-hybrid-mode)를 참조하세요. |
 
 ## Dynamic Media 색상 관리 구성 {#configuring-dynamic-media-color-management}
@@ -927,11 +927,11 @@ Adobe의 색상 관리는 ICC에서 정의한 형식인 ICC(International Color 
 
 CMYK, RGB 또는 회색 출력을 사용하여 Dynamic Media 색상 관리를 구성하고 이미지 사전 설정을 구성할 수 있습니다. [이미지 사전 설정 구성](/help/assets/managing-image-presets.md)을 참조하십시오.
 
-고급 사용 사례에서는 수동 구성 `icc=` 수정자를 사용하여 출력 색상 프로필을 명시적으로 선택할 수 있습니다.
+고급 사용 사례에서는 수동 구성 `icc=` 수정자를 사용하여 출력 색상 프로필을 명시적으로 선택합니다.
 
-* `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=ko](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=ko)
+* `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html)
 
-* `iccEmbed` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html?lang=ko](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html?lang=ko)
+* `iccEmbed` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html)
 
 >[!NOTE]
 >
@@ -979,55 +979,55 @@ Dynamic Media 색상 관리 기능을 사용하려면 기능 팩 을 12445.
       <td><strong>설명</strong></td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb.html?lang=ko">iccprofilergb</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb.html">iccprofilergb</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>기본 RGB 색상 프로필의 이름입니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk.html?lang=ko">iccprofilecmyk</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk.html">iccprofilecmyk</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>기본 CMYK 색상 프로파일의 이름입니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray.html?lang=ko">iccprofilegray</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray.html">iccprofilegray</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>기본 회색 색상 프로파일의 이름입니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcrgb.html?lang=ko">iccprofilesrcrgb</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcrgb.html">iccprofilesrcrgb</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>임베드된 색상 프로파일이 없는 RGB 이미지에 사용되는 기본 RGB 색상 프로파일의 이름</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrccmyk.html?lang=ko">iccprofilesrcmyk</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrccmyk.html">iccprofilesrcmyk</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>임베드된 색상 프로파일이 없는 CMYK 이미지에 사용되는 기본 CMYK 색상 프로파일의 이름입니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcgray.html?lang=ko">iccprofilescrgray</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcgray.html">iccprofilescrgray</a></td>
       <td>문자열</td>
       <td>&lt;비어 있음&gt;</td>
       <td>임베드된 색상 프로파일이 없는 CMYK 이미지에 사용되는 기본 회색 색상 프로파일의 이름입니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccblackpointcompensation.html?lang=ko">iccblackpointcompensation</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccblackpointcompensation.html">iccblackpointcompensation</a></td>
       <td>부울</td>
       <td>참</td>
       <td>색상 교정 중에 검은 점 보상이 수행되는지 여부를 지정합니다. Adobe에서는 이 설정이 켜져 있을 것을 권장합니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccdither.html?lang=ko">아이스디더</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccdither.html">아이스디더</a></td>
       <td>부울</td>
       <td>거짓</td>
       <td>색상 교정 중에 디더링을 수행할지 여부를 지정합니다.</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent.html?lang=ko">iccrenderintent</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent.html">iccrenderintent</a></td>
       <td>문자열</td>
       <td>상대적</td>
       <td><p>렌더링 의도를 지정합니다. 허용되는 값은 <strong>가시 범위, 상대, 채도, 절대입니다. </strong><i></i>Adobe에서는 기본적으로 <strong>상대 </strong><i></i>을(를) 권장합니다.</p> </td>
@@ -1215,14 +1215,14 @@ Dynamic Media 색상 관리 기능을 사용하려면 기능 팩 을 12445.
 
 1. **[!UICONTROL 모두 저장]**&#x200B;을 선택합니다.
 
-예를 들어 **[!UICONTROL iccprofilergb]**&#x200B;을(를) `sRGB`(으)로 설정하고 **[!UICONTROL iccprofilecmyk]**&#x200B;을(를) **[!UICONTROL WebCoated]**(으)로 설정할 수 있습니다.
+예를 들어 **[!UICONTROL iccprofilergb]**&#x200B;을(를) `sRGB`(으)로 설정하고 **[!UICONTROL iccprofilecmyk]**&#x200B;을(를) **[!UICONTROL WebCoated]**(으)로 설정합니다.
 
-이렇게 하면 다음 작업이 수행됩니다.
+이렇게 하면 다음이 수행됩니다.
 
 * RGB 및 CMYK 이미지에 대해 색상 교정을 활성화합니다.
 * 색상 프로파일이 없는 RGB 이미지는 *sRGB* 색상 공간에 있는 것으로 간주됩니다.
 * 색상 프로필이 없는 CMYK 이미지는 *WebCoated* 색상 공간에 있는 것으로 간주됩니다.
-* RGB 출력을 반환하고 *sRGB *색상 공간으로 반환하는 동적 변환입니다.
+* RGB 출력을 반환하고 *sRGB* 색상 공간으로 반환하는 동적 변환입니다.
 * CMYK 출력을 반환하고 *WebCoated* 색상 공간으로 반환하는 동적 변환입니다.
 
 ## Assets 제공 {#delivering-assets}
@@ -1243,28 +1243,28 @@ Dynamic Media 색상 관리 기능을 사용하려면 기능 팩 을 12445.
   </tr>
   <tr>
    <td>뷰어 URL 복사</td>
-   <td><p>URL 복사 대화 상자에는 다음과 유사한 URL이 표시됩니다(URL은 데모용으로만 사용).</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&contentRoot=%2F</code></p> <p>여기서 <code>PUBLISHNODE</code>은(는) 일반 Experience Manager 게시 노드를 참조하고 <code>IMAGESERVICEPUBLISHNODE</code>은(는) 이미지 서비스 URL을 참조합니다.</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media Assets 배달</a>도 참조하세요.</p> </td>
+   <td><p>URL 복사 대화 상자에는 다음과 유사한 URL이 표시됩니다(URL은 데모용으로만 사용).</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&amp;config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&amp;serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&amp;contentRoot=%2F</code></p> <p>여기서 <code>PUBLISHNODE</code>은(는) 일반 Experience Manager 게시 노드를 참조하고 <code>IMAGESERVICEPUBLISHNODE</code>은(는) 이미지 서비스 URL을 참조합니다.</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media Assets 배달</a>도 참조하세요.</p> </td>
   </tr>
   <tr>
    <td>뷰어의 포함 코드 복사</td>
    <td><p>포함 코드 복사 대화 상자에는 다음과 유사한 코드 조각이 표시됩니다(코드 샘플은 데모용으로만 사용됨).</p> <p><code class="code">&lt;style type="text/css"&gt;
-       &#x200B;#s7basiczoom_div.s7basiczoomviewer&lbrace;
+       #s7basiczoom_div.s7basiczoomviewer{
        width:100%;
        height:auto;
-       &rbrace;
+       }
        &lt;/style&gt;
        &lt;script
        type="text/javascript" src="https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/js/BasicZoomViewer.js"&gt;&lt;/script&gt;
        &lt;div id="s7basiczoom_div"&gt;&lt;/div&gt;
        &lt;script type="text/javascript"&gt;
-       var s7basiczoomviewer = new s7viewers.BasicZoomViewer(&lbrace;
+       var s7basiczoomviewer = new s7viewers.BasicZoomViewer({
        "containerId" : "s7basiczoom_div",
-       "params" : &lbrace;
+       "params" : {
        "serverurl" : "https://IMAGESERVICEPUBLISHNODE/is/image/",
        "contenturl" : "https://PUBLISHNODE/",
        "config" : "/conf/global/settings/dam/dm/presets/viewer/Zoom_dark",
-       "asset" : "/content/dam/path/to/Image.jpg" &rbrace;
-       &rbrace;).init();
+       "asset" : "/content/dam/path/to/Image.jpg" }
+       }).init();
        &lt;/script&gt;</code></p> <p>여기서 <code>PUBLISHNODE</code>은(는) 일반 Experience Manager 게시 노드를 참조하고 <code>IMAGESERVICEPUBLISHNODE</code>은(는) 이미지 서비스 URL을 참조합니다.</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media Assets 배달</a>도 참조하세요.</p> </td>
   </tr>
  </tbody>
