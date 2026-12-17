@@ -2,6 +2,7 @@
 title: Dynamic Media 일반 설정 구성
 description: Dynamic Media에서 일반 설정을 관리하는 방법을 알아봅니다. 여기에서 게시 서버 이름과 원본 서버 이름을 설정하고 이미지 덮어쓰기 옵션을 설정할 수 있습니다. 또한 이미지의 언샵 마스킹을 위한 기본 업로드 옵션과 PostScript, Adobe Photoshop, PDF 및 Adobe Illustrator 파일을 처리하는 방법에 대한 업로드 옵션이 있습니다.
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,7 +23,7 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
+source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
 workflow-type: tm+mt
 source-wordcount: '2525'
 ht-degree: 0%
@@ -96,7 +97,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
   기존 수동 자르기 정의의 유지를 제어합니다.
 
-  Dynamic Media 뷰어 참조 가이드의 [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ko) 및 [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ko)에서도 `preserveCrop`을(를) 참조하십시오.
+  Dynamic Media 뷰어 참조 가이드의 [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html) 및 [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html)에서도 `preserveCrop`을(를) 참조하십시오.
 
 ## 기본 업로드 옵션 {#default-upload-options}
 
