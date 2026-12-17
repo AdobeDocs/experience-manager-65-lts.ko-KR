@@ -2,6 +2,7 @@
 title: 이미지 서버에 대한 Dynamic Media 게시 설정 구성
 description: 자산을 게시할 수 있도록 이미지 서버에 대해 Dynamic Media 게시 설정 을 구성하는 방법에 대해 알아봅니다. 자산을 공개하기 전에 테스트할 수도 있습니다.
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
+source-wordcount: '3727'
 ht-degree: 0%
 ---
 # 이미지 서버에 대한 Dynamic Media 게시 설정 구성
 
-Dynamic Media 게시 설정 옵션 구성은 다음과 같은 경우에만 사용할 수 있습니다.
+Dynamic Media 게시 설정 옵션은 다음과 같은 경우에만 사용할 수 있습니다.
 
 * Scene7 모드에서 Dynamic Media를 실행하고 있습니다. [Scene7 모드에서 Dynamic Media 사용](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)을 참조하십시오.
-* Adobe Experience Manager에 *기존* **[!UICONTROL Dynamic Media 구성]**(**[!UICONTROL Cloud Services]**&#x200B;에서)이 있습니다. [클라우드 서비스에서 Dynamic Media 구성 만들기](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)를 참조하십시오.
+* Adobe Experience Manager용 **[!UICONTROL 클라우드 서비스]**&#x200B;에 *기존* **[!UICONTROL 다이내믹 미디어 구성]**&#x200B;이(가) 있습니다. [클라우드 서비스에서 Dynamic Media 구성 만들기](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)를 참조하십시오.
 * 관리자 권한이 있는 Experience Manager 시스템 관리자입니다.
 
-숙련된 웹 사이트 개발자 및 프로그래머는 Dynamic Media 게시 설정을 사용하기 위한 것입니다. Adobe Dynamic Media는 게시 설정을 변경하는 사용자에게 Adobe Dynamic Media, HTTP 프로토콜 표준 및 규칙, 기본 이미징 기술에 익숙할 것을 권장합니다.
+웹 사이트 개발자 및 프로그래밍 전문가는 Dynamic Media 게시 설정을 사용하도록 설계되었습니다. Adobe Dynamic Media는 게시 설정을 변경하는 사용자에게 Adobe Dynamic Media, HTTP 프로토콜 표준 및 규칙, 기본 이미징 기술에 익숙할 것을 권장합니다.
 
 Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 사이트 또는 애플리케이션으로 에셋을 전달하는 방법을 결정하는 기본 설정을 지정합니다. 설정을 지정하지 않으면 Adobe Dynamic Media 서버는 Dynamic Media 게시 설정 페이지에서 구성한 기본 설정에 따라 자산을 전달합니다.
 
-추가 선택적 구성 작업은 [선택 사항 - Dynamic Media 설정 및 구성 - Scene7 모드 설정](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)을 참조하십시오.
+추가 구성 작업은 [선택 사항 - Dynamic Media 설정 및 구성 - Scene7 모드 설정](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)을 참조하십시오.
 
 >[!NOTE]
 >
->Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 따라서 Experience Manager 사용자 인터페이스를 통해 **[!UICONTROL 기본 업로드 옵션]**&#x200B;의 5개 탭에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
+>Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 5개의 Experience Manager 탭의 **[!UICONTROL 기본 업로드 옵션]**&#x200B;에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. [일반 설정](/help/assets/dm-general-settings.md) 페이지 및 게시 설정 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
 
 **Dynamic Media 게시 설치 이미지 서버를 구성하는 방법:**
 
@@ -157,7 +158,7 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 ## 공개하기 전에 자산 테스트 {#test-assets-before-making-public}
 
-보안 테스트는 구성 가능한 IP 주소 및 범위 세트를 기반으로 하여 보안 테스트 환경을 정의하고 강력한 B2B 솔루션을 구축할 수 있도록 해줍니다. 이 기능을 사용하면 Adobe Dynamic Media 배포와 콘텐츠 관리 및 비즈니스 시스템의 아키텍처를 일치시킬 수 있습니다.
+보안 테스트를 통해 보안 테스트 환경을 정의하고 구성 가능한 IP 주소 및 범위 세트를 기반으로 안정적인 B2B 솔루션을 구축할 수 있습니다. 이 기능을 사용하면 Adobe Dynamic Media 배포와 콘텐츠 관리 및 비즈니스 시스템의 아키텍처를 일치시킬 수 있습니다.
 
 보안 테스트를 사용하면 게시되지 않은 콘텐츠로 웹 사이트의 스테이징 버전을 미리 볼 수 있습니다.
 
@@ -165,7 +166,7 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 * 공개 시작 전에 웹 사이트 미리 보기(스테이징 웹 사이트).
 * B2B 웹 애플리케이션에서 가격을 표시하는 eCatalogs와 같이 제한된 액세스가 필요한 자산을 제공합니다.
-* 제품 정보 관리 시스템, 고객 서비스 애플리케이션, 교육 사이트 등의 일부로 방화벽 뒤에 있는 자산을 사용합니다.
+* 방화벽 뒤에 있는 자산을 제품 정보 관리 시스템, 고객 서비스 애플리케이션, 교육 사이트 또는 유사한 시스템의 일부로 사용합니다.
 
 >[!NOTE]
 >
@@ -173,9 +174,9 @@ Dynamic Media 뷰어 참조 안내서에서 [IccRenderIntent](https://experience
 
 ### 보안 테스트 작동 방식 {#how-test-assets-works}
 
-대부분의 기업은 방화벽을 뚫고 인터넷을 운영한다. 특정 경로를 통해, 그리고 일반적으로 제한된 범위의 공개 IP 주소를 통해 인터넷에 액세스할 수 있습니다.
+대부분의 기업은 방화벽으로 인터넷 네트워크를 보호합니다. 특정 경로를 통해, 그리고 일반적으로 제한된 범위의 공개 IP 주소를 통해 인터넷에 액세스할 수 있습니다.
 
-회사 네트워크에서 [https://www.whatismyip.com](https://www.whatismyip.com/)과(와) 같은 웹 사이트를 사용하여 공용 IP 주소를 확인하거나 회사 IT 조직에 이 정보를 요청할 수 있습니다.
+회사 네트워크에서 [https://www.whatismyip.com](https://www.whatismyip.com/)과(와) 같은 웹 사이트를 사용하여 공개 IP 주소를 확인하거나 회사 IT 조직에 이 정보를 요청할 수 있습니다.
 
 Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내부 애플리케이션을 위한 전용 이미지 서버를 구축합니다. 이 서버에 대한 모든 요청은 원본 IP 주소를 확인합니다. 수신 요청이 승인된 IP 주소 목록 내에 없는 경우 실패 응답이 반환됩니다. Adobe Dynamic Media 회사 관리자는 회사의 보안 테스트 환경에 대해 승인된 IP 주소 목록을 구성합니다.
 
@@ -192,7 +193,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
 * 이미지.
 * 비네팅(렌더링 서버 요청)
 * 고객은 사용할 수 있는 렌더링 서버 지원을 명시적으로 요청해야 합니다.
-* 이미지 세트, eCatalog, 렌더 세트 및 미디어 세트를 포함한 집합입니다.
+* 이미지, eCatalog, 렌더링 및 미디어 세트를 포함하는 집합입니다.
 * 표준 Adobe Dynamic Media 리치 미디어 뷰어.
 * Adobe Dynamic Media OnDemand JSP 페이지
 * PDF 파일 및 점진적으로 제공되는 비디오와 같은 정적 콘텐츠
@@ -208,7 +209,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
 
   >[!IMPORTANT]
   >
-  >2023년 5월 1일부터 Dynamic Media의 UGC 에셋은 업로드일로부터 최대 60일까지 사용할 수 있습니다. 60일 후 자산이 제거됩니다.
+  >2023년 5월 1일부터 Dynamic Media의 UGC Assets은 업로드일로부터 60일 동안 사용할 수 있습니다. 60일 후 자산이 제거됩니다.
 
   >[!NOTE]
   >
@@ -237,7 +238,7 @@ Adobe Dynamic Media는 보안 테스트를 통해 스테이징 환경 또는 내
    * IP 주소를 더 추가하려면 앞의 세 단계를 반복합니다.
    * 다음 단계로 진행합니다.
 
-1. 이미지 서버 페이지의 오른쪽 위 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택합니다.
+1. 이미지 서버 페이지의 오른쪽 상단 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택합니다.
 1. 원하는 이미지를 Adobe Dynamic Media 계정에 업로드합니다.
 
 <!--    See [Upload files](uploading-files.md#uploading_files). -->
