@@ -24,23 +24,23 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
-ht-degree: 4%
+source-wordcount: '6526'
+ht-degree: 3%
 ---
 # Dynamic Media - Scene7 모드 구성{#configuring-dynamic-media-scene-mode}
 
-개발, 스테이징 및 프로덕션과 같은 다양한 환경에 대해 설정된 Adobe Experience Manager을 사용하는 경우 해당 환경 각각에 대해 Dynamic Media Cloud Services를 구성합니다.
+다른 환경에서 Adobe Experience Manager을 사용하는 경우 각각에 대해 Dynamic Media Cloud Services를 구성합니다.
 
 ## Dynamic Media - Scene7 모드의 아키텍처 다이어그램 {#architecture-diagram-of-dynamic-media-scene-mode}
 
 다음 아키텍처 다이어그램은 Dynamic Media - Scene7 모드가 작동하는 방식을 설명합니다.
 
-새 아키텍처를 통해 Experience Manager은 기본 소스 자산을 담당하고 자산 처리 및 게시를 위한 Dynamic Media와의 동기화를 담당합니다.
+새 아키텍처를 통해 Experience Manager은 기본 소스 자산을 담당하고 자산 처리 및 게시를 위해 Dynamic Media와 동기화합니다.
 
 1. 기본 소스 자산이 Experience Manager에 업로드되면 Dynamic Media에 복제됩니다. 이때 Dynamic Media는 비디오 인코딩 및 이미지의 동적 변형과 같은 모든 에셋 처리 및 렌디션 생성을 처리합니다.
-Dynamic Media - Scene7 모드에서 기본 업로드 파일 크기는 2GB 이하입니다. 2GB에서 최대 15GB의 파일 업로드 크기를 사용하려면 [(선택 사항) 2GB보다 큰 자산 업로드를 위한 Dynamic Media - Scene7 모드 구성](#optional-config-dms7-assets-larger-than-2gb)을(를) 참조하십시오.
+(Dynamic Media - Scene7 모드는 기본적으로 2GB 이하로 설정됩니다. 최대 15GB의 업로드를 활성화하려면 [(선택 사항) 2GB보다 큰 자산의 업로드를 위해 Dynamic Media - Scene7 모드 구성](#optional-config-dms7-assets-larger-than-2gb)을(를) 참조하십시오.
 1. 렌디션이 생성되면 Experience Manager은 원격 Dynamic Media 렌디션에 안전하게 액세스하고 미리 볼 수 있습니다(바이너리가 Experience Manager 인스턴스로 다시 전송되지 않음).
 1. 콘텐츠를 게시하고 승인할 준비가 되면 Dynamic Media 서비스를 트리거하여 콘텐츠를 게재 서버로 푸시하고 CDN(Content Delivery Network)에서 콘텐츠를 캐시합니다.
 
@@ -48,7 +48,7 @@ Dynamic Media - Scene7 모드에서 기본 업로드 파일 크기는 2GB 이하
 
 >[!IMPORTANT]
 >
->다음 기능 목록을 사용하려면 Adobe Experience Manager - Dynamic Media와 함께 번들로 제공되는 기본 CDN을 사용해야 합니다. 이러한 기능에서는 다른 모든 사용자 지정 CDN이 지원되지 않습니다.
+>다음 기능 목록을 사용하려면 Adobe Experience Manager - Dynamic Media와 함께 번들로 제공되는 표준 CDN을 사용해야 합니다. 이러한 기능에서는 다른 모든 사용자 지정 CDN이 지원되지 않습니다.
 >
 >* [스마트 이미징](/help/assets/imaging-faq.md)
 >* [캐시 무효화](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ Dynamic Media - Scene7 모드에서 기본 업로드 파일 크기는 2GB 이하
 
 ## Scene7 모드에서 Dynamic Media 활성화 {#enabling-dynamic-media-in-scene-mode}
 
-[Dynamic Media](https://business.adobe.com/kr/products/experience-manager/assets/dynamic-media.html)은(는) 기본적으로 비활성화되어 있습니다. Dynamic Media 기능을 이용하려면 이 기능을 활성화해야 합니다.
+Adobe은 기본적으로 [Dynamic Media](https://business.adobe.com/kr/products/experience-manager/assets/dynamic-media.html)을(를) 비활성화합니다. Dynamic Media 기능을 사용하려면 이 기능을 활성화해야 합니다.
 
 >[!WARNING]
 >
->Dynamic Media - Scene7 모드는 *Experience Manager 작성자 인스턴스에만 사용됩니다*. 따라서 Experience Manager 작성자 인스턴스에서 `runmode=dynamicmedia_scene7`을(를) 구성해야 하고, Experience Manager 게시 인스턴스에서 *을(를) 구성하지*&#x200B;해야 합니다.
+>Dynamic Media - Scene7 모드는 *Experience Manager 작성자 인스턴스에만 사용됩니다*. 따라서 Experience Manager 게시 인스턴스가 아닌 Experience Manager 작성자 인스턴스에서 `runmode=dynamicmedia_scene7`을(를) 구성해야 합니다.
 
-Dynamic Media를 활성화하려면 터미널 창에 다음을 입력하여 명령줄에서 `dynamicmedia_scene7` 실행 모드를 사용하여 Experience Manager을 시작하십시오(예: 사용된 포트는 4502임).
+Dynamic Media를 활성화하려면 터미널 창에 다음을 입력하여 명령줄에서 `dynamicmedia_scene7` 실행 모드를 사용하여 Experience Manager을 구성합니다(예: 사용된 포트는 4502임).
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -91,7 +91,7 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
 기능 팩 18912 설치는 *선택 사항*&#x200B;입니다.
 
-기능 팩 18912을 사용하면 FTP를 통해 자산을 대량 수집하거나 Dynamic Media - 하이브리드 모드 또는 Dynamic Media Classic에서 Experience Manager의 Dynamic Media - Scene7 모드로 자산을 마이그레이션할 수 있습니다. [Adobe Professional Services](https://business.adobe.com/kr/customers/consulting-services/main.html)에서 사용할 수 있습니다.
+기능 팩 18912을 사용하면 FTP를 통해 자산을 대량 수집하거나 Dynamic Media - Hybrid 또는 Dynamic Media Classic의 자산을 Experience Manager의 Dynamic Media - Scene7 모드로 마이그레이션할 수 있습니다. [Adobe Professional Services](https://business.adobe.com/kr/customers/consulting-services/main.html)에서 사용할 수 있습니다.
 
 자세한 내용은 [일괄 에셋 18912을 위한 기능 팩 설치](/help/assets/bulk-ingest-migrate.md)를 참조하십시오.
 
@@ -107,7 +107,7 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
 1. Experience Manager 작성자 모드에서 Experience Manager 로고를 선택하여 전역 탐색 콘솔에 액세스하고 도구 아이콘을 선택한 다음 **[!UICONTROL Cloud Services]** > **[!UICONTROL Dynamic Media 구성]**(으)로 이동합니다.
 1. Dynamic Media 구성 브라우저 페이지의 왼쪽 창에서 **[!UICONTROL 전역]**(**[!UICONTROL 전역]** 왼쪽에 있는 폴더 아이콘을 선택하지 않음)을 선택한 다음 **[!UICONTROL 만들기]**&#x200B;를 선택합니다.
-1. **[!UICONTROL Dynamic Media 구성 만들기]** 페이지에서 제목, Dynamic Media 계정 이메일 주소, 암호를 입력한 다음 지역을 선택하십시오. 이 정보는 Adobe에서 프로비저닝 이메일에 제공합니다. 이메일을 받지 못한 경우 Adobe 고객 지원 센터에 문의하십시오.
+1. **[!UICONTROL Dynamic Media 구성 만들기]** 페이지에서 제목, Dynamic Media 계정 이메일 주소, 암호를 입력한 다음 지역을 선택하십시오. Adobe은 프로비저닝 이메일에 이 정보를 제공합니다. 이메일을 받지 못한 경우 Adobe 고객 지원 센터에 문의하십시오.
 
    **[!UICONTROL Dynamic Media에 연결]**&#x200B;을 선택합니다.
 
@@ -120,13 +120,13 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
    **[!UICONTROL 현재 암호]** 필드는 의도적으로 미리 채워져 있으며 상호 작용에서 숨겨집니다.
 
-   필요한 경우 비밀번호 눈 아이콘을 선택하여 비밀번호를 표시하고 입력한 비밀번호의 철자를 확인할 수 있습니다. 암호를 숨기려면 아이콘을 다시 선택합니다.
+   필요한 경우 암호 아이콘을 선택하여 암호를 공개하여 입력하거나 다시 입력한 암호의 철자를 확인할 수 있습니다. 암호를 숨기려면 아이콘을 다시 선택합니다.
 
 1. **[!UICONTROL 암호 반복]** 필드에서 새 암호를 다시 입력한 다음 **[!UICONTROL 완료]**&#x200B;를 선택합니다.
 
    **[!UICONTROL Dynamic Media 구성 만들기]** 페이지의 오른쪽 상단 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택하면 새 암호가 저장됩니다.
 
-   **[!UICONTROL 암호 변경]** 대화 상자에서 **[!UICONTROL 취소]**&#x200B;를 선택한 경우 새로 만든 Dynamic Media 구성을 저장할 때 새 암호를 입력해야 합니다.
+   **[!UICONTROL 암호 변경]** 대화 상자에서 **[!UICONTROL 취소]**&#x200B;를 선택한 경우 새 Dynamic Media 구성을 저장할 때 새 암호를 입력해야 합니다.
 
    [Dynamic Media로 암호 변경](#change-dm-password)도 참조하세요.
 
@@ -157,7 +157,7 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
    * **[!UICONTROL 모든 콘텐츠 동기화]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->기본적으로 선택됨. Dynamic Media 동기화에서 자산을 선택적으로 포함하거나 제외하려면 이 옵션의 선택을 해제합니다. 이 옵션을 선택 해제하면 다음 두 가지 Dynamic Media 동기화 모드 중에서 선택할 수 있습니다.
 
    * **[!UICONTROL Dynamic Media 동기화 모드]**
-     * **[!UICONTROL 기본적으로 사용됨]** - 폴더만 제외하도록 표시하지 않으면 기본적으로 모든 폴더에 구성이 적용됩니다. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL 기본적으로 사용됨]** - 특별히 제외할 폴더를 표시하지 않는 한 기본적으로 모든 폴더에 구성이 적용됩니다. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL 기본적으로 비활성화됨]** - 선택한 폴더를 Dynamic Media에 동기화하도록 명시적으로 표시할 때까지 구성이 폴더에 적용되지 않습니다.
        선택한 폴더를 Dynamic Media와 동기화하도록 표시하려면 자산 폴더를 선택한 다음 도구 모음에서 **[!UICONTROL 속성]**&#x200B;을 선택합니다. **[!UICONTROL 세부 정보]** 탭의 **[!UICONTROL Dynamic Media 동기화 모드]** 드롭다운 목록에서 다음 세 가지 옵션 중 하나를 선택하십시오. 완료되면 **[!UICONTROL 저장]**&#x200B;을 선택합니다. *다음 세 가지 옵션은 이전에&#x200B;**[!UICONTROL 모든 콘텐츠 동기화]**&#x200B;를 선택한 경우 사용할 수 없습니다.* [Dynamic Media의 폴더 수준에서 선택적 게시 작업](/help/assets/selective-publishing.md)도 참조하세요.
        * **[!UICONTROL 상속됨]** - 폴더에 명시적 동기화 값이 없습니다. 대신 폴더는 상위 폴더 중 하나 또는 클라우드 구성의 기본 모드에서 동기화 값을 상속합니다. 상속된 의 자세한 상태는 도구 설명을 통해 표시됩니다.
@@ -171,9 +171,9 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
    >자산이 활성화되면 모든 업데이트가 즉시 S7 Delivery에 라이브로 게시됩니다.
 
 1. **[!UICONTROL 저장]**&#x200B;을 선택합니다.
-1. Dynamic Media 콘텐츠가 게시되기 전에 안전하게 미리 보기 위해 Experience Manager Author는 토큰 기반 유효성 검사를 사용하므로 Experience Manager Author는 기본적으로 Dynamic Media 콘텐츠를 미리 봅니다. 그러나 더 많은 IP를 &quot;허용 목록&quot;하여 사용자가 콘텐츠를 안전하게 미리 볼 수 있도록 액세스할 수 있습니다. Experience Manager에서 이 작업을 설정하려면 [이미지 서버에 대한 Dynamic Media 게시 설정 구성 - 보안 탭](/help/assets/dm-publish-settings.md#security-tab)을 참조하십시오.
+1. Experience Manager Author는 Dynamic Media 콘텐츠를 게시하기 전에 안전하게 미리 보기 위해 토큰 기반 유효성 검사를 사용합니다. 따라서 Experience Manager Author는 기본적으로 Dynamic Media 콘텐츠를 미리 봅니다. 그러나 더 많은 IP를 &quot;허용 목록&quot;하여 사용자가 콘텐츠를 안전하게 미리 볼 수 있도록 액세스할 수 있습니다. Experience Manager에서 이 작업을 설정하려면 [이미지 서버에 대한 Dynamic Media 게시 설정 구성 - 보안 탭](/help/assets/dm-publish-settings.md#security-tab)을 참조하십시오.
 
-ACL(액세스 제어 목록) 권한 사용과 같이 구성을 추가로 사용자 정의하려면 [(선택 사항) Dynamic Media - Scene7 모드에서 고급 설정 구성](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)에 있는 작업을 선택적으로 완료할 수 있습니다.
+ACL 권한 활성화와 같이 구성을 사용자 지정하려면 [(선택 사항) Dynamic Media - Scene7 모드](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)에서 고급 설정 구성 아래의 작업을 완료하십시오.
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -187,7 +187,7 @@ ACL(액세스 제어 목록) 권한 사용과 같이 구성을 추가로 사용�
 
 이제 기본 구성이 완료되었습니다. Dynamic Media - Scene7 모드를 사용할 수 있습니다.
 
-### Dynamic Media에 대한 암호 변경 {#change-dm-password}
+### Dynamic Media의 암호 변경 {#change-dm-password}
 
 Dynamic Media의 암호 만료가 현재 시스템 날짜로부터 100년으로 설정되어 있습니다.
 
@@ -198,7 +198,7 @@ Dynamic Media의 암호 만료가 현재 시스템 날짜로부터 100년으로 
 * 숫자
 * 특수 문자: `# $ & . - _ : { }`
 
-필요한 경우 비밀번호 눈 아이콘을 선택하여 비밀번호를 표시하고 입력한 비밀번호의 철자를 확인할 수 있습니다. 암호를 숨기려면 아이콘을 다시 선택합니다.
+필요한 경우 암호 아이콘을 선택하여 암호를 공개하여 입력하거나 다시 입력한 암호의 철자를 확인할 수 있습니다. 암호를 숨기려면 아이콘을 다시 선택합니다.
 
 **[!UICONTROL Dynamic Media 구성 편집]** 페이지의 오른쪽 상단 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택하면 변경된 암호가 저장됩니다.
 
@@ -220,7 +220,7 @@ Dynamic Media의 암호 만료가 현재 시스템 날짜로부터 100년으로 
 
 ## (선택 사항) Dynamic Media - Scene7 모드에서 고급 설정 구성 {#optional-configuring-advanced-settings-in-dynamic-media-scene-mode}
 
-Dynamic Media - Scene7 모드의 구성 및 설정을 추가로 사용자 지정하거나 성능을 최적화하려면 다음 *옵션* 작업 중 하나 이상을 완료할 수 있습니다.
+Dynamic Media - Scene7 모드의 구성 및 설정을 추가로 사용자 지정하거나 성능을 최적화하려면 다음 *선택적* 작업 중 하나 이상을 완료할 수 있습니다.
 
 * [(선택 사항) Dynamic Media - Scene7 모드에서 ACL 권한을 활성화합니다](#optional-enable-acl)
 
@@ -228,9 +228,9 @@ Dynamic Media - Scene7 모드의 구성 및 설정을 추가로 사용자 지정
 
 * [(선택 사항) Dynamic Media - Scene7 모드 설정 및 구성](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [(선택 사항) Dynamic Media 성능 조정 - Scene7 모드](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [(선택 사항) Dynamic Media 성능 최적화 - Scene7 모드](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
-* [(선택 사항) 복제할 자산을 필터링합니다](#optional-filtering-assets-for-replication)
+* [(선택 사항) 복제를 위해 Assets 필터링](#optional-filtering-assets-for-replication)
 
 ### (선택 사항) Dynamic Media - Scene7 모드에서 액세스 제어 목록 권한을 활성화합니다 {#optional-enable-acl}
 
@@ -246,7 +246,7 @@ AEM에서 Dynamic Media - Scene7 모드를 실행할 때 현재 PlatformServerSe
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. 페이지에서 *Adobe CQ Scene7 PlatformServer*(으)로 스크롤합니다.
+1. 페이지에서 아래로 스크롤하여 이름 *Adobe CQ Scene7 PlatformServer*&#x200B;를 지정합니다.
 
 1. 이름 오른쪽에서 연필 아이콘(**[!UICONTROL 구성 값 편집]**)을 선택합니다.
 
@@ -265,7 +265,7 @@ Dynamic Media - Scene7 모드에서 기본 자산 업로드 파일 크기는 2GB
 
 이 기능을 사용하려면 다음 사전 요구 사항과 점에 유의하십시오.
 
-* Dynamic Media - Scene7 모드에서 Experience Manager 6.5 LTS를 실행 중이어야 합니다.
+* Dynamic Media - Scene7 모드에서 Experience Manager 6.5 LTS를 실행합니다.
 * 이 대용량 업로드 기능은 [*Managed Services*](https://business.adobe.com/kr/products/experience-manager/managed-services.html) 고객에게만 지원됩니다.
 * Experience Manager 인스턴스가 Amazon S3 또는 Microsoft® Azure Blob 스토리지로 구성되어 있는지 확인하십시오.
 
@@ -278,7 +278,7 @@ Dynamic Media - Scene7 모드에서 기본 자산 업로드 파일 크기는 2GB
   다이렉트 이진 액세스 다운로드를 사용하려면 데이터 저장소 구성에서 `presignedHttpDownloadURIExpirySeconds > 0` 속성을 설정합니다. 값은 더 큰 바이너리를 다운로드할 수 있을 만큼 충분히 길어야 하며 다시 시도할 수 있습니다.
 
 * 15GB보다 큰 Assets은 업로드되지 않습니다. (크기 제한은 아래 8단계에서 설정됩니다.)
-* 폴더에서 **[!UICONTROL Dynamic Media 재처리]** 자산 워크플로우가 트리거되면 Dynamic Media 회사와 이미 동기화 중인 모든 큰 자산을 재처리합니다. 그러나 큰 에셋이 폴더에서 아직 동기화되지 않은 경우 에셋이 업로드되지 않습니다. 따라서 Dynamic Media의 기존 대용량 자산을 동기화하려면 개별 자산에서 **[!UICONTROL Dynamic Media 재처리]** 자산 워크플로우를 실행할 수 있습니다.
+* 폴더에서 **[!UICONTROL Dynamic Media 재처리]** Assets 워크플로우가 트리거되면 Dynamic Media 회사와 이미 동기화 중인 모든 큰 자산을 재처리합니다. 그러나 큰 에셋이 폴더에서 아직 동기화되지 않은 경우 에셋이 업로드되지 않습니다. 따라서 Dynamic Media의 기존 대용량 자산을 동기화하려면 개별 자산에서 **[!UICONTROL Dynamic Media 재처리]** Assets 워크플로우를 실행할 수 있습니다.
 
 **2GB보다 큰 자산의 업로드를 위해 Dynamic Media - Scene7 모드를 구성하려면:**
 
@@ -317,7 +317,7 @@ Dynamic Media - Scene7 모드에서 기본 자산 업로드 파일 크기는 2GB
 
 1. CRXDE Lite 창의 왼쪽 상단 모서리 근처에서 **[!UICONTROL 모두 저장]**&#x200B;을 선택합니다.
 
-   *이제 다음을 수행하여 Adobe Granite 워크플로 외부 프로세스 작업 처리기에 대한 시간 제한을 설정합니다.*
+   *다음을 수행하여 Adobe Granite 워크플로 외부 프로세스 작업 처리기에 대한 시간 제한을 설정합니다.*
 
 1. Experience Manager에서 Experience Manager 로고를 선택하여 전역 탐색 콘솔에 액세스합니다.
 1. 다음 중 하나를 수행합니다.
@@ -334,7 +334,7 @@ Dynamic Media - Scene7 모드에서 기본 자산 업로드 파일 크기는 2GB
 
 1. 대화 상자의 오른쪽 아래 모서리에서 **[!UICONTROL 저장]**&#x200B;을 선택합니다.
 
-   *이제 다음을 수행하여 Scene7 다이렉트 이진 업로드 프로세스 단계에 대한 시간 제한을 설정합니다.*
+   *다음을 수행하여 Scene7 다이렉트 이진 업로드 프로세스 단계에 대한 시간 제한을 설정합니다.*
 
 1. Experience Manager에서 Experience Manager 로고를 선택하여 전역 탐색 콘솔에 액세스합니다.
 1. **[!UICONTROL 도구]** > **[!UICONTROL 워크플로]** > **[!UICONTROL 모델]**(으)로 이동합니다.
@@ -415,7 +415,7 @@ Dynamic Media에서 처리하는 자산 유형을 정의하고 고급 자산 처
 
 #### 지원되지 않는 형식에 대한 MIME 유형 추가 {#adding-mime-types-for-unsupported-formats}
 
-Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 지정 MIME 유형을 추가할 수 있습니다. `image_` 전에 MIME 형식을 이동하여 CRXDE Lite에 추가한 새 노드가 Experience Manager에 의해 삭제되지 않았는지 확인하십시오. 또한 활성화된 값이 **[!UICONTROL false]**(으)로 설정되어 있는지 확인하십시오.
+Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 지정 MIME 유형을 추가할 수 있습니다. `image_` 앞에 MIME 형식을 배치하여 Experience Manager에서 CRXDE Lite에 추가한 새 노드를 삭제하지 않는지 확인하십시오. 또한 활성화된 값이 **[!UICONTROL false]**(으)로 설정되어 있는지 확인하십시오.
 
 **지원되지 않는 형식의 MIME 형식을 추가하려면:**
 
@@ -427,7 +427,7 @@ Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 �
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. On the page, scroll down to the name *Adobe CQ Scene7 Asset MIME type Service* as seen the following screenshot. 이름 오른쪽에서 **[!UICONTROL 구성 값 편집]**&#x200B;을 선택합니다(연필 아이콘).
+1. 다음 스크린샷과 같이 페이지에서 *Adobe CQ Scene7 자산 MIME 유형 서비스*(으)로 아래로 스크롤합니다. 이름 오른쪽에서 **[!UICONTROL 구성 값 편집]**&#x200B;을 선택합니다(연필 아이콘).
 
    ![2019-08-02_16-44-56](assets/2019-08-02_16-44-56.png)
 
@@ -435,7 +435,7 @@ Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 �
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. 방금 추가한 빈 텍스트 필드에 `DWG=image/vnd.dwg`을(를) 입력하십시오.
+1. 추가한 텍스트 필드에 `DWG=image/vnd.dwg` 입력.
 
    예제 `DWG=image/vnd.dwg`은(는) 데모용으로만 사용됩니다. 여기에 추가하는 MIME 유형은 지원되지 않는 다른 형식일 수 있습니다.
 
@@ -454,11 +454,11 @@ Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 �
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. MIME 형식 `image_vnd.dwg`을(를) 다음 스크린샷과 같이 트리의 `image_` 바로 위에 끌어다 놓습니다.
+1. MIME 형식 `image_vnd.dwg`을(를) 스크린샷에 표시된 트리의 `image_` 위에 끌어다 놓습니다.
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
-1. MIME 형식 `image_vnd.dwg`이(가) 여전히 선택된 상태에서 **[!UICONTROL 속성]** 탭의 **[!UICONTROL enabled]** 행의 **[!UICONTROL 값]** 열 헤더 아래에서 값을 두 번 선택하여 **[!UICONTROL 값]** 드롭다운 목록을 엽니다.
+1. MIME 형식 `image_vnd.dwg`이(가) 여전히 선택된 상태에서 **[!UICONTROL 속성]** 탭의 **[!UICONTROL enabled]** 행의 **[!UICONTROL 값]** 열 헤더 아래에서 값을 두 번 클릭하여 **[!UICONTROL 값]** 드롭다운 목록을 엽니다.
 1. 필드에 `false`을(를) 입력하거나 드롭다운 목록에서 **[!UICONTROL false]**&#x200B;을(를) 선택하십시오.
 
    ![2019-08-02_16-60-30](assets/2019-08-02_16-60-30.png)
@@ -467,32 +467,32 @@ Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 �
 
 #### 이미지 세트 및 스핀 세트를 자동으로 생성하는 일괄처리 집합 사전 설정을 만듭니다. {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-에셋이 Dynamic Media에 업로드되는 동안 일괄처리 집합 사전 설정을 사용하여 이미지 집합 또는 스핀 세트 생성을 자동화합니다.
+에셋이 Dynamic Media에 업로드되는 동안 이미지 세트 또는 스핀 세트 생성을 자동화하려면 일괄처리 세트 사전 설정을 사용하십시오.
 
-먼저, 에셋을 세트에서 그룹화하는 방법에 대한 이름 지정 규칙을 정의합니다. 그런 다음 고유하게 이름이 지정되고 자체 포함된 지침 세트인 일괄처리 집합 사전 설정을 만듭니다. 사전 설정된 레시피에서 정의된 명명 규칙과 일치하는 이미지를 사용하여 세트를 구성하는 방법을 정의해야 합니다.
+먼저, 에셋을 세트에서 그룹화하는 방법에 대한 이름 지정 규칙을 정의합니다. 그런 다음 고유한 이름의 독립적인 지침 세트인 일괄처리 집합 사전 설정을 만듭니다. 사전 설정된 레시피에서 정의된 명명 규칙과 일치하는 이미지를 사용하여 세트를 구성하는 방법을 정의해야 합니다.
 
 파일을 업로드할 때 Dynamic Media는 활성 사전 설정에서 정의된 명명 규칙과 일치하는 모든 파일을 사용하여 자동으로 세트를 만듭니다.
 
 ##### 기본 이름 지정 구성
 
-일괄처리 집합 사전 설정 레시피에 사용되는 기본 명명 규칙을 만듭니다. 일괄처리 집합 사전 설정 정의에서 선택한 기본 명명 규칙은 회사에서 일괄처리 집합을 생성하는 데 필요한 모든 것일 수 있습니다. 사용자가 정의하는 기본 명명 규칙을 사용하도록 일괄처리 집합 사전 설정이 만들어집니다. 회사 정의 기본 이름 지정에 예외가 있는 경우 특정 콘텐츠 세트에 필요한 대체 사용자 지정 이름 지정 규칙을 사용하여 일괄처리 집합 사전 설정을 최대한 많이 만들 수 있습니다.
+일괄처리 집합 사전 설정 레시피에 사용되는 기본 명명 규칙을 만듭니다. 일괄처리 집합 사전 설정 정의에서 선택한 기본 명명 규칙으로 회사에서 집합을 일괄적으로 생성하는 데 충분합니다. 사용자가 정의하는 기본 명명 규칙을 사용하도록 일괄처리 집합 사전 설정이 만들어집니다. 사용자 지정 이름 지정 규칙을 사용하여 회사가 정의한 기본값과 다른 일괄처리 집합 사전 설정을 필요한 수만큼 만듭니다.
 
-일괄처리 집합 사전 설정 기능을 사용하기 위해 기본 이름 지정 규칙을 설정할 필요는 없지만 기본 이름 지정 규칙을 사용하는 것이 좋습니다. 일괄처리 집합 생성을 간소화할 수 있도록 집합에서 그룹화할 이름 지정 규칙의 여러 요소를 정의할 수 있습니다.
+일괄처리 집합 사전 설정 기능을 사용하기 위해 기본 이름 지정 규칙을 설정할 필요는 없지만 기본 이름 지정 규칙을 사용하는 것이 좋습니다. 세트에서 그룹화할 명명 규칙의 요소를 원하는 만큼 정의할 수 있으므로 배치 세트 생성을 간소화할 수 있습니다.
 
 또는 사용할 수 있는 양식 필드가 없는 **[!UICONTROL 코드 보기]**&#x200B;를 사용할 수 있습니다. 이 뷰에서는 이름 지정 규칙 정의를 완전히 정규 표현식을 사용하여 만듭니다.
 
-[일치]와 [기본 이름]이라는 두 가지 요소를 정의에 사용할 수 있습니다. 이러한 필드를 사용하면 명명 규칙의 모든 요소를 정의할 수 있으며, 규칙이 포함된 세트의 이름을 지정하는 데 사용되는 규칙의 일부를 식별할 수 있습니다. 회사의 개별 명명 규칙에서는 이러한 각 요소에 대해 하나 이상의 정의 라인을 사용하는 경우가 많습니다. 고유한 정의에 대해 여러 줄을 사용하고 주 이미지, 색상 요소, 대체 보기 요소 및 견본 요소와 같은 고유한 요소로 그룹화할 수 있습니다.
+[일치]와 [기본 이름]이라는 두 가지 요소를 정의에 사용할 수 있습니다. 이러한 필드를 사용하면 명명 규칙의 모든 요소를 정의할 수 있습니다. 또한 이러한 규칙이 들어 있는 세트의 이름을 지정하는 데 사용되는 규칙의 부분을 식별합니다. 회사의 개별 명명 규칙에서는 이러한 각 요소에 대해 하나 이상의 정의 라인을 사용하는 경우가 많습니다. 정의를 [기본 이미지], [색상], [대체 보기] 또는 [견본]과 같은 요소로 그룹화하는 데 필요한 만큼 줄을 사용합니다.
 
 **기본 이름 지정을 구성하려면:**
 
 1. [Dynamic Media Classic 데스크톱 응용 프로그램](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ko#getting-started)을 연 다음 계정에 로그인하세요.
 
-   자격 증명 및 로그인 세부 정보는 프로비저닝 시 Adobe에서 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
+   Adobe은 프로비저닝 시 자격 증명과 로그인 세부 정보를 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
 
 1. 페이지 상단 근처에 있는 탐색 표시줄에서 **[!UICONTROL 설정]** > **[!UICONTROL 응용 프로그램 설정]** > **[!UICONTROL 일괄처리 집합 사전 설정]** > **[!UICONTROL 기본 이름 지정]**&#x200B;으로 이동합니다.
 1. Select **[!UICONTROL View Form]** or **[!UICONTROL View Code]** to specify how you want to view and enter information about each element.
 
-   **[!UICONTROL 코드 보기]** 확인란을 선택하여 양식 선택과 함께 정규식 값 빌드를 볼 수 있습니다. 양식 보기에서 어떤 이유로든 제한하게 되는 경우 이러한 값을 입력하거나 변경하여 명명 규칙의 요소를 정의할 수 있습니다. 값을 양식 보기에서 구문 분석할 수 없으면 양식 필드가 비활성화됩니다.
+   **[!UICONTROL 코드 보기]** 확인란을 선택하여 양식 선택과 함께 정규식 값 빌드를 볼 수 있습니다. 양식 보기에서 어떤 이유로든 제한한다면 이러한 값을 입력하거나 변경하여 명명 규칙의 요소를 정의할 수 있습니다. 값을 양식 보기에서 구문 분석할 수 없으면 양식 필드가 비활성화됩니다.
 
    >[!NOTE]
    >
@@ -513,7 +513,7 @@ Experience Manager Assets에서 지원되지 않는 형식에 대한 사용자 �
 
 Dynamic Media는 일괄처리 집합 사전 설정을 사용하여 뷰어에 표시할 자산을 이미지 세트(대체 이미지, 색상 옵션, 360 스핀)로 구성합니다. 일괄처리 집합 사전 설정은 Dynamic Media의 에셋 업로드 프로세스와 함께 자동으로 실행됩니다.
 
-일괄처리 집합 사전 설정을 만들고, 편집하고, 관리할 수 있습니다. 배치 집합 사전 설정 정의에는 두 가지 형태가 있습니다. 하나는 설정할 수 있는 기본 이름 지정 규칙에 대한 것이고 다른 하나는 즉석에서 만드는 사용자 지정 이름 지정 규칙에 대한 것입니다.
+일괄처리 집합 사전 설정을 만들고, 편집하고, 관리할 수 있습니다. 배치 집합 사전 설정 정의에는 두 가지 형태가 있습니다. 하나는 설정할 수 있는 기본 이름 지정 규칙에 대한 것이고 다른 하나는 동적으로 생성하는 사용자 지정 이름 지정 규칙에 대한 것입니다.
 
 양식 필드 메소드를 사용하여 일괄처리 집합 사전 설정을 정의하거나, 정규 표현식을 사용할 수 있는 코드 메소드를 사용할 수 있습니다. 기본 이름 지정에서와 같이 [양식 보기]에서 정의하는 동시에 [코드 보기]를 선택하고 정규 표현식을 사용하여 정의를 작성할 수 있습니다. 또는 보기 중 하나를 선택 해제하여 둘 중 하나를 단독으로 사용할 수 있습니다.
 
@@ -521,7 +521,7 @@ Dynamic Media는 일괄처리 집합 사전 설정을 사용하여 뷰어에 표
 
 1. [Dynamic Media Classic 데스크톱 응용 프로그램](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ko#getting-started)을 연 다음 계정에 로그인하세요.
 
-   자격 증명 및 로그인 세부 정보는 프로비저닝 시 Adobe에서 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
+   Adobe은 프로비저닝 시 자격 증명과 로그인 세부 정보를 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
 
 1. 페이지 상단 근처에 있는 탐색 표시줄에서 **[!UICONTROL 설정]** > **[!UICONTROL 응용 프로그램 설정]** > **[!UICONTROL 일괄처리 집합 사전 설정]** > **[!UICONTROL 일괄처리 집합 사전 설정]**&#x200B;으로 이동합니다.
 
@@ -551,7 +551,7 @@ Dynamic Media는 일괄처리 집합 사전 설정을 사용하여 뷰어에 표
 
 ##### 2D 회전 집합의 자동 생성을 위한 일괄처리 집합 사전 설정 만들기
 
-일괄처리 집합 유형 **[!UICONTROL 다축 회전 집합]**&#x200B;을(를) 사용하여 2D 회전 집합의 생성을 자동화하는 레시피를 만들 수 있습니다. 이미지 그룹화에서는 이미지 에셋이 다차원 배열의 해당 위치에 올바르게 정렬되도록 행 및 열 정규 표현식을 사용합니다. 다축 회전 집합에 포함해야 하는 행이나 열의 최소 또는 최대 수는 없습니다.
+일괄처리 집합 유형 **[!UICONTROL 다축 회전 집합]**&#x200B;을(를) 사용하여 2D 회전 집합의 생성을 자동화하는 레시피를 만들 수 있습니다. 이미지 그룹화에서는 행 및 열 정규 표현식을 사용하여 다차원 배열에서 이미지 에셋을 정렬합니다. 다축 회전 집합에 포함해야 하는 행이나 열의 최소 또는 최대 수는 없습니다.
 
 예를 들어 `spin-2dspin`(이)라는 다축 회전 집합을 만들려고 한다고 가정합니다. 세 개의 행을 포함하고 행당 12개의 이미지가 있는 일련의 스핀 세트 이미지가 있습니다. 이미지 이름은 다음과 같이 지정됩니다.
 
@@ -571,13 +571,13 @@ spin-01-01
 
 회전 집합의 공유 에셋 이름 부분에 대한 그룹화가 **[!UICONTROL 일치]** 필드에 강조 표시된 대로 추가됩니다. The variable part of the asset name containing the row and column is added to the **[!UICONTROL Row]** and **[!UICONTROL Column]** fields, respectively.
 
-When the Spin Set is uploaded and published, you would activate the name of the 2D Spin Set recipe that is listed under **[!UICONTROL Batch Set Presets]** in the **[!UICONTROL Upload Job Options]** dialog box.
+회전 집합을 업로드하고 게시하면 **[!UICONTROL 업로드 작업 옵션]** 대화 상자의 **[!UICONTROL 일괄처리 집합 사전 설정]**&#x200B;에 나열된 2D 회전 집합 레시피의 이름을 활성화합니다.
 
 **2D 회전 집합의 자동 생성을 위한 일괄처리 집합 사전 설정을 만들려면:**
 
 1. [Dynamic Media Classic 데스크톱 응용 프로그램](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ko#getting-started)을 연 다음 계정에 로그인하세요.
 
-   자격 증명 및 로그인 세부 정보는 프로비저닝 시 Adobe에서 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
+   Adobe은 프로비저닝 시 자격 증명과 로그인 세부 정보를 제공했습니다. 이 정보가 없는 경우 Adobe 고객 지원 센터에 문의하십시오.
 
 1. 페이지 상단 근처에 있는 탐색 표시줄에서 **[!UICONTROL 설정]** > **[!UICONTROL 응용 프로그램 설정]** > **[!UICONTROL 일괄처리 집합 사전 설정]** > **[!UICONTROL 일괄처리 집합 사전 설정]**&#x200B;으로 이동합니다.
 
@@ -631,9 +631,9 @@ When the Spin Set is uploaded and published, you would activate the name of the 
 
    사전 설정을 활성화하면 Dynamic Media에 에셋을 업로드할 때 일괄처리 집합 사전 설정이 적용되어 세트가 생성됩니다.
 
-### (선택 사항) Dynamic Media 성능 조정 - Scene7 모드 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### (선택 사항) Dynamic Media 성능 최적화 - Scene7 모드 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-Adobe은 Dynamic Media - Scene7 모드가 원활하게 실행되도록 하려면 다음 동기화 성능/확장성 세부 조정 팁을 권장합니다.
+Adobe은 Dynamic Media - Scene7 모드가 효율적으로 실행되도록 하려면 다음 동기화 성능/확장성을 미세 조정하는 권장 사항을 권장합니다.
 
 * 다른 파일 형식의 처리를 위해 사전 정의된 작업 매개 변수 업데이트.
 * 사전 정의된 Granite 워크플로우(비디오 자산) 큐 작업자 스레드를 업데이트합니다.
@@ -692,7 +692,7 @@ By default, the maximum number of parallel jobs depends on the number of availab
 
 #### Granite 워크플로우 큐 업데이트 {#updating-the-granite-workflow-queue}
 
-Granite Workflow 큐는 임시 워크플로우에 사용됩니다. Dynamic Media에서는 **[!UICONTROL Dynamic Media 인코딩 비디오]** 워크플로우로 비디오를 처리하는 데 사용되었습니다.
+Granite Workflow 큐는 임시 워크플로우에 사용됩니다. Dynamic Media에서는 **[!UICONTROL Dynamic Media 인코딩 비디오]** 워크플로우로 비디오를 처리하는 데 사용됩니다.
 
 **Granite 워크플로 큐를 업데이트하려면:**
 
@@ -712,7 +712,7 @@ Granite Workflow 큐는 임시 워크플로우에 사용됩니다. Dynamic Media
 
 #### Dynamic Media Classic 업로드 연결 업데이트 {#updating-the-scene-upload-connection}
 
-Scene7 업로드 연결 설정은 Experience Manager 자산을 Dynamic Media Classic 서버에 동기화합니다.
+Scene7 업로드 연결 설정은 Experience Manager Assets을 Dynamic Media Classic 서버에 동기화합니다.
 
 **Dynamic Media Classic 업로드 연결을 업데이트하려면:**
 
@@ -721,7 +721,7 @@ Scene7 업로드 연결 설정은 Experience Manager 자산을 Dynamic Media Cla
 
    **[!UICONTROL 연결 수]** 설정은 Experience Manager에서 Dynamic Media로의 업로드에 허용되는 최대 HTTP 연결 수를 제어합니다. 일반적으로 사전 정의된 10개의 연결이면 됩니다.
 
-   **[!UICONTROL 활성 작업 시간 초과]** 설정은 업로드된 Dynamic Media 에셋이 게재 서버에 게시될 대기 시간을 결정합니다. 이 값은 기본적으로 2100초(35분)입니다.
+   **[!UICONTROL 활성 작업 시간 초과]** 설정은 업로드된 Dynamic Media Assets이 게재 서버에 게시될 대기 시간을 결정합니다. 이 값은 기본적으로 2100초(35분)입니다.
 
    대부분의 사용 사례에서는 2100으로 설정하면 충분합니다.
 
@@ -729,11 +729,11 @@ Scene7 업로드 연결 설정은 Experience Manager 자산을 Dynamic Media Cla
 
 1. **[!UICONTROL 저장]**&#x200B;을 선택합니다.
 
-### (선택 사항) 복제할 자산을 필터링합니다 {#optional-filtering-assets-for-replication}
+### (선택 사항) 복제를 위해 Assets 필터링 {#optional-filtering-assets-for-replication}
 
 비 Dynamic Media 배포에서는 Experience Manager 작성 환경에서 Experience Manager 게시 노드로 *모든* 자산(이미지와 비디오 모두)을 복제합니다. Experience Manager 게시 서버에서도 자산을 전달하므로 이 워크플로우가 필요합니다.
 
-그러나 Dynamic Media 배포에서는 자산이 Cloud Service을 통해 전달되므로 동일한 자산을 Experience Manager 게시 노드에 복제할 필요가 없습니다. 이러한 &quot;하이브리드 게시&quot; 워크플로는 자산을 복제하기 위해 추가 스토리지 비용과 더 긴 처리 시간을 피합니다. 사이트 페이지와 같은 다른 콘텐츠는 Experience Manager 게시 노드에서 계속 제공됩니다.
+그러나 Dynamic Media 배포에서는 Cloud Service이 자산을 제공하므로 동일한 자산을 Experience Manager 게시 노드에 복제할 필요가 없습니다. 이러한 &quot;하이브리드 게시&quot; 워크플로는 자산을 복제하기 위해 추가 스토리지 비용을 줄이고 처리 시간을 늘립니다. 사이트 페이지와 같은 다른 콘텐츠는 Experience Manager 게시 노드에서 계속 제공됩니다.
 
 필터에서는 Experience Manager 게시 노드에 복제되지 않도록 자산을 *제외*&#x200B;할 수 있습니다.
 
@@ -769,7 +769,7 @@ Dynamic Media를 사용하여 이미징이나 비디오 또는 두 가지 모두
 
    이 필터가 형식에 관계없이 모든 이미지에 적용되도록 하려면 값을 `image/*`(으)로 설정합니다. 여기서 `*`은(는) 모든 형식의 모든 이미지에 적용되는 정규 표현식입니다.
 
-   JPEG 유형의 이미지에만 필터를 적용하려면 `image/jpeg` 값을 입력하십시오.
+   JPEG 이미지에만 필터를 적용하려면 `image/jpeg` 값을 입력하십시오.
 
 1. 복제에서 포함 또는 제외할 변환을 정의합니다.
 
@@ -787,4 +787,4 @@ Dynamic Media를 사용하여 이미징이나 비디오 또는 두 가지 모두
 
    ![chlimage_1-4](assets/chlimage_1-4.png)
 
-   원본만 복제하려면 `+original`을(를) 입력해야 합니다.
+   원본만 복제하려면 `+original`을(를) 입력하십시오.
