@@ -27,9 +27,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '788'
+source-wordcount: '758'
 ht-degree: 3%
 ---
 # 콘텐츠의 HTTP/2 전달 {#http-delivery-of-content}
@@ -38,11 +38,11 @@ Adobe에서는 전반적인 성능이 개선된 HTTP/2 콘텐츠 제공을 발�
 
 >[!NOTE]
 >
->이 기능을 사용하려면 Adobe Experience Manager Dynamic Media와 번들로 제공되는 기본 CDN을 사용해야 합니다. 다른 모든 사용자 지정 CDN은 이 기능에서 지원되지 않습니다.
+>이 기능을 사용하려면 Adobe Experience Manager Dynamic Media와 번들로 제공되는 표준 CDN을 사용해야 합니다. 다른 모든 사용자 지정 CDN은 이 기능에서 지원되지 않습니다.
 
 ## HTTP/2란? {#what-is-http}
 
-HTTP/2는 브라우저와 서버의 통신 방식을 향상시켜 필요한 처리 능력을 줄이면서 정보를 더 빠르게 전송할 수 있도록 합니다.
+HTTP/2는 브라우저와 서버의 통신 방식을 개선합니다. 필요한 처리 능력을 줄이면서 정보를 더 빠르게 전송할 수 있습니다.
 
 다음 웹 사이트에서는 HTTP/2와 그 이점을 간단하고 간단하게 설명합니다.
 
@@ -50,16 +50,14 @@ HTTP/2는 브라우저와 서버의 통신 방식을 향상시켜 필요한 처�
 
 ## 컨텐츠 전달을 위해 HTTP/2로 이동하면 얻을 수 있는 주요 이점은 무엇입니까? {#what-are-the-key-benefits-of-moving-to-http-for-content-delivery}
 
-성능 향상은 크게 다를 수 있습니다. 웹 사이트의 코드, Dynamic Media 사용 방법, 소비자의 장치, 화면 및 위치와 같은 많은 요소를 기반으로 합니다.
+성능 향상은 크게 다를 수 있습니다. 웹 사이트의 코드, Dynamic Media 사용, 소비자의 장치, 화면 및 위치와 같은 요소를 기반으로 합니다.
 
 Adobe 자체 테스트에서 다음과 같은 결과가 도출되었습니다.
 
 * 이미지의 경우 디바이스 및 브라우저에 따라 응답 시간이 7~28% 향상되었습니다. 가장 눈에 띄는 성능 향상은 iOS 장치에서 이루어졌습니다.
-* 뷰어의 경우 로드 시간 성능이 15% 향상되었습니다.
+* 뷰어의 경우 로드 시간 성능이 최대 15% 개선되었습니다.
 
-다음 데모에서는 HTTP/1과 HTTP/2 로드 간의 차이점을 보여 줍니다.
-
-[https://http2.akamai.com/demo](https://http2.akamai.com/demo)
+[HTTP 소개/2](https://techdocs.akamai.com/tutorials/docs/introducing-http-2)도 참조하세요.
 
 ## HTTP/2로 전환할 수 있습니까? {#am-i-eligible-to-switch-over-to-http}
 
@@ -69,39 +67,39 @@ HTTP/2를 사용하려면 다음 요구 사항을 충족해야 합니다.
 * Adobe 번들 CDN(Content Delivery Network)을 Dynamic Media 라이선스의 일부로 사용합니다.
 * 전용(company-h.assetsadobe#.com이 아닌) 도메인을 사용합니다.
 
-  이미 전용 도메인이 있는 경우 Adobe 고객 지원 을 통해 옵트인할 수 있습니다.
+  이미 전용 도메인이 있는 경우 Adobe 고객 지원 센터를 통해 이 기능의 활성화를 요청할 수 있습니다.
 
   전용 도메인이 없는 경우, Adobe은 2018년에 HTTP/2로 전환하는 일정을 계획합니다.
 
 ## 내 Dynamic Media 계정에 대해 HTTP/2를 활성화하는 프로세스는 무엇입니까? {#what-is-the-process-for-enabling-http-for-my-dynamic-media-account}
 
-요청을 시작하여 HTTP/2로 전환합니다. 이 작업은 자동으로 수행되지 않습니다.
+HTTP/2를 활성화하기 위해 요청을 시작합니다. 이 요청은 자동으로 수행되지 않습니다.
 
-1. HTTP/2로 전환하려면 Adobe 고객 지원 요청을 시작합니다. [지원 티켓 열기](https://experienceleague.adobe.com/ko?support-solution=General&lang=en&support-tab=home#support)를 참조하세요.
+1. HTTP/2를 활성화하려면 Adobe 고객 지원 요청을 시작합니다. [지원 티켓 열기](https://experienceleague.adobe.com/?support-solution=General&lang=en&support-tab=home#support)를 참조하세요.
 
    1. 지원 요청에 다음 정보를 제공합니다.
 
       1. 기본 담당자 이름, 이메일, 전화.
       1. HTTP/2로 전환할 모든 도메인.
       1. 리치 미디어 요청에 보안 HTTPS를 사용하는지 확인합니다.
-      1. Adobe을 통해 CDN을 사용하고 있으며 직접적인 관계로 관리되지 않는지 확인합니다.
-      1. 전용 도메인을 사용하는지 확인합니다. Dynamic Media를 사용하는 경우 전용 도메인을 사용합니다.
+      1. Adobe을 통해 CDN을 사용하고 있으며 CDN 공급자와 직접적인 관계가 없는지 확인합니다.
+      1. 전용 도메인을 사용하는지 확인합니다. Dynamic Media를 사용하는 경우 전용 도메인을 사용해야 합니다.
 
-   1. 고객 지원에서 요청이 제출된 순서에 따라 HTTP/2 고객 대기자 명단에 사용자를 추가합니다.
+   1. 고객 지원에서 주문 요청이 수신된 HTTP/2 고객 대기자 명단에 사용자를 추가합니다.
    1. Adobe에서 요청을 처리할 준비가 되면 고객 지원 팀에서 연락하여 전환을 조정하고 목표 날짜를 설정합니다.
-   1. 완료 후 알림이 전송되며 HTTP2로의 성공적인 전환을 확인할 수 있습니다.
+   1. 완료 후 알림이 전송되며 HTTP/2로의 성공적인 전환을 확인할 수 있습니다.
 
-      브라우저는 이 사실을 기술하지 않으므로 확장을 다운로드해야 합니다.
+      브라우저가 이 정보를 제공하지 않으므로 확장을 다운로드해야 합니다.
 
-      Firefox 및 Chrome의 경우 &quot;HTTP/2 및 SPDY 표시기&quot;라는 확장이 있습니다. 브라우저는 http/2만 안전하게 지원하므로, URL을 https로 호출하여 확인해야 합니다. http/2가 지원되는 경우 파란색 Flash 기호 형태로 확장명이 표시되고 헤더 &quot;X-Firefox-Spdy&quot; : &quot;h2&quot;가 표시됩니다.
+      Firefox 및 Chrome의 경우 &quot;HTTP/2 및 SPDY 표시기&quot;라는 확장이 있습니다. 브라우저는 HTTP/2만 안전하게 지원하므로, URL을 https로 호출하여 확인해야 합니다. HTTP/2가 지원되는 경우 확장은 파란색 Flash 심벌과 헤더 &quot;X-Firefox-Spdy&quot;(h2)로 표시됩니다.
 
 ## 언제 HTTP/2로 전환할 수 있습니까? {#when-can-i-expect-to-be-transitioned-over-to-http}
 
-요청은 고객 지원 센터에서 수신한 순서대로 처리됩니다.
+요청은 고객 지원 센터에서 받은 순서대로 처리됩니다.
 
 >[!NOTE]
 >
->HTTP/2로의 전환에는 캐시 지우기가 포함되므로 리드 타임이 길 수 있습니다. 따라서 한 번에 몇 개의 고객 전환만 처리할 수 있습니다.
+>HTTP/2로의 전환에는 캐시 지우기가 포함되므로 상당한 지연이 있을 수 있습니다. 따라서 한 번에 몇 개의 고객 전환만 처리할 수 있습니다.
 
 ## HTTP/2로 이동할 때 발생하는 위험은 무엇입니까? {#what-are-the-risks-with-moving-to-http}
 
@@ -113,4 +111,4 @@ HTTP/2로 전환하면 새 CDN 구성으로 이동하는 작업이 포함되므�
 
 브라우저는 이 사실을 기술하지 않으므로 확장을 다운로드해야 합니다.
 
-Firefox 및 Chrome의 경우 &quot;HTTP/2 및 SPDY 표시기&quot;라는 확장이 있습니다. 브라우저는 http/2만 안전하게 지원하므로, URL을 https로 호출하여 확인해야 합니다. http/2가 지원되는 경우 파란색 Flash 기호 형식으로 확장에 표시되고 헤더 `X-Firefox-Spdy`: `h2`이(가) 표시됩니다.
+Firefox 및 Chrome의 경우 &quot;HTTP/2 및 SPDY 표시기&quot;라는 확장이 있습니다. 브라우저는 http/2만 안전하게 지원하므로, URL을 https로 호출하여 확인해야 합니다. http/2가 지원되는 경우 확장은 파란색 Flash 기호 및 헤더 `X-Firefox-Spdy`이(가) 있음을 나타냅니다. `h2`.

@@ -25,12 +25,12 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '385'
+source-wordcount: '387'
 ht-degree: 21%
 ---
-# 웹 페이지에 Dynamic Media 비디오, 이미지 뷰어 또는 차원 뷰어 포함 {#embedding-the-video-or-image-viewer-on-a-web-page}
+# 웹 페이지에 Dynamic Media 비디오, Adobe Image Viewer 또는 차원 뷰어 포함 {#embedding-the-video-or-image-viewer-on-a-web-page}
 
 Use the **[!UICONTROL Embed Code]** feature when you want to play the video or view an asset embedded on a web page. You copy the embed code to the clipboard so you can paste it in your web pages. Editing of the code is not permitted in the **[!UICONTROL Embed Code]** dialog box.
 
@@ -50,7 +50,7 @@ Adobe Experience Manager을 WCM으로 사용하여 *not*&#x200B;하는 경우에
 >
 >[이미지 사전 설정 게시](managing-image-presets.md#publishing-image-presets)를 참조하십시오.
 
-**웹 페이지에 Dynamic Media 비디오, 이미지 뷰어 또는 차원 뷰어를 포함하려면:**
+**웹 페이지에 Dynamic Media 비디오, Adobe Image Viewer 또는 Dimensional 뷰어를 포함하려면:**
 
 1. 포함 코드를 복사할 *게시된* 비디오 또는 이미지 자산으로 이동합니다.
 
@@ -62,14 +62,14 @@ Adobe Experience Manager을 WCM으로 사용하여 *not*&#x200B;하는 경우에
 
    [이미지 사전 설정 게시](managing-image-presets.md#publishing-image-presets)를 참조하십시오.
 
-1. 왼쪽 레일에서 드롭다운 메뉴를 선택하고 **[!UICONTROL 뷰어]**&#x200B;를 선택합니다.
-1. 왼쪽 레일에서 뷰어 사전 설정 이름을 선택합니다. 뷰어 사전 설정이 자산에 적용됩니다.
+1. 왼쪽 탐색에서 드롭다운 메뉴를 선택하고 **[!UICONTROL 뷰어]**&#x200B;를 선택합니다.
+1. 왼쪽 탐색에서 뷰어 사전 설정 이름을 선택합니다. 뷰어 사전 설정이 자산에 적용됩니다.
 1. **[!UICONTROL 포함]**&#x200B;을 선택하세요.
 1. **[!UICONTROL 포함 코드]** 대화 상자에서 전체 코드를 클립보드에 복사한 다음 **[!UICONTROL 닫기]**&#x200B;를 선택합니다.
 1. 웹 페이지에 포함 코드를 붙여넣습니다.
 
-## HTTP/2를 사용하여 Dynamic Media 자산 전달 {#using-http-to-deliver-your-dynamic-media-assets}
+## HTTP/2를 사용하여 Dynamic Media Assets 전달 {#using-http-to-deliver-your-dynamic-media-assets}
 
-HTTP/2는 새로운 업데이트된 웹 프로토콜로서 브라우저와 서버의 통신 방식을 개선합니다. 정보 전송 속도를 높이고 필요한 처리 능력을 줄일 수 있습니다. 이제 Dynamic Media 에셋의 전달이 HTTP/2를 통해 가능해져 응답 및 로드 시간이 향상됩니다.
+HTTP/2는 새로운 업데이트된 웹 프로토콜로서 브라우저와 서버의 통신 방식을 개선합니다. 정보 전송 속도를 높이고 필요한 처리 능력을 줄일 수 있습니다. 이제 Dynamic Media Assets의 전달이 HTTP/2를 통해 가능해져 응답 및 로드 시간이 향상됩니다.
 
 Dynamic Media 계정으로 HTTP/2를 사용하는 방법에 대한 자세한 내용은 [HTTP2 컨텐츠 배달](http2.md)을 참조하십시오.

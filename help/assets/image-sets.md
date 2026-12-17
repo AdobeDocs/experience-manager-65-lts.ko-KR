@@ -28,16 +28,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '2299'
-ht-degree: 7%
+source-wordcount: '2285'
+ht-degree: 5%
 ---
 # 이미지 세트 {#image-sets}
 
 이미지 세트는 사용자에게 썸네일 이미지를 선택하여 항목의 다양한 보기를 볼 수 있는 통합된 보기 환경을 제공합니다. 이미지 집합을 사용하면 항목의 대체 보기를 표시할 수 있으며 뷰어는 이미지를 면밀하게 검사하는 확대/축소 도구를 제공합니다.
 
-이미지 집합은 배너에 의해 `IMAGESET` 단어로 지정됩니다. 또한 이미지 세트가 게시된 경우, **[!UICONTROL 지구본]** 아이콘으로 표시된 게시 날짜와 **[!UICONTROL 연필]** 아이콘으로 표시된 마지막 수정 날짜가 배너에 함께 표시됩니다.
+`IMAGESET` 단어가 포함된 배너가 이미지 집합을 지정합니다. 또한 이미지 집합이 게시되면 **[!UICONTROL World]** 아이콘으로 표시된 게시 날짜가 **[!UICONTROL Pencil]** 아이콘으로 표시된 마지막 수정 날짜와 함께 배너에 표시됩니다.
 
 ![이미지 집합](assets/chlimage_1-339.png)
 
@@ -45,7 +45,7 @@ ht-degree: 7%
 
 이 응용 프로그램은 다른 색상, 패턴 또는 완료로 항목을 표시하려는 경우에 유용합니다. 색상 견본을 사용하여 이미지 세트를 만들려면 사용자에게 제공할 색상, 패턴 또는 마무리에 대해 각각 하나의 이미지가 필요합니다. 각 색상, 패턴 또는 마무리에 대해 하나의 색상, 패턴 또는 마무리 색상 견본이 필요합니다.
 
-예를 들어 서로 다른 색상 지폐가 있는 캡의 이미지를 표시한다고 가정해 보십시오. 지폐는 빨간색, 녹색 및 파란색입니다. 이 경우에는 같은 캡으로 3타를 맞으셔야 합니다 빨간색으로 한 장, 초록색으로 한 장, 파란 지폐로 한 장이 필요합니다. 빨강, 녹색, 파랑 색상 견본도 필요합니다. 색상 견본은 사용자가 견본 집합 뷰어에서 선택하여 빨간불, 초록불 또는 파란불 캡을 보는 썸네일 역할을 합니다.
+예를 들어 서로 다른 색상 지폐가 있는 캡의 이미지를 표시한다고 가정해 보십시오. 지폐는 빨간색, 녹색 및 파란색입니다. 이 경우에는 같은 캡으로 3타를 맞으셔야 합니다 빨간불, 초록불, 그리고 파란불 샷이 하나 필요합니다. 빨강, 녹색, 파랑 색상 견본도 필요합니다. 색상 견본은 사용자가 견본 집합 뷰어에서 선택하여 빨간불, 초록불 또는 파란불 캡을 보는 썸네일 역할을 합니다.
 
 >[!NOTE]
 >
@@ -68,7 +68,7 @@ ht-degree: 7%
 
 1. [다중 보기를 위해 기본 소스 이미지를 업로드합니다](#uploading-assets-in-image-sets).
 
-   이미지 세트의 이미지를 업로드하여 시작합니다. 이미지를 선택할 때는 고객이 이미지 세트 뷰어에서 이미지를 확대할 수 있다는 것을 기억하십시오. 최적의 확대/축소 세부 사항을 위해 이미지가 가장 큰 차원에서 최소 2000픽셀인지 확인하십시오. Dynamic Media는 이미지를 각각 최대 25MP(메가픽셀)까지 렌더링할 수 있습니다. 예를 들어 5000 x 5000MP 이미지나 다른 크기의 조합을 최대 25MP까지 사용할 수 있습니다.
+   이미지 세트의 이미지를 업로드하여 시작합니다. 이미지를 선택할 때는 고객이 이미지 세트 뷰어에서 이미지를 확대할 수 있다는 것을 기억하십시오. 최적의 확대/축소 세부 사항을 위해 이미지가 가장 큰 차원에서 최소 2000픽셀인지 확인하십시오. Dynamic Media는 이미지를 각각 최대 25MP(메가픽셀)까지 렌더링할 수 있습니다. 예를 들어 5000 x 5000 픽셀 이미지나 다른 크기 조합을 최대 25MP까지 사용할 수 있습니다.
 
    이미지 집합에서 지원하는 형식 목록은 [Dynamic Media - 지원되는 래스터 이미지 형식](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media)을 참조하십시오.
 
@@ -85,7 +85,7 @@ ht-degree: 7%
    >
    >배치 세트는 IPS(이미지 프로덕션 시스템)에 의해 자산 수집의 일부로 만들어지며 Dynamic Media - Scene7 모드에서만 사용할 수 있습니다.
 
-   [파일을 업로드하고 업로드할 이미지 집합 자산 준비](#uploading-assets-in-image-sets)를 참조하세요.
+   [파일을 업로드하고 업로드하기 위해 이미지 집합 Assets 준비](#uploading-assets-in-image-sets)를 참조하십시오.
 
    [선택기를 사용하여 작업](/help/assets/working-with-selectors.md)을 참조하세요.
 
@@ -102,15 +102,15 @@ ht-degree: 7%
 
 1. [이미지 집합을 게시](/help/assets/publishing-dynamicmedia-assets.md)합니다.
 
-   이미지 집합을 게시하면 URL 및 포함 코드가 활성화됩니다. 또한 만든 사용자 지정 뷰어 사전 설정을 [게시](/help/assets/managing-viewer-presets.md)해야 합니다. 즉시 사용 가능한 뷰어 사전 설정이 이미 게시되었습니다.
+   이미지 집합을 게시하면 URL 및 포함 코드가 활성화됩니다. 또한 만든 사용자 지정 뷰어 사전 설정을 [게시](/help/assets/managing-viewer-presets.md)해야 합니다. 표준 뷰어 사전 설정이 이미 게시되었습니다.
 
-1. [웹 응용 프로그램에 URL 연결](/help/assets/linking-urls-to-yourwebapplication.md) 또는 [비디오 또는 이미지 뷰어를 포함](/help/assets/embed-code.md).
+1. [웹 응용 프로그램에 URL 연결](/help/assets/linking-urls-to-yourwebapplication.md) 또는 [비디오 또는 Adobe Image Viewer 포함](/help/assets/embed-code.md).
 
    Experience Manager Assets은 이미지 세트에 대한 URL 호출을 생성하고 이미지 세트를 게시한 후 활성화합니다. 에셋을 미리 볼 때 이러한 URL을 복사할 수 있습니다. 또는 웹 사이트에 포함할 수 있습니다.
 
    이미지 세트를 선택하고 왼쪽 레일 드롭다운 메뉴에서 **[!UICONTROL 뷰어]**&#x200B;를 선택하세요.
 
-   [웹 페이지에 이미지 집합 연결](/help/assets/linking-urls-to-yourwebapplication.md) 및 [비디오 또는 이미지 뷰어 포함](/help/assets/embed-code.md)을 참조하세요.
+   [웹 페이지에 이미지 집합 연결](/help/assets/linking-urls-to-yourwebapplication.md) 및 [비디오 또는 Adobe Image Viewer 포함](/help/assets/embed-code.md)을 참조하세요.
 
 이미지 집합을 편집하려면 [이미지 집합 편집](#editing-image-sets)을 참조하세요. 또한 [이미지 집합 속성](/help/assets/manage-assets.md#editing-properties)을 보고 편집할 수 있습니다.
 
@@ -118,13 +118,13 @@ ht-degree: 7%
 
 ## 이미지 세트의 자산 업로드 {#uploading-assets-in-image-sets}
 
-이미지 세트의 이미지를 업로드하여 시작합니다. 이미지를 선택할 때는 고객이 이미지 세트 뷰어에서 이미지를 확대할 수 있다는 것을 기억하십시오. 이미지는 가장 큰 변 기준으로 최소 2000픽셀이어야 합니다. 이미지 세트는 다양한 이미지 파일 형식을 지원하지만 무손실 TIFF, PNG 및 EPS 이미지가 권장됩니다.
+이미지 세트의 이미지를 업로드하여 시작합니다. 이미지를 선택할 때는 고객이 이미지 세트 뷰어에서 이미지를 확대할 수 있다는 것을 기억하십시오. 가장 큰 차원에서 이미지가 최소 2000픽셀인지 확인하십시오. 이미지 세트는 다양한 이미지 파일 형식을 지원하지만 무손실 TIFF, PNG 및 EPS 이미지가 권장됩니다.
 
-[Assets의 다른 에셋을 업로드](/help/assets/manage-assets.md#uploading-assets)하는 것처럼 이미지 집합에 대한 이미지를 업로드할 수 있습니다.
+[Assets의 다른 에셋을 업로드](/help/assets/manage-assets.md#uploading-assets)할 때 이미지 집합에 대한 이미지를 업로드합니다.
 
 이미지 집합에서 지원하는 형식 목록은 [Dynamic Media - 지원되는 래스터 이미지 형식](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media)을 참조하십시오.
 
-### 업로드할 이미지 세트 자산 준비 {#preparing-image-set-assets-for-upload}
+### 업로드할 이미지 세트 Assets 준비 {#preparing-image-set-assets-for-upload}
 
 이미지 세트를 만들기 전에 이미지의 크기와 형식이 올바른지 확인하십시오.
 
@@ -148,13 +148,13 @@ ht-degree: 7%
 >[!NOTE]
 >
 >[일괄처리 집합 사전 설정](/help/assets/config-dms7.md#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets)을 통해 이미지 집합을 자동으로 만들 수도 있습니다.
->**중요:** 일괄 처리 집합은 IPS(이미지 프로덕션 시스템)에 의해 자산 수집의 일부로 만들어지며 Dynamic Media - Scene7 모드에서만 사용할 수 있습니다.
+>**중요:** IPS(이미지 프로덕션 시스템)는 자산 수집의 일부로 일괄처리 집합을 만들며 Dynamic Media - Scene7 모드에서만 사용할 수 있습니다.
 
 세트에 자산을 추가하면 영숫자 순서로 자산이 자동으로 추가됩니다. 자산이 추가된 후 수동으로 순서를 변경하거나 정렬할 수 있습니다.
 
 >[!NOTE]
 >
->파일 이름에 &quot;,&quot;(쉼표)가 있는 자산은 이미지 세트가 지원되지 않습니다.
+>파일 이름에 쉼표(,)가 있는 자산은 이미지 세트가 지원되지 않습니다.
 
 이미지 집합을 생성할 때 Adobe에서는 다음 모범 사례를 권장하며 다음 제한을 적용합니다.
 
@@ -187,7 +187,7 @@ ht-degree: 7%
 
    이미지 집합에 포함할 자산을 선택합니다. Selected assets have a checkmark icon over them. 완료되면 페이지의 오른쪽 상단 근처에서 **[!UICONTROL 선택]**&#x200B;을 선택합니다.
 
-   With the Asset Selector, you can search for assets by typing in a keyword and tapping or clicking **[!UICONTROL Return]**. You can also apply filters to refine your search results. You can filter by path, collection, file type, and tag. 필터를 선택한 다음 도구 모음에서 **[!UICONTROL 필터]** 아이콘을 선택합니다. Change the view by tapping the View icon and selecting **[!UICONTROL Column View]**, **[!UICONTROL Card View]**, or **[!UICONTROL List View]**.
+   With the Asset Selector, you can search for assets by typing in a keyword and tapping or clicking **[!UICONTROL Return]**. 검색 결과를 구체화하려면 필터를 적용합니다. You can filter by path, collection, file type, and tag. 필터를 선택한 다음 도구 모음에서 **[!UICONTROL 필터]** 아이콘을 선택합니다. Change the view by tapping the View icon and selecting **[!UICONTROL Column View]**, **[!UICONTROL Card View]**, or **[!UICONTROL List View]**.
 
    [선택기를 사용하여 작업](/help/assets/working-with-selectors.md)을 참조하세요.
 
@@ -211,7 +211,7 @@ ht-degree: 7%
    >
    >이미지 세트를 만들 때 이미지 세트 썸네일을 변경하거나 Experience Manager에서 이미지 세트의 에셋에 따라 썸네일을 자동으로 선택하도록 할 수 있습니다. 썸네일을 선택하려면 이미지 집합 편집기 페이지의 제목 필드 위에서 **[!UICONTROL 썸네일 변경]**&#x200B;을 선택한 다음 이미지를 선택합니다(다른 폴더로 이동하여 이미지를 찾을 수도 있음). 썸네일을 선택한 다음 Experience Manager에서 이미지 집합에서 썸네일을 생성하도록 결정하는 경우 **[!UICONTROL 다음으로 전환]** > **[!UICONTROL 자동 썸네일]**&#x200B;을 선택합니다.
 
-1. **[!UICONTROL 저장]**&#x200B;을 선택합니다. 새로 만든 이미지 세트가 작성한 폴더에 나타납니다.
+1. **[!UICONTROL 저장]**&#x200B;을 선택합니다. 새로 만든 이미지 세트가 만든 폴더에 나타납니다.
 
 ## 이미지 집합 보기 {#viewing-image-sets}
 
@@ -219,11 +219,11 @@ ht-degree: 7%
 
 >[!IMPORTANT]
 >
->일괄 처리 집합은 IPS [이미지 프로덕션 시스템]에서 자산 수집의 일부로 만들어지며 Dynamic Media - Scene7 모드에서만 사용할 수 있습니다.)
+>IPS [이미지 프로덕션 시스템]은(는) 자산 수집의 일부로 일괄처리 집합을 만들며 Dynamic Media - Scene7 모드에서만 사용할 수 있습니다.
 
-그러나 일괄처리 집합 사전 설정을 사용하여 만든 집합은 사용자 인터페이스에 나타나지 않습니다 *not*. 세 가지 방법으로 이러한 세트를 볼 수 있습니다. (이러한 메서드는 사용자 인터페이스에서 이미지 세트를 만든 경우에도 사용할 수 있습니다.)
+그러나 일괄처리 집합 사전 설정을 사용하여 만든 집합은 사용자 인터페이스에 나타나지 *않습니다*. 세 가지 방법으로 이러한 세트를 볼 수 있습니다. (이러한 메서드는 사용자 인터페이스에서 이미지 세트를 만든 경우에도 사용할 수 있습니다.)
 
-* 개별 자산의 속성을 엽니다. 속성은 선택한 에셋이 참조되거나 의 멤버를 설정하는 항목을 나타냅니다. 전체 세트를 보려면 세트 이름을 선택합니다.
+* 개별 자산의 속성을 엽니다. 등록 정보는 선택한 자산이 참조되거나 의 멤버로 설정되는 것을 나타냅니다. 전체 세트를 보려면 세트 이름을 선택합니다.
 
   ![6_5_imageset-assetproperties](assets/6_5_imageset-assetproperties2.png)
 
@@ -233,7 +233,7 @@ ht-degree: 7%
 
 * 검색에서 **[!UICONTROL 필터]**&#x200B;를 선택한 다음 **[!UICONTROL Dynamic Media]**&#x200B;를 확장하고 **[!UICONTROL 설정]**&#x200B;을 선택할 수 있습니다.
 
-  UI에서 수동으로 만들었거나 일괄처리 집합 사전 설정을 통해 자동으로 만든 일치 세트가 검색 결과에 반환됩니다. 자동화된 세트의 경우 검색 쿼리는 &quot;포함&quot; 검색 기준을 사용하는 Experience Manager 검색과는 다른 &quot;다음으로 시작&quot; 검색 기준을 사용하여 수행됩니다. 필터를 **[!UICONTROL 집합]**(으)로 설정하는 것은 자동화된 집합을 검색하는 유일한 방법입니다.
+  UI에서 수동으로 만들었거나 일괄처리 집합 사전 설정을 통해 자동으로 만든 일치 세트가 검색 결과에 반환됩니다. 자동화된 세트의 경우 검색 쿼리가 &quot;포함&quot; 검색 기준을 사용하는 Experience Manager 검색과는 다른 &quot;다음으로 시작&quot; 검색 기준을 사용하여 수행됩니다. 필터를 **[!UICONTROL 집합]**(으)로 설정하는 것만이 자동화된 집합을 검색하는 유일한 방법입니다.
 
   ![chlimage_1-134](assets/chlimage_1-134.png)
 
@@ -257,7 +257,7 @@ ht-degree: 7%
 
    * 이미지 집합 자산을 마우스로 가리킨 다음 **[!UICONTROL 편집]**(연필 아이콘)을 선택합니다.
    * 이미지 집합 자산을 마우스로 가리키고 **[!UICONTROL 선택]**(확인 표시 아이콘)을 선택한 다음 도구 모음에서 **[!UICONTROL 편집]**&#x200B;을 선택합니다.
-   * 이미지 집합 에셋에서 을(를) 선택한 다음 도구 모음에서 **[!UICONTROL 편집]**(연필 아이콘)을 선택합니다.
+   * 이미지 집합 자산을 선택한 다음 도구 모음에서 **[!UICONTROL 편집]**(연필 아이콘)을 선택합니다.
 
 1. 이미지 세트의 이미지를 편집하려면 다음 중 하나를 수행하십시오.
 
@@ -269,7 +269,7 @@ ht-degree: 7%
      >Experience Manager이 썸네일에 사용하는 이미지를 다른 이미지로 교체하여 삭제하면 원본 에셋이 계속 표시됩니다.
    * 자산을 삭제하려면 자산을 선택하고 **[!UICONTROL 자산 삭제]**&#x200B;를 선택합니다.
    * 사전 설정을 적용하려면 페이지의 오른쪽 상단 모서리에서 **[!UICONTROL 사전 설정]**&#x200B;을 선택한 다음 뷰어 사전 설정을 선택합니다.
-   * 썸네일을 추가하거나 변경하려면 에셋 오른쪽 옆에 있는 썸네일 아이콘을 선택합니다. 새 썸네일 또는 견본 자산으로 이동하여 선택한 다음 **[!UICONTROL 선택]**&#x200B;을 선택합니다.
+   * 썸네일을 추가하거나 변경하려면 에셋 오른쪽에 있는 썸네일 아이콘을 선택합니다. 새 썸네일 또는 견본 자산으로 이동하여 선택한 다음 **[!UICONTROL 선택]**&#x200B;을 선택합니다.
    * 전체 이미지 집합을 삭제하려면 이미지 집합으로 이동하여 선택한 다음 **[!UICONTROL 삭제]**&#x200B;를 선택합니다.
 
    >[!NOTE]
