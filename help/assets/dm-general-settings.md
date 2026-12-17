@@ -22,9 +22,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
 workflow-type: tm+mt
-source-wordcount: '2530'
+source-wordcount: '2525'
 ht-degree: 0%
 ---
 # Dynamic Media 일반 설정 구성
@@ -35,31 +35,31 @@ ht-degree: 0%
 * *기존* **[!UICONTROL Dynamic Media 구성]**(**[!UICONTROL Cloud Services]**&#x200B;에서)이 있습니다. [클라우드 서비스에서 Dynamic Media 구성 만들기](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)를 참조하십시오.
 * 관리자 권한이 있는 Experience Manager 시스템 관리자입니다.
 
-Dynamic Media 일반 설정 은 숙련된 웹 사이트 개발자 및 프로그래머가 사용하도록 설계되었습니다. Adobe Dynamic Media는 이러한 게시 설정을 변경하는 사용자에게 Adobe Experience Manager의 Dynamic Media 및 기본 이미징 기술에 익숙할 것을 권장합니다.
+Dynamic Media 일반 설정 은 숙련된 웹 사이트 개발자 및 프로그래밍 팀이 사용하도록 설계되었습니다. Adobe Dynamic Media는 이러한 게시 설정을 변경하는 사용자에게 Adobe Experience Manager의 Dynamic Media 및 기본 이미징 기술에 익숙할 것을 권장합니다.
 
-계정 생성 시 Adobe Dynamic Media는 회사에 할당된 서버를 자동으로 제공합니다. 이러한 서버는 웹 사이트 및 응용 프로그램의 URL 문자열을 구성하는 데 사용됩니다. 이러한 URL 호출은 계정에만 해당됩니다.
+계정 생성 시 Adobe Dynamic Media는 회사에 할당된 서버를 자동으로 제공합니다. 이러한 서버는 웹 사이트 및 애플리케이션에 대한 URL 문자열을 구성하는 데 사용됩니다. 이러한 URL 호출은 계정에만 해당됩니다.
 
-Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 사이트 또는 애플리케이션으로 에셋을 전달하는 방법을 결정하는 기본 설정을 지정합니다. 설정을 지정하지 않으면 Adobe Dynamic Media 서버는 Dynamic Media 게시 설정 페이지에서 구성한 기본 설정에 따라 자산을 전달합니다.
+Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 사이트 또는 애플리케이션으로 에셋을 전달하는 방법을 결정하는 기본 설정을 지정합니다. 설정을 지정하지 않으면 Adobe Dynamic Media 서버는 Dynamic Media 게시 설정 페이지에 구성된 기본 설정에 따라 자산을 전달합니다.
 
 추가 선택적 구성 작업은 [선택 사항 - Dynamic Media 설정 및 구성 - Scene7 모드 설정](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)을 참조하십시오.
 
 >[!NOTE]
 >
->Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 일반 설정 페이지 및 [게시 설정](/help/assets/dm-publish-settings.md) 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 따라서 Experience Manager 사용자 인터페이스를 통해 **[!UICONTROL 기본 업로드 옵션]**&#x200B;의 5개 탭에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. 일반 설정 페이지 및 [게시 설정](/help/assets/dm-publish-settings.md) 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
+>Adobe Experience Manager에서 Dynamic Media Classic의 Dynamic Media로 업그레이드하시겠습니까? Dynamic Media의 일반 설정 페이지 및 [게시 설정](/help/assets/dm-publish-settings.md) 페이지는 Dynamic Media Classic 계정에서 가져온 값으로 미리 채워집니다. 일반 설정 페이지의 **[!UICONTROL 기본 업로드 옵션]** 영역에 나열된 모든 값은 예외입니다. 해당 값은 이미 Experience Manager에 있습니다. 따라서 5개의 Experience Manager 사용자 인터페이스 탭의 **[!UICONTROL 기본 업로드 옵션]**&#x200B;에서 변경한 내용은 Dynamic Media Classic이 아닌 Dynamic Media에 반영됩니다. 일반 설정 페이지 및 [게시 설정](/help/assets/dm-publish-settings.md) 페이지의 다른 모든 설정 및 값은 Dynamic Media Classic과 Experience Manager의 Dynamic Media 간에 유지 관리됩니다.
 
 **Dynamic Media 일반 설정을 구성하려면:**
 
 1. Experience Manager 작성자 모드에서 Experience Manager 로고를 선택하여 전역 탐색 콘솔에 액세스합니다.
 1. 왼쪽 레일에서 도구 아이콘을 선택한 다음 **[!UICONTROL Assets]** > **[!UICONTROL Dynamic Media 일반 설정]**(으)로 이동합니다.
-1. 서버 페이지에서 **[!UICONTROL 게시된 서버 이름]** 및 **[!UICONTROL 원본 서버 이름]**&#x200B;을 설정한 다음 다섯 개의 탭을 사용하여 이미지 편집과 Postscript, Photoshop, PDF 및 Illustrator 파일에 대한 기본 업로드 옵션을 구성합니다.
+1. 서버 페이지에서 **[!UICONTROL 게시된 서버 이름]** 및 **[!UICONTROL 원본 서버 이름]**&#x200B;을 설정한 다음 다섯 개의 탭을 사용하여 이미지 편집과 Postscript, Adobe Photoshop, PDF 및 Adobe Illustrator 파일에 대한 기본 업로드 옵션을 구성합니다.
 
    * [서버](#server-general-setting)
    * [애플리케이션에 업로드](#upload-to-application)
    * [이미지 편집](#image-editing-tab) 탭
    * [PostScript](#postscript-tab) 탭
-   * [Photoshop](#photoshop-tab) 탭
+   * [Adobe Photoshop](#photoshop-tab) 탭
    * [PDF](#pdf-tab) 탭
-   * [Illustrator](#illustrator-tab) 탭
+   * [Adobe Illustrator](#illustrator-tab) 탭
 
    ![Dynamic Media 일반 설정 페이지](/help/assets/assets-dm/dm-general-settings.png)
    **[!UICONTROL 이미지 편집]** 탭이 선택된 *Dynamic Media 일반 설정 페이지.*<br><br>
@@ -68,7 +68,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
 ## 서버 {#server-general-setting}
 
-계정 생성 시 Adobe Dynamic Media는 회사에 할당된 서버를 자동으로 제공합니다. 이러한 서버는 웹 사이트 및 응용 프로그램의 URL 문자열을 구성하는 데 사용됩니다. 이러한 URL 호출은 계정에만 해당됩니다.
+계정 생성 시 Adobe Dynamic Media는 회사에 할당된 서버를 자동으로 제공합니다. 이러한 서버는 웹 사이트 및 애플리케이션에 대한 URL 문자열을 구성하는 데 사용됩니다. 이러한 URL 호출은 계정에만 해당됩니다.
 
 | 옵션 | 설명 |
 | --- | --- |
@@ -79,7 +79,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
 * **[!UICONTROL 이미지 덮어쓰기]**
 
-  Adobe Dynamic Media에서는 두 파일의 이름이 동일하지 않습니다. 각 항목의 Adobe Dynamic Media ID(이미지 이름에서 파일 이름 확장자를 뺀 값)는 고유해야 합니다. 이 규칙 때문에 **[!UICONTROL 응용 프로그램에 업로드]**&#x200B;에 덮어쓰기가 있습니다. 이 옵션의 정확한 효과는 선택한 지정된 이미지 덮어쓰기 옵션에 따라 달라집니다. 이러한 옵션은 대체 이미지를 업로드하는 방법을 지정합니다. 즉, 원본 이미지를 바꾸는지 아니면 중복 이미지가 되는지의 여부를 지정합니다. 중복 이미지의 이름이 `-1`(으)로 바뀝니다. 예를 들어 `chair.tif`의 이름이 `chair-1.tif`(으)로 바뀝니다. 이러한 옵션은 원본과 다른 폴더에 업로드된 이미지 또는 원본과 다른 파일 확장자(예: JPG, TIF 또는 PNG)를 갖는 이미지에 영향을 줍니다.
+  Adobe Dynamic Media에서는 두 파일의 이름이 동일하지 않습니다. 각 항목의 Adobe Dynamic Media ID(이미지 이름에서 파일 이름 확장자를 뺀 값)는 고유해야 합니다. 이 규칙 때문에 **[!UICONTROL 응용 프로그램에 업로드]**&#x200B;에 덮어쓰기 옵션이 포함되어 있습니다. 이 옵션의 정확한 효과는 선택한 지정된 이미지 덮어쓰기 옵션에 따라 달라집니다. 이러한 옵션은 대체 이미지를 업로드하는 방법을 지정합니다. 즉, 원본 이미지를 바꾸는지 아니면 중복 이미지가 되는지의 여부를 지정합니다. 중복 이미지의 이름이 `-1`(으)로 바뀝니다. 예를 들어 `chair.tif`의 이름이 `chair-1.tif`(으)로 바뀝니다. 이러한 옵션은 원본과 다른 폴더에 업로드된 이미지 또는 원본과 다른 파일 확장자(예: JPG, TIF 또는 PNG)를 갖는 이미지에 영향을 줍니다.
 
   >[!NOTE]
   >
@@ -96,7 +96,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
   기존 수동 자르기 정의의 유지를 제어합니다.
 
-  Dynamic Media 뷰어 참조 가이드의 [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ko) 및 [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ko)에서도 `preserveCrop`을(를) 참조하십시오.
+  Dynamic Media 뷰어 참조 가이드의 [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html) 및 [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html)에서도 `preserveCrop`을(를) 참조하십시오.
 
 ## 기본 업로드 옵션 {#default-upload-options}
 
@@ -104,7 +104,7 @@ Dynamic Media 게시 설정 페이지는 Adobe Dynamic Media 서버에서 웹 �
 
 이 필터를 사용하면 최종 다운샘플링된 이미지에서 선명하게 하기 필터 효과를 미세 조정할 수 있습니다. 효과의 강도, 효과의 반경(픽셀 단위 측정) 및 무시되는 대비 임계값을 제어하는 데 도움이 됩니다.
 
-[언샵 마스크] 효과는 Photoshop의 [언샵 마스크] 필터와 동일한 옵션을 사용합니다. 언샵 마스크는 이름과는 달리 선명하게 하기 필터입니다.
+[언샵 마스크] 효과는 Adobe Photoshop의 [언샵 마스크] 필터와 동일한 옵션을 사용합니다. [언샵 마스크]는 선명하게 하기 필터입니다.
 
 | [언샵 마스크] 옵션 | 설명 |
 | --- | --- |
@@ -130,7 +130,7 @@ PostScript(EPS) 이미지 파일을 업로드할 때 다양한 방법으로 형�
 | **[!UICONTROL 해상도(픽셀/인치)]** | 해상도 설정을 결정합니다. 이 설정은 파일의 인치당 표시되는 픽셀 수를 결정합니다. |
 | **[!UICONTROL 색상 공간]** | · **[!UICONTROL 자동으로 감지]** - 파일의 색상 공간을 유지합니다.<br>· **[!UICONTROL RGB으로 강제 적용]** - RGB 색상 공간으로 변환합니다.<br>· **[!UICONTROL CMYK로 강제 적용]** - CMYK 색상 공간으로 변환합니다.<br>· **[!UICONTROL 회색 음영으로 강제 적용]** - 회색 음영 색상 공간으로 변환합니다. |
 
-### Photoshop 탭 {#photoshop-tab}
+### Adobe Photoshop 탭 {#photoshop-tab}
 
 ® Photoshop® 파일에서 템플릿을 만들고, 레이어를 유지하고, 레이어 이름 지정 방법을 지정하고, 텍스트를 추출하고, 이미지가 템플릿에 고정되는 방법을 지정할 수 있습니다.
 
@@ -154,13 +154,13 @@ PostScript(EPS) 이미지 파일을 업로드할 때 다양한 방법으로 형�
 | **[!UICONTROL 해상도(픽셀/인치)]** | 해상도 설정을 결정합니다. 이 설정은 PDF 파일에서 인치당 표시되는 픽셀 수를 결정합니다. 기본값은 150입니다. |
 | **[!UICONTROL 색상 공간]** | · **[!UICONTROL 자동으로 감지]** - PDF 파일의 색상 공간을 유지합니다.<br>· **[!UICONTROL RGB으로 강제 적용]** - RGB 색상 공간으로 변환합니다.<br>· **[!UICONTROL CMYK로 강제 적용]** - CMYK 색상 공간으로 변환합니다.<br>· **[!UICONTROL 회색 음영으로 강제 적용]** - 회색 음영 색상 공간으로 변환합니다. |
 
-### Illustrator 탭 {#illustrator-tab}
+### Adobe Illustrator 탭 {#illustrator-tab}
 
 ® 파일을 래스터화하고 투명한 배경을 유지하며 해상도를 선택하고 색상 공간을 선택할 수 있습니다.
 
 Adobe Dynamic Media에서 Adobe® Illustrator® (AI) 파일을 사용할 수 있습니다. Adobe Dynamic Media는 업로드할 때 이러한 파일을 구성하는 명령을 제공합니다.
 
-Illustrator(AI) 이미지 파일을 업로드할 때 다양한 방법으로 형식을 지정할 수 있습니다. 파일을 래스터화하고 투명 배경을 유지하며 해상도를 선택하고 색상 공간을 선택할 수 있습니다. PostScript 및 Illustrator 파일 형식 지정 옵션은 업로드 작업 옵션 상자의 PostScript 옵션 및 Illustrator 옵션 아래에 있는 업로드 화면에서 사용할 수 있습니다.
+Adobe Illustrator(AI) 이미지 파일을 업로드할 때 다양한 방법으로 형식을 지정할 수 있습니다. 파일을 래스터화하고 투명 배경을 유지하며 해상도를 선택하고 색상 공간을 선택할 수 있습니다. PostScript 및 Adobe Illustrator 파일 형식 지정 옵션은 업로드 작업 옵션 상자의 PostScript 옵션 및 Adobe Illustrator 옵션 아래에 있는 업로드 화면에서 사용할 수 있습니다.
 
 
 | Illustrator 옵션 | 설명 |
