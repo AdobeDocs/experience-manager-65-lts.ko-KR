@@ -27,9 +27,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
+source-wordcount: '422'
 ht-degree: 15%
 ---
 # Dynamic Media를 사용하여 작업 {#working-with-dynamic-media}
@@ -46,7 +46,7 @@ ht-degree: 15%
 
 ## 소프트웨어를 사용하여 수행할 수 있는 작업 {#what-you-can-do-with-dynamic-media}
 
-소프트웨어를 사용하면 자산을 게시하기 전에 관리할 수 있습니다. 일반적인 자산 작업 방법은 [디지털 자산 작업](manage-assets.md)에 자세히 설명되어 있습니다. 일반적인 주제에는 에셋 업로드, 다운로드, 편집 및 게시, 속성 보기 및 편집, 에셋 검색 등이 있습니다.
+소프트웨어를 사용하면 자산을 게시하기 전에 관리할 수 있습니다. [디지털 자산을 사용하여 작업](manage-assets.md)에서는 일반적으로 자산을 사용하여 작업하는 방법을 다룹니다. 일반적인 주제에는 에셋 업로드, 다운로드, 편집 및 게시, 속성 보기 및 편집, 에셋 검색 등이 있습니다.
 
 Dynamic Media 전용 기능에는 다음이 포함됩니다.
 
@@ -59,7 +59,7 @@ Dynamic Media 전용 기능에는 다음이 포함됩니다.
 
 * [스핀 세트](spin-sets.md)
 * [비디오](video.md)
-* [Dynamic Media 에셋 제공](delivering-dynamic-media-assets.md)
+* [Dynamic Media Assets 제공](delivering-dynamic-media-assets.md)
 * [자산 관리](managing-assets.md)
 * [빠른 보기를 사용하여 사용자 정의 팝업 만들기](custom-pop-ups.md)
 
@@ -71,7 +71,7 @@ Dynamic Media 전용 기능에는 다음이 포함됩니다.
 
 ## Dynamic Media 활성화됨 대 Dynamic Media 비활성화됨 {#dynamic-media-on-versus-dynamic-media-off}
 
-다음 특성에 의해 소프트웨어가 활성화(설정)되었는지 여부를 알 수 있습니다.
+다음 특성은 소프트웨어가 활성화되었는지(켜졌는지) 여부를 나타냅니다.
 
 * 다이내믹 렌디션은 에셋을 다운로드하거나 미리 볼 때 사용할 수 있습니다.
 * 이미지 세트, 스핀 세트, 혼합 미디어 세트를 사용할 수 있습니다.
@@ -93,13 +93,13 @@ Dynamic Media 전용 기능에는 다음이 포함됩니다.
 
 ### PTIFF 표현물 {#ptiff-renditions}
 
-Dynamic Media 사용 자산에 `pyramid.tiffs`이(가) 포함되어 있습니다.
+Dynamic Media 사용 Assets에 `pyramid.tiff`이(가) 포함되어 있습니다.
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### 자산 보기 변경 {#asset-views-change}
 
-소프트웨어를 활성화한 상태에서 `+` 및 `-` 단추를 클릭하여 확대하거나 축소할 수 있습니다. 을 클릭하여 특정 영역을 확대할 수도 있습니다. 되돌리기 를 사용하면 원래 버전으로 이동할 수 있으며 대각선 화살표를 클릭하여 이미지를 전체 화면으로 만들 수 있습니다. 소프트웨어를 활성화하면 다음과 같이 표시됩니다.
+소프트웨어를 활성화한 상태에서 `+` 및 `-` 단추를 클릭하여 확대하거나 축소할 수 있습니다. 을 클릭하여 특정 영역을 확대할 수도 있습니다. 되돌리기 는 원래 버전을 복원하며 대각선 화살표를 클릭하여 이미지를 전체 화면으로 만들 수 있습니다. 소프트웨어가 활성화되면 인터페이스가 다음과 같이 표시됩니다.
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 

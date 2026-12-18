@@ -22,17 +22,17 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '206'
+source-wordcount: '195'
 ht-degree: 3%
 ---
-# Dynamic Media에서 핫링크 보호 활성화 {#activating-hotlink-protection-in-dynamic-media}
+# Dynamic Media에서 핫링크 보호 구성 {#activating-hotlink-protection-in-dynamic-media}
 
-핫 연결은 서드파티 웹 사이트가 HTML 코드를 사용하여 웹 사이트의 이미지를 표시하는 것입니다. 방문자의 브라우저가 서버에서 바로 액세스하고 있으므로 그림이 요청될 때마다 대역폭을 사용합니다. 핫링크 *보호*&#x200B;는 다른 웹 사이트가 웹 페이지의 사진, CSS 또는 JavaScript에 직접 링크되지 않도록 하는 방법입니다. 이러한 종류의 실드는 Dynamic Media 계정에서 불필요한 대역폭 사용을 줄이는 데 도움이 됩니다.
+핫링크는 서드파티 웹 사이트가 HTML 코드를 사용하여 웹 사이트의 이미지를 표시하는 것입니다. 방문자의 브라우저가 서버에서 바로 액세스하고 있으므로 그림이 요청될 때마다 대역폭이 사용됩니다. 핫링크 *보호*&#x200B;는 다른 웹 사이트가 웹 페이지의 사진, CSS 또는 JavaScript에 직접 링크되지 않도록 하는 방법입니다. 이 구성은 Dynamic Media 계정에서 불필요한 대역폭 사용을 줄이는 데 도움이 됩니다.
 
 [Experience Manager 고객 지원 센터](https://experienceleague.adobe.com/ko?support-solution=Experience+Manager#support)는 CDN(Content Delivery Network) 수준에서 레퍼러 필터를 구성하여 Dynamic Media 콘텐츠가 도메인의 허용된 웹 사이트 목록에 있는 웹 사이트에만 제공되도록 할 수 있습니다.
 
 >[!NOTE]
 >
->이 기능을 사용하려면 Adobe Experience Manager Dynamic Media와 번들로 제공되는 기본 CDN을 사용해야 합니다. 다른 모든 사용자 지정 CDN은 이 기능에서 지원되지 않습니다. 핫링크 보호를 활성화하려면 관리자는 Adobe 고객 지원 지원 티켓을 만들어 Dynamic Media 계정에 대한 구성 변경을 요청해야 합니다. 핫 링크 보호를 활성화하는 데 드는 추가 비용은 없습니다.
+>이 기능을 사용하려면 Adobe Experience Manager Dynamic Media와 번들로 제공되는 표준 CDN을 사용해야 합니다. 다른 모든 사용자 지정 CDN은 이 기능에서 지원되지 않습니다. 핫링크 보호를 활성화하려면 관리자는 Adobe 고객 지원 센터에 티켓을 제출하여 Dynamic Media 계정에 대한 구성 변경을 요청해야 합니다. 핫링크 보호 활성화에 대한 추가 비용은 없습니다.
