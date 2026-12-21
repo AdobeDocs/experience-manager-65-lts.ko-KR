@@ -23,10 +23,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1281'
-ht-degree: 75%
+ht-degree: 68%
 ---
 # AEM을 통해 단일 페이지 애플리케이션(SPA)을 제작하는 방법 {#create-spa}
 
@@ -87,7 +87,7 @@ AEM SPA 편집기를 통해 프론트엔드 개발자가 AEM 사이트에 통합
 
 SPA는 기본 애플리케이션처럼 빠르고 유동적이므로 웹 페이지의 방문자뿐만 아니라 SPA 작동 방식의 특성상 마케터와 개발자에게도 매력적인 경험이 됩니다.
 
-SPA와 SPA를 사용하는 이유에 대한 전체 내용은 보다 심층적인 설명서 링크를 위한 [추가 리소스](#additional-resources) 섹션을 참조하십시오.
+SPA에 대한 자세한 설명과 SPA를 사용하는 이유를 자세히 알아보려면 [추가 리소스](#additional-resources) 섹션을 참조하십시오.
 
 ## AEM을 통해 SPA를 처리하는 방법
 
@@ -98,7 +98,7 @@ AEM을 통해 단일 페이지 애플리케이션을 개발하면 프론트엔�
 * **동적 렌더링** - 모든 렌더링은 동적이어야 합니다.
 * **동적 라우팅** - SPA는 라우팅을 담당하고 이에 따라 AEM은 라우팅을 수신하고 가져옵니다. 모든 라우팅 또한 동적이어야 합니다.
 
-AEM을 통해 SPA를 처리하는 방법에 대한 전체 내용은 보다 심층적인 설명서 링크를 위한 [추가 리소스](#additional-resources) 섹션을 참조하십시오.
+AEM에서 SPA를 처리하는 방법에 대한 자세한 설명은 [추가 리소스](#additional-resources) 섹션에서 더 자세한 설명서에 대한 링크를 참조하십시오.
 
 ## AEM SPA 편집기 {#aem-spa-editor}
 
@@ -108,7 +108,7 @@ AEM 내에서 SPA 편집 기능을 활성화하려면 SPA의 JSON 출력과 AEM 
 
 AEM의 SPA 지원을 통해 페이지 편집기에 로드하는 경우 SPA JS 코드와 상호 작용하는 얇은 JS 레이어를 도입하여 이벤트를 전송할 수 있고 편집 컨트롤 위치를 활성화하여 상황에 맞게 편집할 수 있습니다. 콘텐츠 서비스를 통해 SPA 콘텐츠를 로드해야 하므로 이 기능이 콘텐츠 서비스 API 엔드포인트 개념에 빌드됩니다.
 
-AEM SPA 편집기에 대한 전체 내용은 보다 심층적인 설명서 링크를 위한 [추가 리소스](#additional-resources) 섹션을 참조하십시오.
+AEM SPA 편집기에 대한 자세한 설명은 [추가 리소스](#additional-resources) 섹션에서 더 자세한 설명서에 대한 링크를 참조하십시오.
 
 ## 기존 SPA 수용 {#existing-spas}
 
@@ -118,7 +118,7 @@ AEM SPA 편집기에 대한 전체 내용은 보다 심층적인 설명서 링�
 
 RemotePage 구성 요소를 사용하여 AEM에서 외부 SPA를 렌더링할 수 있습니다.
 
-AEM에서 편집 가능한 외부 SPA를 만드는 방법에 대한 전체 내용은 보다 심층적인 설명서 링크를 위한 [추가 리소스](#additional-resources) 섹션을 참조하십시오.
+AEM에서 외부 SPA를 편집할 수 있게 만드는 방법에 대한 자세한 설명은 [추가 리소스](#additional-resources) 섹션에서 더 자세한 설명서에 대한 링크를 참조하십시오.
 
 ## 다음 단계 {#what-is-next}
 

@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 6a7f5a315c4fd9951376b7b777b22a7e18d892f5
+source-git-commit: cfe388250f48e750d824318580bf22e070b6f589
 workflow-type: tm+mt
-source-wordcount: '1503'
-ht-degree: 2%
+source-wordcount: '1768'
+ht-degree: 1%
 ---
 # Adobe Experience Manager Forms 6.5 LTS 핫픽스{#aem-form-hotfix}
 
@@ -45,6 +45,29 @@ ht-degree: 2%
     <td><strong>날짜</strong></td>
     <td><strong>핫픽스 다운로드 링크(AEM 소프트웨어 배포 링크)</strong></td>
     <td><strong>해결된 문제</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026년 12월 21일</strong><br>
+      <em>적용 대상:</em> AEM Forms 6.5 LTS 서비스 팩 3 OSGi 배포<br>
+    </td>
+    <td>
+      <p><strong>OSGi의 AEM Forms</strong></p>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-osx-pkg-6.1.298.zip">macOS의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-linux-pkg-6.1.298.zip">Linux의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-win-pkg-6.1.298.zip">Windows의 AEM Forms 6.5 LTS SP3용 핫픽스</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060:</strong> 이 핫픽스는 기본 변환 프로세스에서 충돌로 인해 PostScript(.ps), .eps 및 .prn 파일을 PDF으로 변환할 때 발생하는 PDF Generator 오류를 해결합니다.</li>
+        <li><strong>FORMS-25674:</strong> 이 핫픽스는 에이전트 UI에서 대화형 통신을 열면 편지 내용 대신 빈 페이지가 표시되는 문제를 해결합니다.</li>
+        <li><strong>FORMS-25563:</strong> 이 핫픽스는 인쇄 미리 보기를 저장하거나 연 후 누락된 공백 및 원치 않는 "x" 문자를 로드하거나 표시하는 동안 대화형 통신 초안 문자가 남아 있는 문제를 해결합니다.</li>
+      </ul>
+      <p>이 핫픽스는 여러 보안 취약점을 수정합니다. 수정 사항에 대한 자세한 내용은 Adobe 보안 게시판 을 참조하십시오.</p>
+      <p>사용 가능한 경우 해당 Adobe 보안 게시판에 대한 링크가 추가됩니다.</p>
+    </td>
   </tr>
   <tr>
     <td>

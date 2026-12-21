@@ -19,10 +19,10 @@ subfeature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '2348'
-ht-degree: 70%
+ht-degree: 69%
 ---
 # 콘텐츠 조각 모델 {#content-fragment-models}
 
@@ -76,7 +76,7 @@ AEM의 콘텐츠 조각 모델은 Headless 콘텐츠의 기반 역할을 하는 
 
    >[!NOTE]
    >
-   >필드가 **필수**&#x200B;로 표시되는 경우, 왼쪽 창에 나타나는 **레이블**&#x200B;이 별표(**&#42;**)와 함께 표시됩니다.
+   >필드가 **Required**&#x200B;인 경우 왼쪽 창에 표시된 **Label**&#x200B;이(가) 별표(**&#42;**)로 표시됩니다.
 
    ![속성](assets/cfm-models-03.png)
 
